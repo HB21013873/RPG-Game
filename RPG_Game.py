@@ -9,7 +9,7 @@ import copy
 import builtins
 tw = TW(delay=0.02, jitter=True)
 leave = False
-skill_points = 2
+skill_points = 100
 typewriter = False
 
 def print(*args, sep=" ", end="\n"):
@@ -5385,22 +5385,31 @@ while leave == False:
                 print("\n\nThis is Locked\n\n\n\n\n")
         elif Choice in ["thoc","thehallofclasses","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
-                print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n\n")
-                if Player["Class"] != "None":
-                    print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information\n")
-                Option = input("")
-                Option = Option.lower()
-                Option = "".join(Option.split())
-                if Option in ["1","rollaclass","r","rac","roll"]:
-                    lottery = random.choice(["Barbarian","Mage","Assassin","Blacksmith","Herbalist","Wizard","Tank","Forager","Miner","Swordfighter"])
-                    Player["Class"] = lottery
-                    print(f"\n\nYou are now the class of {lottery} \n")
-                if Option in ["2","classquests","c","cq","quest","quests"]:
-                    pass
-                if Option in ["3","advanceclass","a","ac","advance","advances"]:
-                    pass
-                if Option in ["4","buyclassinformation","b","bci","buy","buyinformation"]:
-                    pass
+                while True:
+                    print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n\n")
+                    if Player["Class"] != "None":
+                        print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information (Cost: 100 Gold)\n")
+                    print("\n  * Press enter to return to menu\n")
+                    Option = input("")
+                    Option = Option.lower()
+                    Option = "".join(Option.split())
+                    if Option in ["1","rollaclass","r","rac","roll"] and skill_points >= 5:
+                        lottery = random.choice(["Sword Wielder","Blade Adept","Blade Saint"])
+                        Player["Class"] = lottery
+                        skill_points -= 5
+                        print(f"\n\nYou are now the class of {lottery} \n")
+                        time.sleep(1)
+                        break
+                    elif Option in ["2","classquests","c","cq","quest","quests"]:
+                        break
+                    elif Option in ["3","advanceclass","a","ac","advance","advances"]:
+                        break
+                    elif Option in ["4","buyclassinformation","b","bci","buy","buyinformation"] and Player["Gold"] >= 100:
+                        break
+                    elif Option in [""]:
+                        break
+                    else:
+                        print("\nYou can't do that\n")
             else:
                 print("\n\n This is Locked\n\n\n\n")
     if Choice in ["unlock"]:
