@@ -5386,7 +5386,7 @@ while leave == False:
         elif Choice in ["thoc","thehallofclasses","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
                 while True:
-                    print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n\n")
+                    print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n")
                     if Player["Class"] != "None":
                         print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information (Cost: 100 Gold)\n")
                     print("\n  * Press enter to return to menu\n")
@@ -5394,7 +5394,38 @@ while leave == False:
                     Option = Option.lower()
                     Option = "".join(Option.split())
                     if Option in ["1","rollaclass","r","rac","roll"] and skill_points >= 5:
-                        lottery = random.choice(["Sword Wielder","Blade Adept","Blade Saint"])
+                        rarity = "Common"
+                        print("Common...\n\n")
+                        time.sleep(2)
+                        x = random.random()
+                        if x >= 0.4:
+                            rarity = "Rare"
+                            print("Rare...\n\n")
+                            time.sleep(2)
+                        if rarity == "Rare":
+                            x= random.random()
+                            if x >= 0.5:
+                                print("Legendary...\n\n")
+                                time.sleep(2)
+                                rarity = "Legendary"
+                        if rarity == "Legendary":
+                            x= random.random()
+                            if x >= 0.6:
+                                print("Mythical...\n\n")
+                                time.sleep(2)
+                                rarity = "Mythical"
+                        if rarity == "Rare":
+                            lottery = random.choice(["Rare"])
+                        elif rarity == "Legendary":
+                            lottery = random.choice(["Legendary"])
+                        elif rarity == "Mythical":
+                            lottery = random.choice(["Mythical"])
+                        else:
+                            lottery = random.choice(["Common"])
+                            print(rarity)
+
+                            
+                            
                         Player["Class"] = lottery
                         skill_points -= 5
                         print(f"\n\nYou are now the class of {lottery} \n")
