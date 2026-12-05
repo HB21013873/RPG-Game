@@ -9,7 +9,7 @@ import copy
 import builtins
 tw = TW(delay=0.02, jitter=True)
 leave = False
-skill_points = 2
+skill_points = 100
 typewriter = False
 
 def print(*args, sep=" ", end="\n"):
@@ -413,478 +413,6 @@ while leave == False:
     Player["Critical Damage"] = round((Base_Stats["Critical Damage"] * Level_Scaling) + Critical_Damage_Bonus)
     Player["Evasion"] = round((Base_Stats["Evasion"] * Level_Scaling) + Evasion_Bonus)
     Player["Mana"] = round((Base_Stats["Mana"] * Level_Scaling) + Mana_Bonus)
-    if Player["Class"] == "Sword Wielder":
-        pass
-    if Player["Class"] == "Swordmaster":
-        pass
-    if Player["Class"] == "Sword Saint":
-        pass
-    if Player["Class"] == "Warrior":
-        pass
-    if Player["Class"] == "Warlord":
-        pass
-    if Player["Class"] == "Conqueror":
-        pass
-    if Player["Class"] == "Archer":
-        pass
-    if Player["Class"] == "Marksperson":
-        pass
-    if Player["Class"] == "Deadeye":
-        pass
-    if Player["Class"] == "Assassin":
-        pass
-    if Player["Class"] == "Shadowblade":
-        pass
-    if Player["Class"] == "Phantom":
-        pass
-    if Player["Class"] == "Duelist":
-        pass
-    if Player["Class"] == "Sword Dancer":
-        pass
-    if Player["Class"] == "Blademaster":
-        pass
-    if Player["Class"] == "Mage":
-        pass
-    if Player["Class"] == "Sorcerer":
-        pass
-    if Player["Class"] == "Archmage":
-        pass
-    if Player["Class"] == "Brawler":
-        pass
-    if Player["Class"] == "Martial Artist":
-        pass
-    if Player["Class"] == "Grandmaster":
-        pass
-    if Player["Class"] == "Reaper":
-        pass
-    if Player["Class"] == "Soul Reaper":
-        pass
-    if Player["Class"] == "Deathbringer":
-        pass
-    if Player["Class"] == "Guard":
-        pass
-    if Player["Class"] == "Knight":
-        pass
-    if Player["Class"] == "Paladin":
-        pass
-    if Player["Class"] == "Shieldbearer":
-        pass
-    if Player["Class"] == "Guardian":
-        pass
-    if Player["Class"] == "Aegis":
-        pass
-    if Player["Class"] == "Warden":
-        pass
-    if Player["Class"] == "Sentinel":
-        pass
-    if Player["Class"] == "High Warden":
-        pass
-    if Player["Class"] == "Protector":
-        pass
-    if Player["Class"] == "Templar":
-        pass
-    if Player["Class"] == "Divine Bastion":
-        pass
-    if Player["Class"] == "Foot Soldier":
-        pass
-    if Player["Class"] == "Vanguard":
-        pass
-    if Player["Class"] == "Ironclad":
-        pass
-    if Player["Class"] == "Fighter":
-        pass
-    if Player["Class"] == "Juggernaut":
-        pass
-    if Player["Class"] == "Colossus":
-        pass
-    if Player["Class"] == "Healer":
-        pass
-    if Player["Class"] == "Cleric":
-        pass
-    if Player["Class"] == "Saint":
-        pass
-    if Player["Class"] == "Priest":
-        pass
-    if Player["Class"] == "High Priest":
-        pass
-    if Player["Class"] == "Archbishop":
-        pass
-    if Player["Class"] == "Bard":
-        pass
-    if Player["Class"] == "Minstrel":
-        pass
-    if Player["Class"] == "Virtuoso":
-        pass
-    if Player["Class"] == "Herbalist":
-        pass
-    if Player["Class"] == "Apothecary":
-        pass
-    if Player["Class"] == "Master Alchemist":
-        pass
-    if Player["Class"] == "Enchanter":
-        pass
-    if Player["Class"] == "Spellbinder":
-        pass
-    if Player["Class"] == "Arcane Weaver":
-        pass
-    if Player["Class"] == "Medic":
-        pass
-    if Player["Class"] == "Physician":
-        pass
-    if Player["Class"] == "Surgeon":
-        pass
-    if Player["Class"] == "Illusionist":
-        pass
-    if Player["Class"] == "Phantasmist":
-        pass
-    if Player["Class"] == "Dreamweaver":
-        pass
-    if Player["Class"] == "Witch":
-        pass
-    if Player["Class"] == "Warlock":
-        pass
-    if Player["Class"] == "Archwitch":
-        pass
-    if Player["Class"] == "Hexer":
-        pass
-    if Player["Class"] == "Curseweaver":
-        pass
-    if Player["Class"] == "Maledictor":
-        pass
-    if Player["Class"] == "Trapper":
-        pass
-    if Player["Class"] == "Trapmaster":
-        pass
-    if Player["Class"] == "Dungeon Architect":
-        pass
-    if Player["Class"] == "Puppeteer":
-        pass
-    if Player["Class"] == "Soul Puppeteer":
-        pass
-    if Player["Class"] == "Marionettist":
-        pass
-    if Player["Class"] == "Mesmerist":
-        pass
-    if Player["Class"] == "Hypnotist":
-        pass
-    if Player["Class"] == "Mindbender":
-        pass
-    if Player["Class"] == "Scout":
-        pass
-    if Player["Class"] == "Ranger":
-        pass
-    if Player["Class"] == "Pathfinder":
-        pass
-    if Player["Class"] == "Survivalist":
-        pass
-    if Player["Class"] == "Wilderness Expert":
-        pass
-    if Player["Class"] == "Wildborn":
-        pass
-    if Player["Class"] == "Hunter":
-        pass
-    if Player["Class"] == "Stalker":
-        pass
-    if Player["Class"] == "Apex Hunter":
-        pass
-    if Player["Class"] == "Monk":
-        pass
-    if Player["Class"] == "Ascetic":
-        pass
-    if Player["Class"] == "Enlightened One":
-        pass
-    if Player["Class"] == "Scavenger":
-        pass
-    if Player["Class"] == "Salvager":
-        pass
-    if Player["Class"] == "Relic Survivor":
-        pass
-    if Player["Class"] == "Blood Hunter":
-        pass
-    if Player["Class"] == "Blood Knight":
-        pass
-    if Player["Class"] == "Blood Sovereign":
-        pass
-    if Player["Class"] == "Spirit Caller":
-        pass
-    if Player["Class"] == "Spirit Binder":
-        pass
-    if Player["Class"] == "Spirit Lord":
-        pass
-    if Player["Class"] == "Beast Tamer":
-        pass
-    if Player["Class"] == "Beastmaster":
-        pass
-    if Player["Class"] == "Beast Sovereign":
-        pass
-    if Player["Class"] == "Conjurer":
-        pass
-    if Player["Class"] == "Summoner":
-        pass
-    if Player["Class"] == "Grand Summoner":
-        pass
-    if Player["Class"] == "Necromancer":
-        pass
-    if Player["Class"] == "Lich":
-        pass
-    if Player["Class"] == "Death Sovereign":
-        pass
-    if Player["Class"] == "Demonologist":
-        pass
-    if Player["Class"] == "Demon Binder":
-        pass
-    if Player["Class"] == "Archfiend Caller":
-        pass
-    if Player["Class"] == "Elementalist":
-        pass
-    if Player["Class"] == "Elemental Summoner":
-        pass
-    if Player["Class"] == "Elemental Sovereign":
-        pass
-    if Player["Class"] == "Miner":
-        pass
-    if Player["Class"] == "Prospector":
-        pass
-    if Player["Class"] == "Master Geologist":
-        pass
-    if Player["Class"] == "Botanist":
-        pass
-    if Player["Class"] == "Grand Botanist":
-        pass
-    if Player["Class"] == "Lumberjack":
-        pass
-    if Player["Class"] == "Forester":
-        pass
-    if Player["Class"] == "Forest Warden":
-        pass
-    if Player["Class"] == "Fisher":
-        pass
-    if Player["Class"] == "Angler":
-        pass
-    if Player["Class"] == "Deep-Sea Hunter":
-        pass
-    if Player["Class"] == "Forager":
-        pass
-    if Player["Class"] == "Gatherer":
-        pass
-    if Player["Class"] == "Wilderness Harvester":
-        pass
-    if Player["Class"] == "Tracker":
-        pass
-    if Player["Class"] == "Beast Tracker":
-        pass
-    if Player["Class"] == "Blacksmith":
-        pass
-    if Player["Class"] == "Weaponsmith":
-        pass
-    if Player["Class"] == "Legendary Forgemaster":
-        pass
-    if Player["Class"] == "Armoursmith":
-        pass
-    if Player["Class"] == "Master Armoursmith":
-        pass
-    if Player["Class"] == "Grand Armourer":
-        pass
-    if Player["Class"] == "Alchemist":
-        pass
-    if Player["Class"] == "Transmuter":
-        pass
-    if Player["Class"] == "Grand Alchemist":
-        pass
-    if Player["Class"] == "Tailor":
-        pass
-    if Player["Class"] == "Weaver":
-        pass
-    if Player["Class"] == "Grand Weaver":
-        pass
-    if Player["Class"] == "Jeweller":
-        pass
-    if Player["Class"] == "Gemcutter":
-        pass
-    if Player["Class"] == "Master Lapidary":
-        pass
-    if Player["Class"] == "Tinkerer":
-        pass
-    if Player["Class"] == "Engineer":
-        pass
-    if Player["Class"] == "Master Artificer":
-        pass
-    if Player["Class"] == "Runecrafter":
-        pass
-    if Player["Class"] == "Rune Master":
-        pass
-    if Player["Class"] == "Peddler":
-        pass
-    if Player["Class"] == "Merchant":
-        pass
-    if Player["Class"] == "Trade Magnate":
-        pass
-    if Player["Class"] == "Trader":
-        pass
-    if Player["Class"] == "Broker":
-        pass
-    if Player["Class"] == "Trade Lord":
-        pass
-    if Player["Class"] == "Appraiser":
-        pass
-    if Player["Class"] == "Valuator":
-        pass
-    if Player["Class"] == "Master Appraiser":
-        pass
-    if Player["Class"] == "Shopkeeper":
-        pass
-    if Player["Class"] == "Shop Manager":
-        pass
-    if Player["Class"] == "Guildmaster":
-        pass
-    if Player["Class"] == "Auctioneer":
-        pass
-    if Player["Class"] == "Auction Broker":
-        pass
-    if Player["Class"] == "Grand Auctioneer":
-        pass
-    if Player["Class"] == "Quartermaster":
-        pass
-    if Player["Class"] == "Supply Master":
-        pass
-    if Player["Class"] == "Logistics Director":
-        pass
-    if Player["Class"] == "Adventurer":
-        pass
-    if Player["Class"] == "Expeditionist":
-        pass
-    if Player["Class"] == "Legendary Explorer":
-        pass
-    if Player["Class"] == "Trailblazer":
-        pass
-    if Player["Class"] == "Treasure Hunter":
-        pass
-    if Player["Class"] == "Relic Hunter":
-        pass
-    if Player["Class"] == "Tomb Raider":
-        pass
-    if Player["Class"] == "Cartographer":
-        pass
-    if Player["Class"] == "Surveyor":
-        pass
-    if Player["Class"] == "World Mapper":
-        pass
-    if Player["Class"] == "Delver":
-        pass
-    if Player["Class"] == "Dungeon Explorer":
-        pass
-    if Player["Class"] == "Abyss Walker":
-        pass
-    if Player["Class"] == "Archaeologist":
-        pass
-    if Player["Class"] == "Antiquarian":
-        pass
-    if Player["Class"] == "Relic Seeker":
-        pass
-    if Player["Class"] == "Scholar":
-        pass
-    if Player["Class"] == "Sage":
-        pass
-    if Player["Class"] == "Grand Sage":
-        pass
-    if Player["Class"] == "Researcher":
-        pass
-    if Player["Class"] == "Specialist":
-        pass
-    if Player["Class"] == "Master Researcher":
-        pass
-    if Player["Class"] == "Monsterologist":
-        pass
-    if Player["Class"] == "Monsterologist Expert":
-        pass
-    if Player["Class"] == "Beast Scholar":
-        pass
-    if Player["Class"] == "Historian":
-        pass
-    if Player["Class"] == "Chronicler":
-        pass
-    if Player["Class"] == "Grand Historian":
-        pass
-    if Player["Class"] == "Arcanist":
-        pass
-    if Player["Class"] == "Magister":
-        pass
-    if Player["Class"] == "Archmagister":
-        pass
-    if Player["Class"] == "Biologist":
-        pass
-    if Player["Class"] == "Naturalist":
-        pass
-    if Player["Class"] == "Grand Naturalist":
-        pass
-    if Player["Class"] == "Locksmith":
-        pass
-    if Player["Class"] == "Master Locksmith":
-        pass
-    if Player["Class"] == "Grand Mechanist":
-        pass
-    if Player["Class"] == "Beast Handler":
-        pass
-    if Player["Class"] == "Beast Keeper":
-        pass
-    if Player["Class"] == "Beast Whisperer":
-        pass
-    if Player["Class"] == "Machinist":
-        pass
-    if Player["Class"] == "Grand Inventor":
-        pass
-    if Player["Class"] == "Tactician":
-        pass
-    if Player["Class"] == "Strategist":
-        pass
-    if Player["Class"] == "Grand Strategist":
-        pass
-    if Player["Class"] == "Relic Keeper":
-        pass
-    if Player["Class"] == "Relic Master":
-        pass
-    if Player["Class"] == "Gambler":
-        pass
-    if Player["Class"] == "Cardsharp":
-        pass
-    if Player["Class"] == "Fortune Master":
-        pass
-    if Player["Class"] == "Gravekeeper":
-        pass
-    if Player["Class"] == "Graveminder":
-        pass
-    if Player["Class"] == "Occultist":
-        pass
-    if Player["Class"] == "Ritualist":
-        pass
-    if Player["Class"] == "High Occultist":
-        pass
-    if Player["Class"] == "Apprentice":
-        pass
-    if Player["Class"] == "Adept":
-        pass
-    if Player["Class"] == "Archmaster":
-        pass
-    if Player["Class"] == "Scribe":
-        pass
-    if Player["Class"] == "Runic Scribe":
-        pass
-    if Player["Class"] == "Rune Sage":
-        pass
-    if Player["Class"] == "Mercenary":
-        pass
-    if Player["Class"] == "Commander":
-        pass
-    if Player["Class"] == "General":
-        pass
-    if Player["Class"] == "Chemist":
-        pass
-    if Player["Class"] == "Inventor":
-        pass
-    if Player["Class"] == "Artificer":
-        pass
-    if Player["Class"] == "Grand Artificer":
-        pass
     if Player["Title"] == "Novice Slayer":
         Player["Attack"] *= 1.05
         Player["Attack"] = round(Player["Attack"])
@@ -5857,22 +5385,62 @@ while leave == False:
                 print("\n\nThis is Locked\n\n\n\n\n")
         elif Choice in ["thoc","thehallofclasses","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
-                print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n\n")
-                if Player["Class"] != "None":
-                    print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information\n")
-                Option = input("")
-                Option = Option.lower()
-                Option = "".join(Option.split())
-                if Option in ["1","rollaclass","r","rac","roll"]:
-                    lottery = random.choice(["Sword Wielder", "Swordmaster", "Sword Saint", "Warrior", "Warlord", "Conqueror", "Archer", "Marksperson", "Deadeye", "Assassin", "Shadowblade", "Phantom", "Duelist", "Sword Dancer", "Blademaster", "Mage", "Sorcerer", "Archmage", "Brawler", "Martial Artist", "Grandmaster", "Reaper", "Soul Reaper", "Deathbringer", "Guard", "Knight", "Paladin", "Shieldbearer", "Guardian", "Aegis", "Warden", "Sentinel", "High Warden", "Protector", "Templar", "Divine Bastion", "Foot Soldier", "Vanguard", "Ironclad", "Fighter", "Juggernaut", "Colossus", "Healer", "Cleric", "Saint", "Priest", "High Priest", "Archbishop", "Bard", "Minstrel", "Virtuoso", "Herbalist", "Apothecary", "Master Alchemist", "Enchanter", "Spellbinder", "Arcane Weaver", "Medic", "Physician", "Surgeon", "Illusionist", "Phantasmist", "Dreamweaver", "Witch", "Warlock", "Archwitch", "Hexer", "Curseweaver", "Maledictor", "Trapper", "Trapmaster", "Dungeon Architect", "Puppeteer", "Soul Puppeteer", "Marionettist", "Mesmerist", "Hypnotist", "Mindbender", "Scout", "Ranger", "Pathfinder", "Survivalist", "Wilderness Expert", "Wildborn", "Hunter", "Stalker", "Apex Hunter", "Monk", "Ascetic", "Enlightened One", "Scavenger", "Salvager", "Relic Survivor", "Blood Hunter", "Blood Knight", "Blood Sovereign", "Spirit Caller", "Spirit Binder", "Spirit Lord", "Beast Tamer", "Beastmaster", "Beast Sovereign", "Conjurer", "Summoner", "Grand Summoner", "Necromancer", "Lich", "Death Sovereign", "Demonologist", "Demon Binder", "Archfiend Caller", "Elementalist", "Elemental Summoner", "Elemental Sovereign", "Miner", "Prospector", "Master Geologist", "Botanist", "Grand Botanist", "Lumberjack", "Forester", "Forest Warden", "Fisher", "Angler", "Deep-Sea Hunter", "Forager", "Gatherer", "Wilderness Harvester", "Tracker", "Beast Tracker", "Blacksmith", "Weaponsmith", "Legendary Forgemaster", "Armoursmith", "Master Armoursmith", "Grand Armourer", "Alchemist", "Transmuter", "Grand Alchemist", "Tailor", "Weaver", "Grand Weaver", "Jeweller", "Gemcutter", "Master Lapidary", "Tinkerer", "Engineer", "Master Artificer", "Runecrafter", "Rune Master", "Peddler", "Merchant", "Trade Magnate", "Trader", "Broker", "Trade Lord", "Appraiser", "Valuator", "Master Appraiser", "Shopkeeper", "Shop Manager", "Guildmaster", "Auctioneer", "Auction Broker", "Grand Auctioneer", "Quartermaster", "Supply Master", "Logistics Director", "Adventurer", "Expeditionist", "Legendary Explorer", "Trailblazer", "Treasure Hunter", "Relic Hunter", "Tomb Raider", "Cartographer", "Surveyor", "World Mapper", "Delver", "Dungeon Explorer", "Abyss Walker", "Archaeologist", "Antiquarian", "Relic Seeker", "Scholar", "Sage", "Grand Sage", "Researcher", "Specialist", "Master Researcher", "Monsterologist", "Monsterologist Expert", "Beast Scholar", "Historian", "Chronicler", "Grand Historian", "Arcanist", "Magister", "Archmagister", "Biologist", "Naturalist", "Grand Naturalist", "Locksmith", "Master Locksmith", "Grand Mechanist", "Beast Handler", "Beast Keeper", "Beast Whisperer", "Machinist", "Grand Inventor", "Tactician", "Strategist", "Grand Strategist", "Relic Keeper", "Relic Master", "Gambler", "Cardsharp", "Fortune Master", "Gravekeeper", "Graveminder", "Occultist", "Ritualist", "High Occultist", "Apprentice", "Adept", "Archmaster", "Scribe", "Runic Scribe", "Rune Sage", "Mercenary", "Commander", "General", "Chemist", "Inventor", "Artificer", "Grand Artificer"])
-                    Player["Class"] = lottery
-                    print(f"\n\nYou are now the class of {lottery} \n")
-                if Option in ["2","classquests","c","cq","quest","quests"]:
-                    pass
-                if Option in ["3","advanceclass","a","ac","advance","advances"]:
-                    pass
-                if Option in ["4","buyclassinformation","b","bci","buy","buyinformation"]:
-                    pass
+                while True:
+                    print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n")
+                    if Player["Class"] != "None":
+                        print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information (Cost: 100 Gold)\n")
+                    print("\n  * Press enter to return to menu\n")
+                    Option = input("")
+                    Option = Option.lower()
+                    Option = "".join(Option.split())
+                    if Option in ["1","rollaclass","r","rac","roll"] and skill_points >= 5:
+                        rarity = "Common"
+                        print("Common...\n\n")
+                        time.sleep(2)
+                        x = random.random()
+                        if x >= 0.4:
+                            rarity = "Rare"
+                            print("Rare...\n\n")
+                            time.sleep(2)
+                        if rarity == "Rare":
+                            x= random.random()
+                            if x >= 0.5:
+                                print("Legendary...\n\n")
+                                time.sleep(2)
+                                rarity = "Legendary"
+                        if rarity == "Legendary":
+                            x= random.random()
+                            if x >= 0.6:
+                                print("Mythical...\n\n")
+                                time.sleep(2)
+                                rarity = "Mythical"
+                        if rarity == "Rare":
+                            lottery = random.choice(["Rare"])
+                        elif rarity == "Legendary":
+                            lottery = random.choice(["Legendary"])
+                        elif rarity == "Mythical":
+                            lottery = random.choice(["Mythical"])
+                        else:
+                            lottery = random.choice(["Common"])
+                            print(rarity)
+
+                            
+                            
+                        Player["Class"] = lottery
+                        skill_points -= 5
+                        print(f"\n\nYou are now the class of {lottery} \n")
+                        time.sleep(1)
+                        break
+                    elif Option in ["2","classquests","c","cq","quest","quests"]:
+                        break
+                    elif Option in ["3","advanceclass","a","ac","advance","advances"]:
+                        break
+                    elif Option in ["4","buyclassinformation","b","bci","buy","buyinformation"] and Player["Gold"] >= 100:
+                        break
+                    elif Option in [""]:
+                        break
+                    else:
+                        print("\nYou can't do that\n")
             else:
                 print("\n\n This is Locked\n\n\n\n")
     if Choice in ["unlock"]:

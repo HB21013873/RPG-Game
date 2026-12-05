@@ -73,8 +73,23 @@ class Tower:
             Gold_Multiplier = 1.4
         if Player_copy["Title"] == "Midas":
             Gold_Multiplier = 1.5
-        
-
+        if "Sword" in Gear["Type"]["Weapon"]:
+            Weapon = "Sword"
+        if Player_copy["Class"] == "Sword Wielder":
+            Player_copy["Max Health"] += round((Player_copy["Max Health"] * 0.05))
+            Player_copy["Defense"] += round((Player_copy["Defense"] * 0.05))
+            Player_copy["Speed"] += round((Player_copy["Speed"] * 0.1))
+            Player_copy["Attack"] += round((Player_copy["Attack"] * 0.1))
+        if Player_copy["Class"] == "Blade Adept":
+            Player_copy["Max Health"] += round((Player_copy["Max Health"] * 0.1))
+            Player_copy["Defense"] += round((Player_copy["Defense"] * 0.1))
+            Player_copy["Speed"] += round((Player_copy["Speed"] * 0.15))
+            Player_copy["Attack"] += round((Player_copy["Attack"] * 0.15))
+        if Player_copy["Class"] == "Blade Saint":
+            Player_copy["Max Health"] += round((Player_copy["Max Health"] * 0.15))
+            Player_copy["Defense"] += round((Player_copy["Defense"] * 0.15))
+            Player_copy["Speed"] += round((Player_copy["Speed"] * 0.2))
+            Player_copy["Attack"] += round((Player_copy["Attack"] * 0.2))
 
 
         def Status_Effect3(Player_copy, Enemy3,n, place,Game):
