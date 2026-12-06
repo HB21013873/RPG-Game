@@ -454,7 +454,7 @@ class Tower:
             return  Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2
 
 
-        def Generate_Map(Map):
+        def Generate_Map(Map,Hidden_Map):
             for index in range(1,26):
                 s = random.randint(1,8)            
                 if s == 1:
@@ -483,7 +483,19 @@ class Tower:
                     Map[str(index)] = Areas
                 else:
                     Map[str(index)] = ""
-            return Map
+            while True:
+                g = str(random.randint(1, 25))
+                if Map[g] == "":
+                    Map[g] = "You"
+                    Hidden_Map[g] = "Visible"
+                    break
+
+            while True:
+                u = str(random.randint(1, 25))
+                if Map[u] == "":
+                    Map[u] = "Boss Battle"
+                    break
+            return Map,Hidden_Map
 
         def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper):
 
@@ -1874,8 +1886,9 @@ class Tower:
 
         Main_Objective = False
 
-        Map = Generate_Map(Map)
+        Map,Hidden_Map = Generate_Map(Map,Hidden_Map)
 
+        choice = ""
 
         while Main_Objective != True:
 
@@ -1892,8 +1905,9 @@ class Tower:
                 f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<15} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<15} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<15} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<15} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<15} |\n"
                 "+-----------------+-----------------+-----------------+-----------------+-----------------+"
                 )
+            print("Moving:", choice)
+            print("\nUse Arrow Keys to Navigate")
             choice = ""
-
             while choice == "":
                 key = msvcrt.getch()
 
@@ -1908,28 +1922,33 @@ class Tower:
                         choice = "West"
                     elif key == b'M':
                         choice = "East"
+            for key in Map:
+                if Map[key] == "You" or Map[key].startswith("You-"):
+                    Position = int(key)
+                    break
+            if choice == "North" and Position > 5:
+                New_Position = Position - 5
+            elif choice == "South" and Position <= 20:
+                New_Position = Position + 5
+            elif choice == "West" and Position % 5 != 1:
+                New_Position = Position - 1
+            elif choice == "East" and Position % 5 != 0:
+                New_Position = Position + 1
+            else:
+                New_Position = Position
+            if Map[str(Position)].startswith("You-"):
+                Map[str(Position)] = Map[str(Position)][4:]
 
-                elif key in [b'\r', b'\n']:
-                    continue
+                if Map[str(Position)] == "":
+                    Map[str(Position)] = "None"
+            else:
+                Map[str(Position)] = "None"
 
-                elif key == b'\x08':
-                    continue
-
-                else:
-                    choice = key.decode("utf-8").upper()
-
-                    if choice in ["N", "NORTH", "W"]:
-                        choice = "North"
-                    elif choice in ["S", "SOUTH"]:
-                        choice = "South"
-                    elif choice in ["A", "WEST"]:
-                        choice = "West"
-                    elif choice in ["D", "EAST"]:
-                        choice = "East"
-                    else:
-                        choice = ""
-
-            print("Moving:", choice)
+            if Map[str(New_Position)] not in ("None", "", "You"):
+                Map[str(New_Position)] = "You-" + Map[str(New_Position)]
+            else:
+                Map[str(New_Position)] = "You"
+            Hidden_Map[str(New_Position)] = "Visible"
             List_Of_Rooms = ["Burning Armory","Crumbling Bridge","Dark Ritual Room","Poison Swamp Chamber","Collapsing Ruins","Frozen Cavern","Storm Tower Top","Alchemist Lab","Blood Arena","Cave","Shadow Realm Floor"]
             index = "1"
             if Map[index] == "Player-Battle":
