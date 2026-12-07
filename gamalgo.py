@@ -1,4 +1,4 @@
-
+import os
 import random
 
 
@@ -12,6 +12,8 @@ class gamalgo:
             current += weight
             if roll <= current:
                 return enemy
+    def Clear():
+        os.system("cls" if os.name == "nt" else "clear")
 
 
 

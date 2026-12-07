@@ -40,7 +40,8 @@
                 "Duration": 0
             }
         },
-        "Gold": 99000
+        "Gold": 100000,
+        "Class": "None"
     },
     "Base_Stats": {
         "XP": 0,
@@ -264,6 +265,12 @@
             "Skill 3": {
                 "Status": "(Locked)"
             }
+        },
+        "The Hall of Classes": {
+            "Lock": "(Locked)",
+            "Inauguration": {
+                "Status": "(Locked)"
+            }
         }
     },
     "Unlocked_Functions": {
@@ -275,10 +282,13 @@
         },
         "Alchemy": {
             "Status": "(Locked)"
+        },
+        "The Hall of Classes": {
+            "Status": "(Locked)"
         }
     },
-    "Skill_Points": 2,
-    "Name": "it self",
+    "Skill_Points": 100,
+    "Name": "player",
     "Skills": {
         "Mana Blast": {
             "Damage": 20,
@@ -554,19 +564,19 @@
     "Statistics": {
         "Battles Fought": 1,
         "Battles Won": 0,
-        "Battles Lost": 1,
+        "Battles Lost": 0,
         "Enemies Killed": 0,
         "Damageless Battles Won": 0,
         "Bosses Killed": 0,
         "Training Sessions": 0,
         "Gold Earned": 0,
-        "Gold Spent": 1000,
+        "Gold Spent": 0,
         "Health Healed": 0,
         "Gear Forged": 0,
         "Potions Brewed": 0
     },
     "Skill Books": {
-        "Fireball": true,
+        "Fireball": false,
         "Headbutt": false,
         "Axe Kick": false,
         "Analysis": false,

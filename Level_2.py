@@ -1269,7 +1269,7 @@ class Level_2:
                     return Enemy1,Enemy1_Weakpoint
 
 
-            if place == "Wilderness":
+            if place == "Cave":
                 start_hour = 0
                 end_hour = 12
                 if start_hour <= now.hour < end_hour:

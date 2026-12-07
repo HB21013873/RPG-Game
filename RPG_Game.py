@@ -40,6 +40,7 @@ Class_Progression = {"Progress":0,"Milestone to reach":0,"Development":"0%"}
 name = "player"
 Move_Set = ()
 Memory = 4
+Floor_Type = {"1":"Undecided","2":"Undecided","3":"Undecided","4":"Undecided","5":"Undecided","6":"Undecided","7":"Undecided","8":"Undecided","9":"Undecided","10":"Undecided"}
 Chest_items = {"Skill Books":["Fireball","Headbutt","Axe Kick","Analysis","Heal","Grappling Vines","River Fist","Shock","Life Drain","Devour Essence","Purify","Spinning Back Kick","Ice Shard","Mud Shot","Tremor","Groundbreaker","Jab","Stone Slipstream","Domination","Corrupting Touch","Toxin Spray","Empower"],"Gear":{"Common":[""],"Uncommon":[""]}}
 Say = True
 Max_Limit = 25
@@ -722,7 +723,7 @@ while leave == False:
     Choice = "".join(Choice.split())
 
     if Choice in ["adventure","a","1"]:
-
+        print(Floor_Type)
         print("\n---------------------------------------------\n"f"               Climb The Tower\n---------------------------------------------\n"f"                    Arena\n""---------------------------------------------\n"f"                    Quests\n""---------------------------------------------\n")
         Choice = (input(""))
         Choice = Choice.lower()
@@ -748,7 +749,7 @@ while leave == False:
                     print("Not a Number between 1 and 100")
             if Tower_Level_Choice != "":
                 Player_copy = copy.deepcopy(Player)
-                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list)
+                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type)
                 Outcome = result[0]
                 Player["XP"] = result[1]
                 Statistics = result[2]
@@ -757,6 +758,7 @@ while leave == False:
                 inventory = result[5]
                 Amount_Used = result[6]
                 Proficiency = result[7]
+                Floor_Type = result[8]
                 Statistics["Battles Fought"] += 1
                 if Outcome == "Enemy Win":
                     print("\nYou lost... \n")
