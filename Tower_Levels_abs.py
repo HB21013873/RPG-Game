@@ -10,6 +10,7 @@ from Enemy_Battle_abs import Enemy_Battle as E_Battle
 from datetime import datetime
 from Player_Moves import Player_Move as PM
 from Player_Battle import Player_Battle as PB
+from gamalgo import gamalgo  
 tw = TW(delay=0.02, jitter=True)
 Player_Battle = PB.Overall_Player_Battle()
 typewriter = True
@@ -399,6 +400,7 @@ class Tower:
                     Enemy1_Skip = False
             if Turn_Time != 0:
              stop = input("\n\nPress enter to continue\n")
+             gamalgo.Clear()
 
             return  Enemy1,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Enemy1_Skip,Player_Skip,b,Enemy2,Enemy3
         def Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,**kwargs):
@@ -424,6 +426,7 @@ class Tower:
                     Enemy2_Skip = False
             if Turn_Time != 0:
                 stop = input("\n\nPress enter to continue\n")
+                gamalgo.Clear()
 
             return  Enemy2,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Enemy2_Skip,Player_Skip,b,Enemy1,Enemy3
         def Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,**kwargs):
@@ -450,36 +453,37 @@ class Tower:
                     Enemy3_Skip = False
             if Turn_Time != 0:
                 stop = input("\n\nPress enter to continue\n")
+                gamalgo.Clear()
 
             return  Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2
 
 
         def Generate_Map(Map,Hidden_Map):
             for index in range(1,26):
-                s = random.randint(1,8)            
+                s = random.randint(1,5)            
                 if s == 1:
-                    if place == "Dark Manor":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Burning Village":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Decrepit City":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Poison Swamp":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Collapsing Ruins":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Frozen Tundra":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Storm Tower":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Alchemist Headquarters":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Blood Colosseum":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Wilderness":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
-                    if place == "Shadow Realm":
-                        Areas = random.choice(["Forest", "Village", "Cave", "Lake", "Ruins"])
+                    if Area == "Dark Manor":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Burning Village":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Decrepit City":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Poison Swamp":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Collapsing Ruins":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Frozen Tundra":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Storm Tower":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Alchemist Headquarters":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Blood Colosseum":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Wilderness":
+                        Areas = random.choice(["Battle"])
+                    if Area == "Shadow Realm":
+                        Areas = random.choice(["Battle"])
                     Map[str(index)] = Areas
                 else:
                     Map[str(index)] = ""
@@ -498,6 +502,7 @@ class Tower:
             return Map,Hidden_Map
 
         def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper):
+
 
             if Tower_Level_Choice == 1:
                 if b >= 3:
@@ -1872,15 +1877,41 @@ class Tower:
                         Player_copy,n,Game = Player_Status_Effect(Player_copy,n,Game)
             return Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used   
         
+        def Boss_Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper):
+            pass
+            return Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used 
         start_hour = 21
         end_hour = 24
         now = datetime.now()
         if start_hour <= now.hour < end_hour:
-            place = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness","Shadow Realm"])
+            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness","Shadow Realm"])
         else:
-            place = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness"])
+            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness"])
 
-        Map = {"1": "None", "2": "None", "3": "None", "4": "None", "5": "None", "6": "None", "7": "None", "8": "None", "9": "None", "10": "None", "11": "None", "12": "None", "13": "None", "14": "None", "15": "None", "16": "None", "17": "None", "18": "None", "19": "None", "20": "None", "21": "None", "22": "None", "23": "None", "24": "None", "25": "None"}
+        if Area == "Burning Village":
+            place = "Burning Armory"
+        if Area == "Decrepit City":
+            place = "Crumbling Bridge"
+        if Area == "Dark Manor":
+            place = "Dark Ritual Room"
+        if Area == "Poison Swamp":
+            place = "Poison Swamp Chamber"
+        if Area == "Collapsing Ruins":
+            place = "Collapsing Ruins"
+        if Area == "Frozen Tundra":
+            place = "Frozen Cavern"
+        if Area == "Storm Tower":
+            place = "Storm Tower Top"
+        if Area == "Alchemist Headquarters":
+            place = "Alchemist Lab"
+        if Area == "Blood Colosseum":
+            place = "Blood Arena"
+        if Area == "Wilderness":
+            place = "Cave"
+        if Area == "Shadow Realm":
+            place = "Shadow Realm Floor"
+
+        Map = {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": "", "19": "", "20": "", "21": "", "22": "", "23": "", "24": "", "25": "","Placeholder":"None"}
 
         Hidden_Map = {"1": "[???]", "2": "[???]", "3": "[???]", "4": "[???]", "5": "[???]", "6": "[???]", "7": "[???]", "8": "[???]", "9": "[???]", "10": "[???]", "11": "[???]", "12": "[???]", "13": "[???]", "14": "[???]", "15": "[???]", "16": "[???]", "17": "[???]", "18": "[???]", "19": "[???]", "20": "[???]", "21": "[???]", "22": "[???]", "23": "[???]", "24": "[???]", "25": "[???]"}
 
@@ -1889,24 +1920,31 @@ class Tower:
         Map,Hidden_Map = Generate_Map(Map,Hidden_Map)
 
         choice = ""
-
+        index = ""
         while Main_Objective != True:
-
+            gamalgo.Clear()
+            print("                                                   ",Area)
             print(
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+\n"
-                f"| {(Map['1'] if Hidden_Map['1'] == 'Visible' else '[???]'):<15} | {(Map['2'] if Hidden_Map['2'] == 'Visible' else '[???]'):<15} | {(Map['3'] if Hidden_Map['3'] == 'Visible' else '[???]'):<15} | {(Map['4'] if Hidden_Map['4'] == 'Visible' else '[???]'):<15} | {(Map['5'] if Hidden_Map['5'] == 'Visible' else '[???]'):<15} |\n"
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+\n"
-                f"| {(Map['6'] if Hidden_Map['6'] == 'Visible' else '[???]'):<15} | {(Map['7'] if Hidden_Map['7'] == 'Visible' else '[???]'):<15} | {(Map['8'] if Hidden_Map['8'] == 'Visible' else '[???]'):<15} | {(Map['9'] if Hidden_Map['9'] == 'Visible' else '[???]'):<15} | {(Map['10'] if Hidden_Map['10'] == 'Visible' else '[???]'):<15} |\n"
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+\n"
-                f"| {(Map['11'] if Hidden_Map['11'] == 'Visible' else '[???]'):<15} | {(Map['12'] if Hidden_Map['12'] == 'Visible' else '[???]'):<15} | {(Map['13'] if Hidden_Map['13'] == 'Visible' else '[???]'):<15} | {(Map['14'] if Hidden_Map['14'] == 'Visible' else '[???]'):<15} | {(Map['15'] if Hidden_Map['15'] == 'Visible' else '[???]'):<15} |\n"
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+\n"
-                f"| {(Map['16'] if Hidden_Map['16'] == 'Visible' else '[???]'):<15} | {(Map['17'] if Hidden_Map['17'] == 'Visible' else '[???]'):<15} | {(Map['18'] if Hidden_Map['18'] == 'Visible' else '[???]'):<15} | {(Map['19'] if Hidden_Map['19'] == 'Visible' else '[???]'):<15} | {(Map['20'] if Hidden_Map['20'] == 'Visible' else '[???]'):<15} |\n"
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+\n"
-                f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<15} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<15} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<15} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<15} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<15} |\n"
-                "+-----------------+-----------------+-----------------+-----------------+-----------------+"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
+                f"| {(Map['1'] if Hidden_Map['1'] == 'Visible' else '[???]'):<20} | {(Map['2'] if Hidden_Map['2'] == 'Visible' else '[???]'):<20} | {(Map['3'] if Hidden_Map['3'] == 'Visible' else '[???]'):<20} | {(Map['4'] if Hidden_Map['4'] == 'Visible' else '[???]'):<20} | {(Map['5'] if Hidden_Map['5'] == 'Visible' else '[???]'):<20} |\n"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
+                f"| {(Map['6'] if Hidden_Map['6'] == 'Visible' else '[???]'):<20} | {(Map['7'] if Hidden_Map['7'] == 'Visible' else '[???]'):<20} | {(Map['8'] if Hidden_Map['8'] == 'Visible' else '[???]'):<20} | {(Map['9'] if Hidden_Map['9'] == 'Visible' else '[???]'):<20} | {(Map['10'] if Hidden_Map['10'] == 'Visible' else '[???]'):<20} |\n"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
+                f"| {(Map['11'] if Hidden_Map['11'] == 'Visible' else '[???]'):<20} | {(Map['12'] if Hidden_Map['12'] == 'Visible' else '[???]'):<20} | {(Map['13'] if Hidden_Map['13'] == 'Visible' else '[???]'):<20} | {(Map['14'] if Hidden_Map['14'] == 'Visible' else '[???]'):<20} | {(Map['15'] if Hidden_Map['15'] == 'Visible' else '[???]'):<20} |\n"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
+                f"| {(Map['16'] if Hidden_Map['16'] == 'Visible' else '[???]'):<20} | {(Map['17'] if Hidden_Map['17'] == 'Visible' else '[???]'):<20} | {(Map['18'] if Hidden_Map['18'] == 'Visible' else '[???]'):<20} | {(Map['19'] if Hidden_Map['19'] == 'Visible' else '[???]'):<20} | {(Map['20'] if Hidden_Map['20'] == 'Visible' else '[???]'):<20} |\n"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
+                f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<20} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<20} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<20} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<20} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<20} |\n"
+                "+----------------------+----------------------+----------------------+----------------------+----------------------+"
                 )
             print("Moving:", choice)
             print("\nUse Arrow Keys to Navigate")
+            if Map[index].removeprefix("You-") == "Battle":
+                Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Boss Battle":
+                Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Boss_Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
+                Main_Objective = True
             choice = ""
             while choice == "":
                 key = msvcrt.getch()
@@ -1949,12 +1987,6 @@ class Tower:
             else:
                 Map[str(New_Position)] = "You"
             Hidden_Map[str(New_Position)] = "Visible"
-            List_Of_Rooms = ["Burning Armory","Crumbling Bridge","Dark Ritual Room","Poison Swamp Chamber","Collapsing Ruins","Frozen Cavern","Storm Tower Top","Alchemist Lab","Blood Arena","Cave","Shadow Realm Floor"]
-            index = "1"
-            if Map[index] == "Player-Battle":
-                if Tower_Level_Choice == 1:
-                    Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
-                if Tower_Level_Choice == 2:
-                    Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
+            index = str(New_Position)
         return Outcome,Player["XP"],Statistics,Player["Gold"],Skill_Books,inventory,Amount_Used,Proficiency
             
