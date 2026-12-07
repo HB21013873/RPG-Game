@@ -1889,6 +1889,7 @@ class Tower:
             if current_area != "Undecided" and current_area in Remaining_Areas:
                 Remaining_Areas.remove(current_area)
         if start_hour <= now.hour < end_hour:
+<<<<<<< HEAD
             Remaining_Areas.append("Shadow Realm")
             if Tower_Level_Choice == 1:
                 if Floor_Type["1"] != "Undecided":
@@ -2044,6 +2045,35 @@ class Tower:
         if Area == "Shadow Realm":
             place = "Shadow Realm Floor"
 
+=======
+            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness","Shadow Realm"])
+        else:
+            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness"])
+
+        if Area == "Burning Village":
+            place = "Burning Armory"
+        if Area == "Decrepit City":
+            place = "Crumbling Bridge"
+        if Area == "Dark Manor":
+            place = "Dark Ritual Room"
+        if Area == "Poison Swamp":
+            place = "Poison Swamp Chamber"
+        if Area == "Collapsing Ruins":
+            place = "Collapsing Ruins"
+        if Area == "Frozen Tundra":
+            place = "Frozen Cavern"
+        if Area == "Storm Tower":
+            place = "Storm Tower Top"
+        if Area == "Alchemist Headquarters":
+            place = "Alchemist Lab"
+        if Area == "Blood Colosseum":
+            place = "Blood Arena"
+        if Area == "Wilderness":
+            place = "Cave"
+        if Area == "Shadow Realm":
+            place = "Shadow Realm Floor"
+
+>>>>>>> d6bf23c4db1463e742537e05b1cc2a9b50585398
         Map = {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": "", "19": "", "20": "", "21": "", "22": "", "23": "", "24": "", "25": "","Placeholder":"None"}
 
         Hidden_Map = {"1": "[???]", "2": "[???]", "3": "[???]", "4": "[???]", "5": "[???]", "6": "[???]", "7": "[???]", "8": "[???]", "9": "[???]", "10": "[???]", "11": "[???]", "12": "[???]", "13": "[???]", "14": "[???]", "15": "[???]", "16": "[???]", "17": "[???]", "18": "[???]", "19": "[???]", "20": "[???]", "21": "[???]", "22": "[???]", "23": "[???]", "24": "[???]", "25": "[???]"}
@@ -2053,7 +2083,11 @@ class Tower:
         Map,Hidden_Map = Generate_Map(Map,Hidden_Map)
 
         choice = ""
+<<<<<<< HEAD
         index = "Placeholder"
+=======
+        index = ""
+>>>>>>> d6bf23c4db1463e742537e05b1cc2a9b50585398
         while Main_Objective != True:
             gamalgo.Clear()
             print("                                                   ",Area)
@@ -2121,5 +2155,9 @@ class Tower:
                 Map[str(New_Position)] = "You"
             Hidden_Map[str(New_Position)] = "Visible"
             index = str(New_Position)
+<<<<<<< HEAD
         return Outcome,Player["XP"],Statistics,Player["Gold"],Skill_Books,inventory,Amount_Used,Proficiency,Floor_Type
+=======
+        return Outcome,Player["XP"],Statistics,Player["Gold"],Skill_Books,inventory,Amount_Used,Proficiency
+>>>>>>> d6bf23c4db1463e742537e05b1cc2a9b50585398
             
