@@ -400,7 +400,6 @@ class Tower:
                     Enemy1_Skip = False
             if Turn_Time != 0:
              stop = input("\n\nPress enter to continue\n")
-             gamalgo.Clear()
 
             return  Enemy1,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Enemy1_Skip,Player_Skip,b,Enemy2,Enemy3
         def Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,**kwargs):
@@ -426,7 +425,6 @@ class Tower:
                     Enemy2_Skip = False
             if Turn_Time != 0:
                 stop = input("\n\nPress enter to continue\n")
-                gamalgo.Clear()
 
             return  Enemy2,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Enemy2_Skip,Player_Skip,b,Enemy1,Enemy3
         def Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,**kwargs):
@@ -453,37 +451,91 @@ class Tower:
                     Enemy3_Skip = False
             if Turn_Time != 0:
                 stop = input("\n\nPress enter to continue\n")
-                gamalgo.Clear()
 
             return  Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2
 
 
         def Generate_Map(Map,Hidden_Map):
+            Map_Type = random.choice(["No Mana","No Retreat","Locked Boss","Clear","Endless Enemies"])
             for index in range(1,26):
-                s = random.randint(1,5)            
+                s = random.randint(1,4)            
                 if s == 1:
                     if Area == "Dark Manor":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Healing Circle": 15,
+                            "Grimhold Coffer": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Burning Village":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Campfire": 15,
+                            "Sturdy Vault": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Decrepit City":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Abandoned Bed": 15,
+                            "Abandoned Chest": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Poison Swamp":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Abandoned Settlement": 15,
+                            "Corpse": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Collapsing Ruins":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Abandoned Settlement": 15,
+                            "Treasure Trove": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Frozen Tundra":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Igloo": 15,
+                            "Frostlands Treasure": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Storm Tower":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Healing Potion": 15,
+                            "Wizard's Stash": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Alchemist Headquarters":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Healing Potion": 15,
+                            "Alchemy Stock": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Blood Colosseum":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Chambers": 15,
+                            "Champion's Winnings": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Wilderness":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Old Camp": 15,
+                            "Lost Treasure": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     if Area == "Shadow Realm":
-                        Areas = random.choice(["Battle"])
+                        Area_Chances = {
+                            "Battle": 25,
+                            "Forgotten Treasure": 10  
+                        }
+                        Areas = gamalgo.ratio(Area_Chances)
                     Map[str(index)] = Areas
                 else:
                     Map[str(index)] = ""
@@ -939,210 +991,7 @@ class Tower:
                                     Proficiency["Staff"] = "Expert"
                                 if Amount_Used["Staff"] == 10000:
                                     Proficiency["Staff"] = "Master"
-                            probability = random.random()
-                            if probability <= treasure_chance:
-                                u = random.random()
-                                if u <= 0.1:
-                                    award = random.choice(Chest_items["Skill Books"])
-                                    if award == "Fireball":
-                                        Skill_Books["Fireball"] = True
-                                    elif award == "Ice Shard":
-                                        Skill_Books["Ice Shard"] = True
-                                    elif award == "Shock":
-                                        Skill_Books["Shock"] = True
-                                    elif award == "Heal":
-                                        Skill_Books["Heal"] = True
-                                    elif award == "Analysis":
-                                        Skill_Books["Analysis"] = True
-                                    elif award == "River Fist":
-                                        Skill_Books["River Fist"] = True
-                                    elif award == "Purify":
-                                        Skill_Books["Purify"] = True
-                                    elif award == "Grappling Vines":
-                                        Skill_Books["Grappling Vines"] = True
-                                    elif award == "Domination":
-                                        Skill_Books["Domination"] = True
-                                    elif award == "Toxin Spray":
-                                        Skill_Books["Toxin Spray"] = True
-                                    elif award == "Life Drain":
-                                        Skill_Books["Life Drain"] = True
-                                    elif award == "Devour Essence":
-                                        Skill_Books["Devour Essence"] = True
-                                    elif award == "Empower":
-                                        Skill_Books["Empower"] = True
-                                    elif award == "Tremor":
-                                        Skill_Books["Tremor"] = True
-                                    elif award == "Corrupting Touch":
-                                        Skill_Books["Corrupting Touch"] = True
-                                    elif award == "Stone Slipstream":
-                                        Skill_Books["Stone Slipstream"] = True
-                                    elif award == "Mud Shot":
-                                        Skill_Books["Mud Shot"] = True
-                                    elif award == "Groundbreaker":
-                                        Skill_Books["Groundbreaker"] = True
-                                    elif award == "Spinning Back Kick":
-                                        Skill_Books["Spinning Back Kick"] = True
-                                    elif award == "Axe Kick":
-                                        Skill_Books["Axe Kick"] = True
-                                    elif award == "Headbutt":
-                                        Skill_Books["Headbutt"] = True
-                                elif u > 0.1 and u <= 0.4:
-                                    award = random.choice(["Copper Dagger","Crude Staff","Copper Helmet","Copper Chestplate","Copper Sword","Copper Axe","Copper Mace","Copper Spear","Copper Greatsword","Copper Bow","Copper Shield","Twig Wand","Copper Shoulder Guards","Copper Gardbrace","Copper Greaves","Copper Boots"])
-                                    if ("Copper Dagger" not in inventory["Gear"] and award == "Copper Dagger"):
-                                        inventory["Gear"].append("Copper Dagger")
-                                        print("Copper Dagger Acquired!")
-                                    elif ("Crude Staff" not in inventory["Gear"] and award == "Crude Staff"):
-                                        inventory["Gear"].append("Crude Staff")
-                                        print("Crude Staff Acquired!")
-                                    elif ("Copper Helmet" not in inventory["Gear"] and award == "Copper Helmet"):
-                                        inventory["Gear"].append("Copper Helmet")
-                                        print("Copper Helmet Acquired!")
-                                    elif ("Copper Chestplate" not in inventory["Gear"] and award == "Copper Chestplate"):
-                                        inventory["Gear"].append("Copper Chestplate")
-                                        print("Copper Chestplate Acquired!")
-                                    elif ("Copper Sword" not in inventory["Gear"] and award == "Copper Sword"):
-                                        inventory["Gear"].append("Copper Sword")
-                                        print("Copper Sword Acquired!")
-                                    elif ("Copper Axe" not in inventory["Gear"] and award == "Copper Axe"):
-                                        inventory["Gear"].append("Copper Axe")
-                                        print("Copper Axe Acquired!")
-                                    elif ("Copper Mace" not in inventory["Gear"] and award == "Copper Mace"):
-                                        inventory["Gear"].append("Copper Mace")
-                                        print("Copper Mace Acquired!")
-                                    elif ("Copper Spear" not in inventory["Gear"] and award == "Copper Spear"):
-                                        inventory["Gear"].append("Copper Spear")
-                                        print("Copper Spear Acquired!")
-                                    elif ("Copper Greatsword" not in inventory["Gear"] and award == "Copper Greatsword"):
-                                        inventory["Gear"].append("Copper Greatsword")
-                                        print("Copper Greatsword Acquired!")
-                                    elif ("Copper Bow" not in inventory["Gear"] and award == "Copper Bow"):
-                                        inventory["Gear"].append("Copper Bow")
-                                        print("Copper Bow Acquired!")
-                                    elif ("Copper Shield" not in inventory["Gear"] and award == "Copper Shield"):
-                                        inventory["Gear"].append("Copper Shield")
-                                        print("Copper Shield Acquired!")
-                                    elif ("Twig Wand" not in inventory["Gear"] and award == "Twig Wand"):
-                                        inventory["Gear"].append("Twig Wand")
-                                        print("Twig Wand Acquired!")
-                                    elif ("Copper Shoulder Guards" not in inventory["Gear"] and award == "Copper Shoulder Guards"):
-                                        inventory["Gear"].append("Copper Shoulder Guards")
-                                        print("Copper Shoulder Guards Acquired!")
-                                    elif ("Copper Gardbrace" not in inventory["Gear"] and award == "Copper Gardbrace"):
-                                        inventory["Gear"].append("Copper Gardbrace")
-                                        print("Copper Gardbrace Acquired!")
-                                    elif ("Copper Greaves" not in inventory["Gear"] and award == "Copper Greaves"):
-                                        inventory["Gear"].append("Copper Greaves")
-                                        print("Copper Greaves Acquired!")
-                                    elif ("Copper Boots" not in inventory["Gear"] and award == "Copper Boots"):
-                                        inventory["Gear"].append("Copper Boots")
-                                        print("Copper Boots Acquired!")
-                                    else:
-                                        print("\n\nItem Already Owned\n")
-                                elif u > 0.4 and u <= 0.7:
-                                    award = random.choice(["Bronze Dagger","Carved Staff","Bronze Helmet","Bronze Chestplate","Bronze Sword","Bronze Axe","Bronze Mace","Bronze Spear","Bronze Greatsword","Bronze Bow","Bronze Shield","Carved Wand","Bronze Shoulder Guards","Bronze Gardbrace","Bronze Greaves","Bronze Boots"])
-                                    if ("Bronze Dagger" not in inventory["Gear"] and award == "Bronze Dagger"):
-                                        inventory["Gear"].append("Bronze Dagger")
-                                        print("Bronze Dagger Acquired!")
-                                    elif ("Carved Staff" not in inventory["Gear"] and award == "Carved Staff"):
-                                        inventory["Gear"].append("Carved Staff")
-                                        print("Carved Staff Acquired!")
-                                    elif ("Bronze Helmet" not in inventory["Gear"] and award == "Bronze Helmet"):
-                                        inventory["Gear"].append("Bronze Helmet")
-                                        print("Bronze Helmet Acquired!")
-                                    elif ("Bronze Chestplate" not in inventory["Gear"] and award == "Bronze Chestplate"):
-                                        inventory["Gear"].append("Bronze Chestplate")
-                                        print("Bronze Chestplate Acquired!")
-                                    elif ("Bronze Sword" not in inventory["Gear"] and award == "Bronze Sword"):
-                                        inventory["Gear"].append("Bronze Sword")
-                                        print("Bronze Sword Acquired!")
-                                    elif ("Bronze Axe" not in inventory["Gear"] and award == "Bronze Axe"):
-                                        inventory["Gear"].append("Bronze Axe")
-                                        print("Bronze Axe Acquired!")
-                                    elif ("Bronze Mace" not in inventory["Gear"] and award == "Bronze Mace"):
-                                        inventory["Gear"].append("Bronze Mace")
-                                        print("Bronze Mace Acquired!")
-                                    elif ("Bronze Spear" not in inventory["Gear"] and award == "Bronze Spear"):
-                                        inventory["Gear"].append("Bronze Spear")
-                                        print("Bronze Spear Acquired!")
-                                    elif ("Bronze Greatsword" not in inventory["Gear"] and award == "Bronze Greatsword"):
-                                        inventory["Gear"].append("Bronze Greatsword")
-                                        print("Bronze Greatsword Acquired!")
-                                    elif ("Bronze Bow" not in inventory["Gear"] and award == "Bronze Bow"):
-                                        inventory["Gear"].append("Bronze Bow")
-                                        print("Bronze Bow Acquired!")
-                                    elif ("Bronze Shield" not in inventory["Gear"] and award == "Bronze Shield"):
-                                        inventory["Gear"].append("Bronze Shield")
-                                        print("Bronze Shield Acquired!")
-                                    elif ("Carved Wand" not in inventory["Gear"] and award == "Carved Wand"):
-                                        inventory["Gear"].append("Carved Wand")
-                                        print("Carved Wand Acquired!")
-                                    elif ("Bronze Shoulder Guards" not in inventory["Gear"] and award == "Bronze Shoulder Guards"):
-                                        inventory["Gear"].append("Bronze Shoulder Guards")
-                                        print("Bronze Shoulder Guards Acquired!")
-                                    elif ("Bronze Gardbrace" not in inventory["Gear"] and award == "Bronze Gardbrace"):
-                                        inventory["Gear"].append("Bronze Gardbrace")
-                                        print("Bronze Gardbrace Acquired!")
-                                    elif ("Bronze Greaves" not in inventory["Gear"] and award == "Bronze Greaves"):
-                                        inventory["Gear"].append("Bronze Greaves")
-                                        print("Bronze Greaves Acquired!")
-                                    elif ("Bronze Boots" not in inventory["Gear"] and award == "Bronze Boots"):
-                                        inventory["Gear"].append("Bronze Boots")
-                                        print("Bronze Boots Acquired!")
-                                    else:
-                                        print("\n\nItem Already Owned\n")
-                                else:
-                                    award = random.choice(["Iron Dagger","Runed Staff","Iron Helmet","Iron Chestplate","Iron Sword","Iron Axe","Iron Mace","Iron Spear","Iron Greatsword","Iron Bow","Iron Shield","Crystal Wand","Iron Shoulder Guards","Iron Gardbrace","Iron Greaves","Iron Boots"])
-                                    if ("Iron Dagger" not in inventory["Gear"] and award == "Iron Dagger"):
-                                        inventory["Gear"].append("Iron Dagger")
-                                        print("Iron Dagger Acquired!")
-                                    elif ("Runed Staff" not in inventory["Gear"] and award == "Runed Staff"):
-                                        inventory["Gear"].append("Runed Staff")
-                                        print("Runed Staff Acquired!")
-                                    elif ("Iron Helmet" not in inventory["Gear"] and award == "Iron Helmet"):
-                                        inventory["Gear"].append("Iron Helmet")
-                                        print("Iron Helmet Acquired!")
-                                    elif ("Iron Chestplate" not in inventory["Gear"] and award == "Iron Chestplate"):
-                                        inventory["Gear"].append("Iron Chestplate")
-                                        print("Iron Chestplate Acquired!")
-                                    elif ("Iron Sword" not in inventory["Gear"] and award == "Iron Sword"):
-                                        inventory["Gear"].append("Iron Sword")
-                                        print("Iron Sword Acquired!")
-                                    elif ("Iron Axe" not in inventory["Gear"] and award == "Iron Axe"):
-                                        inventory["Gear"].append("Iron Axe")
-                                        print("Iron Axe Acquired!")
-                                    elif ("Iron Mace" not in inventory["Gear"] and award == "Iron Mace"):
-                                        inventory["Gear"].append("Iron Mace")
-                                        print("Iron Mace Acquired!")
-                                    elif ("Iron Spear" not in inventory["Gear"] and award == "Iron Spear"):
-                                        inventory["Gear"].append("Iron Spear")
-                                        print("Iron Spear Acquired!")
-                                    elif ("Iron Greatsword" not in inventory["Gear"] and award == "Iron Greatsword"):
-                                        inventory["Gear"].append("Iron Greatsword")
-                                        print("Iron Greatsword Acquired!")
-                                    elif ("Iron Bow" not in inventory["Gear"] and award == "Iron Bow"):
-                                        inventory["Gear"].append("Iron Bow")
-                                        print("Iron Bow Acquired!")
-                                    elif ("Iron Shield" not in inventory["Gear"] and award == "Iron Shield"):
-                                        inventory["Gear"].append("Iron Shield")
-                                        print("Iron Shield Acquired!")
-                                    elif ("Crystal Wand" not in inventory["Gear"] and award == "Crystal Wand"):
-                                        inventory["Gear"].append("Crystal Wand")
-                                        print("Crystal Wand Acquired!")
-                                    elif ("Iron Shoulder Guards" not in inventory["Gear"] and award == "Iron Shoulder Guards"):
-                                        inventory["Gear"].append("Iron Shoulder Guards")
-                                        print("Iron Shoulder Guards Acquired!")
-                                    elif ("Iron Gardbrace" not in inventory["Gear"] and award == "Iron Gardbrace"):
-                                        inventory["Gear"].append("Iron Gardbrace")
-                                        print("Iron Gardbrace Acquired!")
-                                    elif ("Iron Greaves" not in inventory["Gear"] and award == "Iron Greaves"):
-                                        inventory["Gear"].append("Iron Greaves")
-                                        print("Iron Greaves Acquired!")
-                                    elif ("Iron Boots" not in inventory["Gear"] and award == "Iron Boots"):
-                                        inventory["Gear"].append("Iron Boots")
-                                        print("Iron Boots Acquired!")
-                                    else:
-                                        print("\n\nItem Already Owned\n")
-                            continue
+
                     elif b == 2:
                         if (Enemy1["Health"] <= 0) and (Enemy2["Health"] <= 0):
                             Battle_End = True
@@ -2044,33 +1893,6 @@ class Tower:
         if Area == "Shadow Realm":
             place = "Shadow Realm Floor"
 
-            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness","Shadow Realm"])
-        else:
-            Area = random.choice(["Burning Village","Decrepit City","Dark Manor","Poison Swamp","Collapsing Ruins","Frozen Tundra","Storm Tower","Alchemist Headquarters","Blood Colosseum","Wilderness"])
-
-        if Area == "Burning Village":
-            place = "Burning Armory"
-        if Area == "Decrepit City":
-            place = "Crumbling Bridge"
-        if Area == "Dark Manor":
-            place = "Dark Ritual Room"
-        if Area == "Poison Swamp":
-            place = "Poison Swamp Chamber"
-        if Area == "Collapsing Ruins":
-            place = "Collapsing Ruins"
-        if Area == "Frozen Tundra":
-            place = "Frozen Cavern"
-        if Area == "Storm Tower":
-            place = "Storm Tower Top"
-        if Area == "Alchemist Headquarters":
-            place = "Alchemist Lab"
-        if Area == "Blood Colosseum":
-            place = "Blood Arena"
-        if Area == "Wilderness":
-            place = "Cave"
-        if Area == "Shadow Realm":
-            place = "Shadow Realm Floor"
-
         Map = {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "7": "", "8": "", "9": "", "10": "", "11": "", "12": "", "13": "", "14": "", "15": "", "16": "", "17": "", "18": "", "19": "", "20": "", "21": "", "22": "", "23": "", "24": "", "25": "","Placeholder":"None"}
 
         Hidden_Map = {"1": "[???]", "2": "[???]", "3": "[???]", "4": "[???]", "5": "[???]", "6": "[???]", "7": "[???]", "8": "[???]", "9": "[???]", "10": "[???]", "11": "[???]", "12": "[???]", "13": "[???]", "14": "[???]", "15": "[???]", "16": "[???]", "17": "[???]", "18": "[???]", "19": "[???]", "20": "[???]", "21": "[???]", "22": "[???]", "23": "[???]", "24": "[???]", "25": "[???]"}
@@ -2085,19 +1907,19 @@ class Tower:
             gamalgo.Clear()
             print("                                                   ",Area)
             print(
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
-                f"| {(Map['1'] if Hidden_Map['1'] == 'Visible' else '[???]'):<20} | {(Map['2'] if Hidden_Map['2'] == 'Visible' else '[???]'):<20} | {(Map['3'] if Hidden_Map['3'] == 'Visible' else '[???]'):<20} | {(Map['4'] if Hidden_Map['4'] == 'Visible' else '[???]'):<20} | {(Map['5'] if Hidden_Map['5'] == 'Visible' else '[???]'):<20} |\n"
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
-                f"| {(Map['6'] if Hidden_Map['6'] == 'Visible' else '[???]'):<20} | {(Map['7'] if Hidden_Map['7'] == 'Visible' else '[???]'):<20} | {(Map['8'] if Hidden_Map['8'] == 'Visible' else '[???]'):<20} | {(Map['9'] if Hidden_Map['9'] == 'Visible' else '[???]'):<20} | {(Map['10'] if Hidden_Map['10'] == 'Visible' else '[???]'):<20} |\n"
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
-                f"| {(Map['11'] if Hidden_Map['11'] == 'Visible' else '[???]'):<20} | {(Map['12'] if Hidden_Map['12'] == 'Visible' else '[???]'):<20} | {(Map['13'] if Hidden_Map['13'] == 'Visible' else '[???]'):<20} | {(Map['14'] if Hidden_Map['14'] == 'Visible' else '[???]'):<20} | {(Map['15'] if Hidden_Map['15'] == 'Visible' else '[???]'):<20} |\n"
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
-                f"| {(Map['16'] if Hidden_Map['16'] == 'Visible' else '[???]'):<20} | {(Map['17'] if Hidden_Map['17'] == 'Visible' else '[???]'):<20} | {(Map['18'] if Hidden_Map['18'] == 'Visible' else '[???]'):<20} | {(Map['19'] if Hidden_Map['19'] == 'Visible' else '[???]'):<20} | {(Map['20'] if Hidden_Map['20'] == 'Visible' else '[???]'):<20} |\n"
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+\n"
-                f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<20} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<20} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<20} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<20} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<20} |\n"
-                "+----------------------+----------------------+----------------------+----------------------+----------------------+"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
+                f"| {(Map['1'] if Hidden_Map['1'] == 'Visible' else '[???]'):<35} | {(Map['2'] if Hidden_Map['2'] == 'Visible' else '[???]'):<35} | {(Map['3'] if Hidden_Map['3'] == 'Visible' else '[???]'):<35} | {(Map['4'] if Hidden_Map['4'] == 'Visible' else '[???]'):<35} | {(Map['5'] if Hidden_Map['5'] == 'Visible' else '[???]'):<35} |\n"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
+                f"| {(Map['6'] if Hidden_Map['6'] == 'Visible' else '[???]'):<35} | {(Map['7'] if Hidden_Map['7'] == 'Visible' else '[???]'):<35} | {(Map['8'] if Hidden_Map['8'] == 'Visible' else '[???]'):<35} | {(Map['9'] if Hidden_Map['9'] == 'Visible' else '[???]'):<35} | {(Map['10'] if Hidden_Map['10'] == 'Visible' else '[???]'):<35} |\n"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
+                f"| {(Map['11'] if Hidden_Map['11'] == 'Visible' else '[???]'):<35} | {(Map['12'] if Hidden_Map['12'] == 'Visible' else '[???]'):<35} | {(Map['13'] if Hidden_Map['13'] == 'Visible' else '[???]'):<35} | {(Map['14'] if Hidden_Map['14'] == 'Visible' else '[???]'):<35} | {(Map['15'] if Hidden_Map['15'] == 'Visible' else '[???]'):<35} |\n"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
+                f"| {(Map['16'] if Hidden_Map['16'] == 'Visible' else '[???]'):<35} | {(Map['17'] if Hidden_Map['17'] == 'Visible' else '[???]'):<35} | {(Map['18'] if Hidden_Map['18'] == 'Visible' else '[???]'):<35} | {(Map['19'] if Hidden_Map['19'] == 'Visible' else '[???]'):<35} | {(Map['20'] if Hidden_Map['20'] == 'Visible' else '[???]'):<35} |\n"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
+                f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<35} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<35} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<35} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<35} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<35} |\n"
+                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+"
                 )
-            print("Moving:", choice)
+            print("Moving:", choice,"                                                                                                                                                    Mana ",Player_copy["Mana"],"    ","Health ",Player_copy["Max Health"],"/",Player_copy["Health"])
             print("\nUse Arrow Keys to Navigate")
             if Map[index].removeprefix("You-") == "Battle":
                 Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
@@ -2105,6 +1927,470 @@ class Tower:
             if Map[index].removeprefix("You-") == "Boss Battle":
                 Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Boss_Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper)
                 Main_Objective = True
+            if Map[index].removeprefix("You-") == "Healing Circle":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Old Camp":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Campfire":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Abandoned Bed":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Abandoned Settlement":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Igloo":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Healing Potion":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Chambers":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                Player_copy["Health"] += round(Player_copy["Max Health"]/4)
+                print("\nHealth restored by 25%\n")
+            if Map[index].removeprefix("You-") == "Grimhold Coffer":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Sturdy Vault":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Abandoned Chest":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Corpse":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Treasure Trove":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Frostlands Treasure":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Wizard's Stash":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Alchemy Stock":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Map[index].removeprefix("You-") == "Champion's Winnings":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                u = random.random()
+                if u <= 0.1:
+                    award = random.choice(Chest_items["Skill Books"])
+                    if award == "Fireball":
+                        Skill_Books["Fireball"] = True
+                    elif award == "Ice Shard":
+                        Skill_Books["Ice Shard"] = True
+                    elif award == "Shock":
+                        Skill_Books["Shock"] = True
+                    elif award == "Heal":
+                        Skill_Books["Heal"] = True
+                    elif award == "Analysis":
+                        Skill_Books["Analysis"] = True
+                    elif award == "River Fist":
+                        Skill_Books["River Fist"] = True
+                    elif award == "Purify":
+                        Skill_Books["Purify"] = True
+                    elif award == "Grappling Vines":
+                        Skill_Books["Grappling Vines"] = True
+                    elif award == "Domination":
+                        Skill_Books["Domination"] = True
+                    elif award == "Toxin Spray":
+                        Skill_Books["Toxin Spray"] = True
+                    elif award == "Life Drain":
+                        Skill_Books["Life Drain"] = True
+                    elif award == "Devour Essence":
+                        Skill_Books["Devour Essence"] = True
+                    elif award == "Empower":
+                        Skill_Books["Empower"] = True
+                    elif award == "Tremor":
+                        Skill_Books["Tremor"] = True
+                    elif award == "Corrupting Touch":
+                        Skill_Books["Corrupting Touch"] = True
+                    elif award == "Stone Slipstream":
+                        Skill_Books["Stone Slipstream"] = True
+                    elif award == "Mud Shot":
+                        Skill_Books["Mud Shot"] = True
+                    elif award == "Groundbreaker":
+                        Skill_Books["Groundbreaker"] = True
+                    elif award == "Spinning Back Kick":
+                        Skill_Books["Spinning Back Kick"] = True
+                    elif award == "Axe Kick":
+                        Skill_Books["Axe Kick"] = True
+                    elif award == "Headbutt":
+                        Skill_Books["Headbutt"] = True
+                elif u > 0.1 and u <= 0.4:
+                    award = random.choice(["Copper Dagger","Crude Staff","Copper Helmet","Copper Chestplate","Copper Sword","Copper Axe","Copper Mace","Copper Spear","Copper Greatsword","Copper Bow","Copper Shield","Twig Wand","Copper Shoulder Guards","Copper Gardbrace","Copper Greaves","Copper Boots"])
+                    if ("Copper Dagger" not in inventory["Gear"] and award == "Copper Dagger"):
+                        inventory["Gear"].append("Copper Dagger")
+                        print("Copper Dagger Acquired!")
+                    elif ("Crude Staff" not in inventory["Gear"] and award == "Crude Staff"):
+                        inventory["Gear"].append("Crude Staff")
+                        print("Crude Staff Acquired!")
+                    elif ("Copper Helmet" not in inventory["Gear"] and award == "Copper Helmet"):
+                        inventory["Gear"].append("Copper Helmet")
+                        print("Copper Helmet Acquired!")
+                    elif ("Copper Chestplate" not in inventory["Gear"] and award == "Copper Chestplate"):
+                        inventory["Gear"].append("Copper Chestplate")
+                        print("Copper Chestplate Acquired!")
+                    elif ("Copper Sword" not in inventory["Gear"] and award == "Copper Sword"):
+                        inventory["Gear"].append("Copper Sword")
+                        print("Copper Sword Acquired!")
+                    elif ("Copper Axe" not in inventory["Gear"] and award == "Copper Axe"):
+                        inventory["Gear"].append("Copper Axe")
+                        print("Copper Axe Acquired!")
+                    elif ("Copper Mace" not in inventory["Gear"] and award == "Copper Mace"):
+                        inventory["Gear"].append("Copper Mace")
+                        print("Copper Mace Acquired!")
+                    elif ("Copper Spear" not in inventory["Gear"] and award == "Copper Spear"):
+                        inventory["Gear"].append("Copper Spear")
+                        print("Copper Spear Acquired!")
+                    elif ("Copper Greatsword" not in inventory["Gear"] and award == "Copper Greatsword"):
+                        inventory["Gear"].append("Copper Greatsword")
+                        print("Copper Greatsword Acquired!")
+                    elif ("Copper Bow" not in inventory["Gear"] and award == "Copper Bow"):
+                        inventory["Gear"].append("Copper Bow")
+                        print("Copper Bow Acquired!")
+                    elif ("Copper Shield" not in inventory["Gear"] and award == "Copper Shield"):
+                        inventory["Gear"].append("Copper Shield")
+                        print("Copper Shield Acquired!")
+                    elif ("Twig Wand" not in inventory["Gear"] and award == "Twig Wand"):
+                        inventory["Gear"].append("Twig Wand")
+                        print("Twig Wand Acquired!")
+                    elif ("Copper Shoulder Guards" not in inventory["Gear"] and award == "Copper Shoulder Guards"):
+                        inventory["Gear"].append("Copper Shoulder Guards")
+                        print("Copper Shoulder Guards Acquired!")
+                    elif ("Copper Gardbrace" not in inventory["Gear"] and award == "Copper Gardbrace"):
+                        inventory["Gear"].append("Copper Gardbrace")
+                        print("Copper Gardbrace Acquired!")
+                    elif ("Copper Greaves" not in inventory["Gear"] and award == "Copper Greaves"):
+                        inventory["Gear"].append("Copper Greaves")
+                        print("Copper Greaves Acquired!")
+                    elif ("Copper Boots" not in inventory["Gear"] and award == "Copper Boots"):
+                        inventory["Gear"].append("Copper Boots")
+                        print("Copper Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+                elif u > 0.4 and u <= 0.7:
+                    award = random.choice(["Bronze Dagger","Carved Staff","Bronze Helmet","Bronze Chestplate","Bronze Sword","Bronze Axe","Bronze Mace","Bronze Spear","Bronze Greatsword","Bronze Bow","Bronze Shield","Carved Wand","Bronze Shoulder Guards","Bronze Gardbrace","Bronze Greaves","Bronze Boots"])
+                    if ("Bronze Dagger" not in inventory["Gear"] and award == "Bronze Dagger"):
+                        inventory["Gear"].append("Bronze Dagger")
+                        print("Bronze Dagger Acquired!")
+                    elif ("Carved Staff" not in inventory["Gear"] and award == "Carved Staff"):
+                        inventory["Gear"].append("Carved Staff")
+                        print("Carved Staff Acquired!")
+                    elif ("Bronze Helmet" not in inventory["Gear"] and award == "Bronze Helmet"):
+                        inventory["Gear"].append("Bronze Helmet")
+                        print("Bronze Helmet Acquired!")
+                    elif ("Bronze Chestplate" not in inventory["Gear"] and award == "Bronze Chestplate"):
+                        inventory["Gear"].append("Bronze Chestplate")
+                        print("Bronze Chestplate Acquired!")
+                    elif ("Bronze Sword" not in inventory["Gear"] and award == "Bronze Sword"):
+                        inventory["Gear"].append("Bronze Sword")
+                        print("Bronze Sword Acquired!")
+                    elif ("Bronze Axe" not in inventory["Gear"] and award == "Bronze Axe"):
+                        inventory["Gear"].append("Bronze Axe")
+                        print("Bronze Axe Acquired!")
+                    elif ("Bronze Mace" not in inventory["Gear"] and award == "Bronze Mace"):
+                        inventory["Gear"].append("Bronze Mace")
+                        print("Bronze Mace Acquired!")
+                    elif ("Bronze Spear" not in inventory["Gear"] and award == "Bronze Spear"):
+                        inventory["Gear"].append("Bronze Spear")
+                        print("Bronze Spear Acquired!")
+                    elif ("Bronze Greatsword" not in inventory["Gear"] and award == "Bronze Greatsword"):
+                        inventory["Gear"].append("Bronze Greatsword")
+                        print("Bronze Greatsword Acquired!")
+                    elif ("Bronze Bow" not in inventory["Gear"] and award == "Bronze Bow"):
+                        inventory["Gear"].append("Bronze Bow")
+                        print("Bronze Bow Acquired!")
+                    elif ("Bronze Shield" not in inventory["Gear"] and award == "Bronze Shield"):
+                        inventory["Gear"].append("Bronze Shield")
+                        print("Bronze Shield Acquired!")
+                    elif ("Carved Wand" not in inventory["Gear"] and award == "Carved Wand"):
+                        inventory["Gear"].append("Carved Wand")
+                        print("Carved Wand Acquired!")
+                    elif ("Bronze Shoulder Guards" not in inventory["Gear"] and award == "Bronze Shoulder Guards"):
+                        inventory["Gear"].append("Bronze Shoulder Guards")
+                        print("Bronze Shoulder Guards Acquired!")
+                    elif ("Bronze Gardbrace" not in inventory["Gear"] and award == "Bronze Gardbrace"):
+                        inventory["Gear"].append("Bronze Gardbrace")
+                        print("Bronze Gardbrace Acquired!")
+                    elif ("Bronze Greaves" not in inventory["Gear"] and award == "Bronze Greaves"):
+                        inventory["Gear"].append("Bronze Greaves")
+                        print("Bronze Greaves Acquired!")
+                    elif ("Bronze Boots" not in inventory["Gear"] and award == "Bronze Boots"):
+                        inventory["Gear"].append("Bronze Boots")
+                        print("Bronze Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+                else:
+                    award = random.choice(["Iron Dagger","Runed Staff","Iron Helmet","Iron Chestplate","Iron Sword","Iron Axe","Iron Mace","Iron Spear","Iron Greatsword","Iron Bow","Iron Shield","Crystal Wand","Iron Shoulder Guards","Iron Gardbrace","Iron Greaves","Iron Boots"])
+                    if ("Iron Dagger" not in inventory["Gear"] and award == "Iron Dagger"):
+                        inventory["Gear"].append("Iron Dagger")
+                        print("Iron Dagger Acquired!")
+                    elif ("Runed Staff" not in inventory["Gear"] and award == "Runed Staff"):
+                        inventory["Gear"].append("Runed Staff")
+                        print("Runed Staff Acquired!")
+                    elif ("Iron Helmet" not in inventory["Gear"] and award == "Iron Helmet"):
+                        inventory["Gear"].append("Iron Helmet")
+                        print("Iron Helmet Acquired!")
+                    elif ("Iron Chestplate" not in inventory["Gear"] and award == "Iron Chestplate"):
+                        inventory["Gear"].append("Iron Chestplate")
+                        print("Iron Chestplate Acquired!")
+                    elif ("Iron Sword" not in inventory["Gear"] and award == "Iron Sword"):
+                        inventory["Gear"].append("Iron Sword")
+                        print("Iron Sword Acquired!")
+                    elif ("Iron Axe" not in inventory["Gear"] and award == "Iron Axe"):
+                        inventory["Gear"].append("Iron Axe")
+                        print("Iron Axe Acquired!")
+                    elif ("Iron Mace" not in inventory["Gear"] and award == "Iron Mace"):
+                        inventory["Gear"].append("Iron Mace")
+                        print("Iron Mace Acquired!")
+                    elif ("Iron Spear" not in inventory["Gear"] and award == "Iron Spear"):
+                        inventory["Gear"].append("Iron Spear")
+                        print("Iron Spear Acquired!")
+                    elif ("Iron Greatsword" not in inventory["Gear"] and award == "Iron Greatsword"):
+                        inventory["Gear"].append("Iron Greatsword")
+                        print("Iron Greatsword Acquired!")
+                    elif ("Iron Bow" not in inventory["Gear"] and award == "Iron Bow"):
+                        inventory["Gear"].append("Iron Bow")
+                        print("Iron Bow Acquired!")
+                    elif ("Iron Shield" not in inventory["Gear"] and award == "Iron Shield"):
+                        inventory["Gear"].append("Iron Shield")
+                        print("Iron Shield Acquired!")
+                    elif ("Crystal Wand" not in inventory["Gear"] and award == "Crystal Wand"):
+                        inventory["Gear"].append("Crystal Wand")
+                        print("Crystal Wand Acquired!")
+                    elif ("Iron Shoulder Guards" not in inventory["Gear"] and award == "Iron Shoulder Guards"):
+                        inventory["Gear"].append("Iron Shoulder Guards")
+                        print("Iron Shoulder Guards Acquired!")
+                    elif ("Iron Gardbrace" not in inventory["Gear"] and award == "Iron Gardbrace"):
+                        inventory["Gear"].append("Iron Gardbrace")
+                        print("Iron Gardbrace Acquired!")
+                    elif ("Iron Greaves" not in inventory["Gear"] and award == "Iron Greaves"):
+                        inventory["Gear"].append("Iron Greaves")
+                        print("Iron Greaves Acquired!")
+                    elif ("Iron Boots" not in inventory["Gear"] and award == "Iron Boots"):
+                        inventory["Gear"].append("Iron Boots")
+                        print("Iron Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+            if Map[index].removeprefix("You-") == "Lost Treasure":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+                u = random.random()
+                if u <= 0.1:
+                    award = random.choice(Chest_items["Skill Books"])
+                    if award == "Fireball":
+                        Skill_Books["Fireball"] = True
+                    elif award == "Ice Shard":
+                        Skill_Books["Ice Shard"] = True
+                    elif award == "Shock":
+                        Skill_Books["Shock"] = True
+                    elif award == "Heal":
+                        Skill_Books["Heal"] = True
+                    elif award == "Analysis":
+                        Skill_Books["Analysis"] = True
+                    elif award == "River Fist":
+                        Skill_Books["River Fist"] = True
+                    elif award == "Purify":
+                        Skill_Books["Purify"] = True
+                    elif award == "Grappling Vines":
+                        Skill_Books["Grappling Vines"] = True
+                    elif award == "Domination":
+                        Skill_Books["Domination"] = True
+                    elif award == "Toxin Spray":
+                        Skill_Books["Toxin Spray"] = True
+                    elif award == "Life Drain":
+                        Skill_Books["Life Drain"] = True
+                    elif award == "Devour Essence":
+                        Skill_Books["Devour Essence"] = True
+                    elif award == "Empower":
+                        Skill_Books["Empower"] = True
+                    elif award == "Tremor":
+                        Skill_Books["Tremor"] = True
+                    elif award == "Corrupting Touch":
+                        Skill_Books["Corrupting Touch"] = True
+                    elif award == "Stone Slipstream":
+                        Skill_Books["Stone Slipstream"] = True
+                    elif award == "Mud Shot":
+                        Skill_Books["Mud Shot"] = True
+                    elif award == "Groundbreaker":
+                        Skill_Books["Groundbreaker"] = True
+                    elif award == "Spinning Back Kick":
+                        Skill_Books["Spinning Back Kick"] = True
+                    elif award == "Axe Kick":
+                        Skill_Books["Axe Kick"] = True
+                    elif award == "Headbutt":
+                        Skill_Books["Headbutt"] = True
+                elif u > 0.1 and u <= 0.25:
+                    award = random.choice(["Copper Dagger","Crude Staff","Copper Helmet","Copper Chestplate","Copper Sword","Copper Axe","Copper Mace","Copper Spear","Copper Greatsword","Copper Bow","Copper Shield","Twig Wand","Copper Shoulder Guards","Copper Gardbrace","Copper Greaves","Copper Boots"])
+                    if ("Copper Dagger" not in inventory["Gear"] and award == "Copper Dagger"):
+                        inventory["Gear"].append("Copper Dagger")
+                        print("Copper Dagger Acquired!")
+                    elif ("Crude Staff" not in inventory["Gear"] and award == "Crude Staff"):
+                        inventory["Gear"].append("Crude Staff")
+                        print("Crude Staff Acquired!")
+                    elif ("Copper Helmet" not in inventory["Gear"] and award == "Copper Helmet"):
+                        inventory["Gear"].append("Copper Helmet")
+                        print("Copper Helmet Acquired!")
+                    elif ("Copper Chestplate" not in inventory["Gear"] and award == "Copper Chestplate"):
+                        inventory["Gear"].append("Copper Chestplate")
+                        print("Copper Chestplate Acquired!")
+                    elif ("Copper Sword" not in inventory["Gear"] and award == "Copper Sword"):
+                        inventory["Gear"].append("Copper Sword")
+                        print("Copper Sword Acquired!")
+                    elif ("Copper Axe" not in inventory["Gear"] and award == "Copper Axe"):
+                        inventory["Gear"].append("Copper Axe")
+                        print("Copper Axe Acquired!")
+                    elif ("Copper Mace" not in inventory["Gear"] and award == "Copper Mace"):
+                        inventory["Gear"].append("Copper Mace")
+                        print("Copper Mace Acquired!")
+                    elif ("Copper Spear" not in inventory["Gear"] and award == "Copper Spear"):
+                        inventory["Gear"].append("Copper Spear")
+                        print("Copper Spear Acquired!")
+                    elif ("Copper Greatsword" not in inventory["Gear"] and award == "Copper Greatsword"):
+                        inventory["Gear"].append("Copper Greatsword")
+                        print("Copper Greatsword Acquired!")
+                    elif ("Copper Bow" not in inventory["Gear"] and award == "Copper Bow"):
+                        inventory["Gear"].append("Copper Bow")
+                        print("Copper Bow Acquired!")
+                    elif ("Copper Shield" not in inventory["Gear"] and award == "Copper Shield"):
+                        inventory["Gear"].append("Copper Shield")
+                        print("Copper Shield Acquired!")
+                    elif ("Twig Wand" not in inventory["Gear"] and award == "Twig Wand"):
+                        inventory["Gear"].append("Twig Wand")
+                        print("Twig Wand Acquired!")
+                    elif ("Copper Shoulder Guards" not in inventory["Gear"] and award == "Copper Shoulder Guards"):
+                        inventory["Gear"].append("Copper Shoulder Guards")
+                        print("Copper Shoulder Guards Acquired!")
+                    elif ("Copper Gardbrace" not in inventory["Gear"] and award == "Copper Gardbrace"):
+                        inventory["Gear"].append("Copper Gardbrace")
+                        print("Copper Gardbrace Acquired!")
+                    elif ("Copper Greaves" not in inventory["Gear"] and award == "Copper Greaves"):
+                        inventory["Gear"].append("Copper Greaves")
+                        print("Copper Greaves Acquired!")
+                    elif ("Copper Boots" not in inventory["Gear"] and award == "Copper Boots"):
+                        inventory["Gear"].append("Copper Boots")
+                        print("Copper Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+                elif u > 0.25 and u <= 0.4:
+                    award = random.choice(["Bronze Dagger","Carved Staff","Bronze Helmet","Bronze Chestplate","Bronze Sword","Bronze Axe","Bronze Mace","Bronze Spear","Bronze Greatsword","Bronze Bow","Bronze Shield","Carved Wand","Bronze Shoulder Guards","Bronze Gardbrace","Bronze Greaves","Bronze Boots"])
+                    if ("Bronze Dagger" not in inventory["Gear"] and award == "Bronze Dagger"):
+                        inventory["Gear"].append("Bronze Dagger")
+                        print("Bronze Dagger Acquired!")
+                    elif ("Carved Staff" not in inventory["Gear"] and award == "Carved Staff"):
+                        inventory["Gear"].append("Carved Staff")
+                        print("Carved Staff Acquired!")
+                    elif ("Bronze Helmet" not in inventory["Gear"] and award == "Bronze Helmet"):
+                        inventory["Gear"].append("Bronze Helmet")
+                        print("Bronze Helmet Acquired!")
+                    elif ("Bronze Chestplate" not in inventory["Gear"] and award == "Bronze Chestplate"):
+                        inventory["Gear"].append("Bronze Chestplate")
+                        print("Bronze Chestplate Acquired!")
+                    elif ("Bronze Sword" not in inventory["Gear"] and award == "Bronze Sword"):
+                        inventory["Gear"].append("Bronze Sword")
+                        print("Bronze Sword Acquired!")
+                    elif ("Bronze Axe" not in inventory["Gear"] and award == "Bronze Axe"):
+                        inventory["Gear"].append("Bronze Axe")
+                        print("Bronze Axe Acquired!")
+                    elif ("Bronze Mace" not in inventory["Gear"] and award == "Bronze Mace"):
+                        inventory["Gear"].append("Bronze Mace")
+                        print("Bronze Mace Acquired!")
+                    elif ("Bronze Spear" not in inventory["Gear"] and award == "Bronze Spear"):
+                        inventory["Gear"].append("Bronze Spear")
+                        print("Bronze Spear Acquired!")
+                    elif ("Bronze Greatsword" not in inventory["Gear"] and award == "Bronze Greatsword"):
+                        inventory["Gear"].append("Bronze Greatsword")
+                        print("Bronze Greatsword Acquired!")
+                    elif ("Bronze Bow" not in inventory["Gear"] and award == "Bronze Bow"):
+                        inventory["Gear"].append("Bronze Bow")
+                        print("Bronze Bow Acquired!")
+                    elif ("Bronze Shield" not in inventory["Gear"] and award == "Bronze Shield"):
+                        inventory["Gear"].append("Bronze Shield")
+                        print("Bronze Shield Acquired!")
+                    elif ("Carved Wand" not in inventory["Gear"] and award == "Carved Wand"):
+                        inventory["Gear"].append("Carved Wand")
+                        print("Carved Wand Acquired!")
+                    elif ("Bronze Shoulder Guards" not in inventory["Gear"] and award == "Bronze Shoulder Guards"):
+                        inventory["Gear"].append("Bronze Shoulder Guards")
+                        print("Bronze Shoulder Guards Acquired!")
+                    elif ("Bronze Gardbrace" not in inventory["Gear"] and award == "Bronze Gardbrace"):
+                        inventory["Gear"].append("Bronze Gardbrace")
+                        print("Bronze Gardbrace Acquired!")
+                    elif ("Bronze Greaves" not in inventory["Gear"] and award == "Bronze Greaves"):
+                        inventory["Gear"].append("Bronze Greaves")
+                        print("Bronze Greaves Acquired!")
+                    elif ("Bronze Boots" not in inventory["Gear"] and award == "Bronze Boots"):
+                        inventory["Gear"].append("Bronze Boots")
+                        print("Bronze Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+                elif u > 0.4 and u <= 0.7:
+                    award = random.choice(["Iron Dagger","Runed Staff","Iron Helmet","Iron Chestplate","Iron Sword","Iron Axe","Iron Mace","Iron Spear","Iron Greatsword","Iron Bow","Iron Shield","Crystal Wand","Iron Shoulder Guards","Iron Gardbrace","Iron Greaves","Iron Boots"])
+                    if ("Iron Dagger" not in inventory["Gear"] and award == "Iron Dagger"):
+                        inventory["Gear"].append("Iron Dagger")
+                        print("Iron Dagger Acquired!")
+                    elif ("Runed Staff" not in inventory["Gear"] and award == "Runed Staff"):
+                        inventory["Gear"].append("Runed Staff")
+                        print("Runed Staff Acquired!")
+                    elif ("Iron Helmet" not in inventory["Gear"] and award == "Iron Helmet"):
+                        inventory["Gear"].append("Iron Helmet")
+                        print("Iron Helmet Acquired!")
+                    elif ("Iron Chestplate" not in inventory["Gear"] and award == "Iron Chestplate"):
+                        inventory["Gear"].append("Iron Chestplate")
+                        print("Iron Chestplate Acquired!")
+                    elif ("Iron Sword" not in inventory["Gear"] and award == "Iron Sword"):
+                        inventory["Gear"].append("Iron Sword")
+                        print("Iron Sword Acquired!")
+                    elif ("Iron Axe" not in inventory["Gear"] and award == "Iron Axe"):
+                        inventory["Gear"].append("Iron Axe")
+                        print("Iron Axe Acquired!")
+                    elif ("Iron Mace" not in inventory["Gear"] and award == "Iron Mace"):
+                        inventory["Gear"].append("Iron Mace")
+                        print("Iron Mace Acquired!")
+                    elif ("Iron Spear" not in inventory["Gear"] and award == "Iron Spear"):
+                        inventory["Gear"].append("Iron Spear")
+                        print("Iron Spear Acquired!")
+                    elif ("Iron Greatsword" not in inventory["Gear"] and award == "Iron Greatsword"):
+                        inventory["Gear"].append("Iron Greatsword")
+                        print("Iron Greatsword Acquired!")
+                    elif ("Iron Bow" not in inventory["Gear"] and award == "Iron Bow"):
+                        inventory["Gear"].append("Iron Bow")
+                        print("Iron Bow Acquired!")
+                    elif ("Iron Shield" not in inventory["Gear"] and award == "Iron Shield"):
+                        inventory["Gear"].append("Iron Shield")
+                        print("Iron Shield Acquired!")
+                    elif ("Crystal Wand" not in inventory["Gear"] and award == "Crystal Wand"):
+                        inventory["Gear"].append("Crystal Wand")
+                        print("Crystal Wand Acquired!")
+                    elif ("Iron Shoulder Guards" not in inventory["Gear"] and award == "Iron Shoulder Guards"):
+                        inventory["Gear"].append("Iron Shoulder Guards")
+                        print("Iron Shoulder Guards Acquired!")
+                    elif ("Iron Gardbrace" not in inventory["Gear"] and award == "Iron Gardbrace"):
+                        inventory["Gear"].append("Iron Gardbrace")
+                        print("Iron Gardbrace Acquired!")
+                    elif ("Iron Greaves" not in inventory["Gear"] and award == "Iron Greaves"):
+                        inventory["Gear"].append("Iron Greaves")
+                        print("Iron Greaves Acquired!")
+                    elif ("Iron Boots" not in inventory["Gear"] and award == "Iron Boots"):
+                        inventory["Gear"].append("Iron Boots")
+                        print("Iron Boots Acquired!")
+                    else:
+                        print("\n\nItem Already Owned\n")
+                else:
+                    gold_gotten = random.randint(10,50)
+                    gold_gotten *= Gold_Multiplier
+                    gold_gotten = round(gold_gotten)
+                    print("\n\nYou got ",gold_gotten," Gold\n")
+            if Map[index].removeprefix("You-") == "Forgotten Treasure":
+                Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
+            if Player_copy["Max Health"] < Player_copy["Health"]:
+                Player_copy["Health"] = Player_copy["Max Health"]
+
             choice = ""
             while choice == "":
                 key = msvcrt.getch()
