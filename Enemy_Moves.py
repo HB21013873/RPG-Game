@@ -935,12 +935,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 25   * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage += int( ((25 * target["Attack"]/  Player_copy["Defense"])/2))
                         Damage *= (1 + (target["Critical Damage"]/100))
@@ -990,12 +990,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
@@ -1103,12 +1103,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 25  * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
@@ -1169,12 +1169,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 25   * Player_copy["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
@@ -1308,12 +1308,12 @@ class Enemy_Move:
                     Enemy3 = kwargs.get("Enemy3",None)
                     
                     if Turn_Time >= 0.5:
-                        Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                        Enemy_Critical_Chance = target["Critical Chance"] / 100
                         if target["Category"] == "Beast":
                             Enemy_Critical_Chance *= 1.25
                             Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                         Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
+                        if Percentage <= Enemy_Critical_Chance:
                             Damage = int( 25 * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                             Damage *= (1 + (Player_copy["Critical Damage"]/100))
                         else:
@@ -1382,12 +1382,12 @@ class Enemy_Move:
                     Enemy3 = kwargs.get("Enemy3",None)
                     
                     if Turn_Time >= 0.5:
-                        Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                        Enemy_Critical_Chance = target["Critical Chance"] / 100
                         if target["Category"] == "Beast":
                             Enemy_Critical_Chance *= 1.25
                             Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                         Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
+                        if Percentage <= Enemy_Critical_Chance:
                             Damage = int( 10 * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                             Damage *= (1 + (Player_copy["Critical Damage"]/100))
                         else:
@@ -1456,12 +1456,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
@@ -1579,12 +1579,12 @@ class Enemy_Move:
                     Enemy2 = kwargs.get("Enemy2",None)
                     Enemy3 = kwargs.get("Enemy3",None)
                     
-                    Player_copy_Critical_Chance = target["Critical Chance"] / 100
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
                     if target["Category"] == "Beast":
                         Enemy_Critical_Chance *= 1.25
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
-                    if Percentage <= Player_copy_Critical_Chance:
+                    if Percentage <= Enemy_Critical_Chance:
                         Damage = int( 10    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
