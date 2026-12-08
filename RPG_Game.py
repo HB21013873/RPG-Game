@@ -91,7 +91,10 @@ def save_game(Say):
     "Amount Used": Amount_Used,
     "Quests": Quests,
     "Titles": Titles,
-    "Typewriter": typewriter
+    "Typewriter": typewriter,
+    "Floor Type": Floor_Type,
+    "Class Progression": Class_Progression,
+    "Method List": Method_list
     
     
 }
@@ -107,6 +110,7 @@ def load_game():
     global name, Skills, Spell_list, Combat_Skill_list,Base_Stats,Body_Condition,Gear,Player
     global Move_Set, Memory, Max_Limit, Statistics,skill_points,inventory,Skill_Tree,Unlocked_Functions
     global Skill_Books,Amount_Practiced,Weapon_Name,Helmet_Name,Shoulderwear_Name,Armwear_Name,Chestplate_Name,Legwear_Name,Footwear_Name,Proficiency,Amount_Used,QuestTitles,typewriter
+    global Floor_Type,Class_Progression,Method_list,Quests,Titles
     try:
         with open("SaveGame.json", "r") as file:
             data = json.load(file)
@@ -141,6 +145,9 @@ def load_game():
         Quests = data["Quests"]
         Titles = data["Titles"]
         typewriter = data["Typewriter"]
+        Floor_Type = data["Floor Type"]
+        Class_Progression = data["Class Progression"]
+        Method_list = data["Method List"]
         
         print("\nGame loaded.\n")
 
@@ -723,7 +730,6 @@ while leave == False:
     Choice = "".join(Choice.split())
 
     if Choice in ["adventure","a","1"]:
-        print(Floor_Type)
         print("\n---------------------------------------------\n"f"               Climb The Tower\n---------------------------------------------\n"f"                    Arena\n""---------------------------------------------\n"f"                    Quests\n""---------------------------------------------\n")
         Choice = (input(""))
         Choice = Choice.lower()
@@ -1169,12 +1175,12 @@ while leave == False:
             Width = 45
 
             print("\n" + "-" * Width)
-            print(f"{"Character Profile":^45}")
+            print(f'{"Character Profile":^45}')
             print("-" * Width)
             print(f"\nName: {name}")
 
             print("\n" + "-" * Width)
-            print(f"{"Equipped Gear":^45}")
+            print(f'{"Equipped Gear":^45}')
             print("-" * Width)
 
             Gear_Slots = {
@@ -1203,7 +1209,7 @@ while leave == False:
                     print("  None")
 
             print("\n" + "-" * Width)
-            print(f"{"Weaponry":^45}")
+            print(f'{"Weaponry":^45}')
             print("-" * Width)
 
             for Weapon, Stats in Gear["Type"]["Weapon"].items():
@@ -1213,7 +1219,7 @@ while leave == False:
                         print(f"    {Stat}: {Value}")
 
             print("\n" + "-" * Width)
-            print(f"{"Offhand":^45}")
+            print(f'{"Offhand":^45}')
             print("-" * Width)
 
             for Offhand, Stats in Gear["Type"]["Offhand"].items():
@@ -1235,12 +1241,12 @@ while leave == False:
                         Width = 45
             
                         print("\n" + "-" * Width)
-                        print(f"{"Character Profile":^45}")
+                        print(f'{"Character Profile":^45}')
                         print("-" * Width)
                         print(f"\nName: {name}")
             
                         print("\n" + "-" * Width)
-                        print(f"{"Equipped Gear":^45}")
+                        print(f'{"Equipped Gear":^45}')
                         print("-" * Width)
             
                         Gear_Slots = {
@@ -1269,7 +1275,7 @@ while leave == False:
                                 print("  None")
             
                         print("\n" + "-" * Width)
-                        print(f"{"Weaponry":^45}")
+                        print(f'{"Weaponry":^45}')
                         print("-" * Width)
             
                         for Weapon, Stats in Gear["Type"]["Weapon"].items():
@@ -1279,7 +1285,7 @@ while leave == False:
                                     print(f"    {Stat}: {Value}")
             
                         print("\n" + "-" * Width)
-                        print(f"{"Offhand":^45}")
+                        print(f'{"Offhand":^45}')
                         print("-" * Width)
             
                         for Offhand, Stats in Gear["Type"]["Offhand"].items():
