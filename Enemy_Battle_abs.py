@@ -5,6 +5,7 @@ import sys
 import builtins
 from Text_Writing_Style import TypeWriter as TW
 from Enemy_Moves import Enemy_Move as EM
+from gamalgo import gamalgo  
 tw = TW(delay=0.02, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
@@ -2418,3 +2419,155 @@ class Enemy_Battle:
 
 
         return  Enemy1,Enemy2,Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Player_Skip,Move,b
+    def Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,typewriters):
+        global typewriter
+        typewriter = typewriters
+        Spell_Caster = False
+        target = Boss
+
+        while True:
+            
+            if Boss["Mana"] > 0:
+                Spell_Caster = random.choice([False,True])
+            
+
+            if "Drake" in Boss["Type"]:
+                Attack_Chance = 0.8
+                Defense_Chance = 0.9
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Fireball": 25,
+                            "Flame Breath": 15,
+                            "Flame Wave": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Regenerate": 25,
+                            "Wing Guard": 15,
+                            "Bite": 10,
+                            "Tail Sweep": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Fireball": 25,
+                            "Flame Breath": 15,
+                            "Flame Wave": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Battle": 25,
+                            "Healing Circle": 15,
+                            "Grimhold Coffer": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Battle": 25,
+                            "Healing Circle": 15,
+                            "Grimhold Coffer": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Regenerate": 25,
+                            "Wing Guard": 15,
+                            "Bite": 10,
+                            "Tail Sweep": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+
+            if Boss["Category"] == "Undead":
+                if Attack_Chance <= 0.9 and Defense_Chance <= 0.9:
+                    Attack_Chance += 0.1
+                    Defense_Chance += 0.1
+                else:
+                    Attack_Chance = 1
+                    Defense_Chance = 0
+
+            if Boss["Category"] == "Humanoid":
+                if Attack_Chance >= 0.1:
+                    Attack_Chance -= 0.1
+                else:
+                    Attack_Chance = 0
+                    
+            if Boss["Category"] == "Demon":
+                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
+                    Attack_Chance += 0.2
+                    Defense_Chance += 0.2
+                else:
+                    Attack_Chance = 1
+                    Defense_Chance = 0
+            if Boss["Category"] == "Beast":
+                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
+                    Attack_Chance += 0.2
+                    Defense_Chance += 0.2
+                else:
+                    Attack_Chance = 1
+                    Defense_Chance = 0
+                    
+            if Boss["Category"] == "Abberation":
+                m = random.randint(1,3)
+                if m == 1:
+                    if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
+                        Attack_Chance += 0.2
+                        Defense_Chance += 0.2
+                    else:
+                        Attack_Chance = 1
+                        Defense_Chance = 0
+                if m == 2:
+                    if Attack_Chance >= 0.2:
+                        Attack_Chance -= 0.2
+                    else:
+                        Attack_Chance = 0
+                if m == 3:
+                    if Attack_Chance >= 0.2 and Defense_Chance >= 0.2:
+                        Attack_Chance -= 0.2
+                        Defense_Chance -= 0.2
+                    else:
+                        Attack_Chance = 0
+                        Defense_Chance = 0
+            if Boss["Category"] == "Construct":
+                if Attack_Chance >= 0.1:
+                    Attack_Chance -= 0.1
+                else:
+                    Attack_Chance = 0
+            if Boss["Category"] == "Elemental":
+                Boss["Magic Density"] *= 1.01
+                Boss["Magic Density"] = round(Boss["Magic Density"])
+            if Boss["Behaviour"] == "Aggressive":
+                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
+                    Attack_Chance += 0.2
+                    Defense_Chance += 0.2
+                else:
+                    Attack_Chance = 1
+                    Defense_Chance = 0
+            if Boss["Behaviour"] == "Defensive":
+                if Attack_Chance >= 0.1:
+                    Attack_Chance -= 0.1
+                else:
+                    Attack_Chance = 0
+            if Boss["Behaviour"] == "Evasive":
+                if Attack_Chance >= 0.1 and Defense_Chance >= 0.1:
+                    Attack_Chance -= 0.1
+                    Defense_Chance -= 0.1
+                else:
+                    Attack_Chance = 0
+                    Defense_Chance = 0
+
+            Move_Selected = Move
+            if Boss["Mana"] > 0:
+                if Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                if Move_Selected in ["Flame Breath"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                if Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Wall(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+        return Boss,Player_copy,Turn_Time,Player_Skip
