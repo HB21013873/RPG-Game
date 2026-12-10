@@ -807,6 +807,143 @@ class Enemy_Move:
                         print("It failed because there is not enough mana\n")
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
+                
+                def Flame_Breath(Player_copy,typewriters,**kwargs):
+                    global typewriter
+                    typewriter = typewriters
+                    target = kwargs.get("target",None)
+                    Turn_Time = kwargs.get("Turn_Time",None)
+                    Enemy1 = kwargs.get("Enemy1",None)
+                    Enemy2 = kwargs.get("Enemy2",None)
+                    Enemy3 = kwargs.get("Enemy3",None)
+
+                
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 25    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                    while True:
+                        try:   
+                                Mana_Amount = random.randint(1,target["Mana"])
+                                Damage_Amount = Mana_Amount * (25 / 50)
+                                Damage_Amount = round(Damage_Amount)
+                                Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
+                                Mana_Amount = round(Mana_Amount)
+                                if Mana_Amount > 0:
+                                    break
+                        except Exception as e:
+                            print("Error:", e)
+                    choice = "Flame Breath"
+                    if Mana_Amount < target["Mana"]:
+                        target["Mana"] -= Mana_Amount
+                        Evasion_Chance = random.randint(1,100)
+                        if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            Damage += Damage_Amount
+                            choice = "Flame Breath"
+                            if target["Attribute"] == "Fire":
+                                Damage *= 1.5
+                            if (Player_copy["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
+                                burn_chance = random.randint(1,5)
+                                if burn_chance == 1:
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("They have been burnt")
+
+                            Damage = round(Damage)
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(target["Type"],f"does {Damage} damage")
+                            
+                        else:
+                            print("They avoided the attack!")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 0.5
+                    return Player_copy,target,Turn_Time
+                def Flame_Wall(Player_copy,typewriters,**kwargs):
+                    global typewriter
+                    typewriter = typewriters
+                    target = kwargs.get("target",None)
+                    Turn_Time = kwargs.get("Turn_Time",None)
+                    Enemy1 = kwargs.get("Enemy1",None)
+                    Enemy2 = kwargs.get("Enemy2",None)
+                    Enemy3 = kwargs.get("Enemy3",None)
+
+                
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 25    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                    while True:
+                        try:   
+                                Mana_Amount = random.randint(1,target["Mana"])
+                                Damage_Amount = Mana_Amount * (25 / 50)
+                                Damage_Amount = round(Damage_Amount)
+                                Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
+                                Mana_Amount = round(Mana_Amount)
+                                if Mana_Amount > 0:
+                                    break
+                        except Exception as e:
+                            print("Error:", e)
+                    choice = "Flame Wall"
+                    if Mana_Amount < target["Mana"]:
+                        target["Mana"] -= Mana_Amount
+                        Evasion_Chance = random.randint(1,100)
+                        if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            Damage += Damage_Amount
+                            choice = "Flame Wall"
+                            if target["Attribute"] == "Fire":
+                                Damage *= 1.5
+                            if (Player_copy["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
+                                burn_chance = random.randint(1,5)
+                                if burn_chance == 1:
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("They have been burnt")
+
+                            Damage = round(Damage)
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(target["Type"],f"does {Damage} damage")
+                            
+                        else:
+                            print("They avoided the attack!")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 0.5
+                    return Player_copy,target,Turn_Time
             class Ice:
                 def Ice_Shard(Player_copy,typewriters,**kwargs):
                     global typewriter
