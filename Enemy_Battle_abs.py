@@ -2437,17 +2437,17 @@ class Enemy_Battle:
                 if Spell_Caster == True:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
-                            "Fireball": 25,
+                            "Molten Volley": 25,
                             "Flame Breath": 15,
-                            "Flame Wave": 10  
+                            "Flame Wave": 10,
+                            "Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
-                            "Regenerate": 25,
-                            "Wing Guard": 15,
-                            "Bite": 10,
-                            "Tail Sweep": 10  
+                            "Molten Volley": 25,
+                            "Incinerate": 15,
+                            "Flame Breath": 10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     else:
@@ -2460,16 +2460,17 @@ class Enemy_Battle:
                 elif Spell_Caster == False:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
-                            "Battle": 25,
-                            "Healing Circle": 15,
-                            "Grimhold Coffer": 10  
+                            "Bite": 25,
+                            "Tail Sweep": 15,
+                            "Hardened Scales": 10,
+                            "Aerial Impact":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
-                            "Battle": 25,
-                            "Healing Circle": 15,
-                            "Grimhold Coffer": 10  
+                            "Aerial Impact": 25,
+                            "Bite": 15,
+                            "Tail Slam": 10  
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     else:
@@ -2564,10 +2565,19 @@ class Enemy_Battle:
                 if Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
-                if Move_Selected in ["Flame Breath"] and Turn_Time >= 1:
+                elif Move_Selected in ["Flame Breath"] and Turn_Time >= 1:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
-                if Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:
+                elif Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Wall(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
+                elif Move_Selected in ["Molten Valley"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Molten_Volley(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Regenerate"] and Turn_Time >= 0.5:
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Incinerate"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break 
         return Boss,Player_copy,Turn_Time,Player_Skip
