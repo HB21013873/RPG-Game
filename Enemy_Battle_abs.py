@@ -2352,7 +2352,7 @@ class Enemy_Battle:
                         Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Head.Bite(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Slash"] and Turn_Time >= 0.5:
                         Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
@@ -2470,15 +2470,15 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Aerial Impact": 25,
                             "Bite": 15,
-                            "Tail Slam": 10  
+                            "Tail Slam": 10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     else:
                         Move_Chance = {
-                            "Regenerate": 25,
+                            "Hardened Scales": 25,
                             "Wing Guard": 15,
                             "Bite": 10,
-                            "Tail Sweep": 10  
+                            "Tail Sweep": 10
                         }
                         Move = gamalgo.ratio(Move_Chance)
 
@@ -2579,5 +2579,23 @@ class Enemy_Battle:
                     break
                 elif Move_Selected in ["Incinerate"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
-                    break 
+                    break
+                elif Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
+                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                        break
+                elif Move_Selected in ["Tail Slam"] and Turn_Time >= 1:
+                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Slam(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                        break
+                elif Move_Selected in ["Aerial Impact"] and Turn_Time >= 1:
+                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                        break
+                elif Move_Selected in ["Hardened Scales"] and Turn_Time >= 0.5:
+                    Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Wing Guard"] and Turn_Time >= 0.5:
+                    Boss,Turn_Time = EM.Melee_Moves.Body.Wing_Guard(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Bite(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
         return Boss,Player_copy,Turn_Time,Player_Skip
