@@ -2564,7 +2564,7 @@ class Enemy_Battle:
                 if Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
-                if Move_Selected in ["Flame Breath"] and Turn_Time >= 0.5:
+                if Move_Selected in ["Flame Breath"] and Turn_Time >= 1:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 if Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:

@@ -824,10 +824,10 @@ class Enemy_Move:
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
                     if Percentage <= Enemy_Critical_Chance:
-                        Damage = int( 25    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage = int( 50    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
-                        Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage = int( 50    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                     while True:
                         try:   
                                 Mana_Amount = random.randint(1,target["Mana"])
@@ -874,7 +874,7 @@ class Enemy_Move:
                             print("They avoided the attack!")
                     else:
                         print("It failed because there is not enough mana\n")
-                    Turn_Time -= 0.5
+                    Turn_Time -= 1
                     return Player_copy,target,Turn_Time
                 def Flame_Wall(Player_copy,typewriters,**kwargs):
                     global typewriter
