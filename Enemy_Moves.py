@@ -15,6 +15,112 @@ def print(*args, sep=" ", end="\n"):
         builtins.print(*args, sep=sep, end=end)
 class Enemy_Move:
     class Melee_Moves:
+        class Body:
+            def Hardened_Scales(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                Turn_Time = kwargs.get("Turn_Time",None)
+                target = kwargs.get("target",None)
+                Power = random.randint(target["Defense"]//100,target["Defense"]//20)
+                Power = round(Power)
+                target["Defense"] += Power
+                print(f"{Power} Defense has been gained")
+                Turn_Time -= 0.5
+                return target,Turn_Time
+            def Wing_Guard(target,typewriters,Turn_Time):
+                global typewriter
+                typewriter = typewriters
+                Power_Amount = ()
+                target["Buff"]["Value"] = random.randint(target["Defense"]//20,target["Defense"]//10)
+                target["Buff"]["Type"] = "Defense"
+                target["Buff"]["Duration"] = 1
+                target["Attack"] += target["Buff"]["Value"]
+                print(f"\n{target['Type']} has their body protected by its broad wings\n")
+                print(f" {Power_Amount} Defense is gained for 1 turns\n")
+                Turn_Time -= 0.5
+
+                return target,Turn_Time
+            def Hardened_Skin(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                Turn_Time = kwargs.get("Turn_Time",None)
+                target = kwargs.get("target",None)
+                Power = random.randint(target["Defense"]//100,target["Defense"]//20)
+                Power = round(Power)
+                target["Defense"] += Power
+                print(f"{Power} Defense has been gained")
+                Turn_Time -= 0.5
+                return target,Turn_Time
+            def Aerial_Impact(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                if 75 < target["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (65 * target["Attack"]/  Player_copy["Defense"]))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                            Damage = int( (65 * target["Attack"]/  Player_copy["Defense"]))
+                    Combat_cost = 75 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Aerial Impact"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                        Player_copy["Health"] -= Damage
+                        print(f"{choice} is used")
+                        print(target["Type"], f" does {Damage} damage")
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time
+            def Thrash(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                if 75 < target["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (70 * target["Attack"]/  Player_copy["Defense"]))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                            Damage = int( (70 * target["Attack"]/  Player_copy["Defense"]))
+                    Combat_cost = 75 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Thrash"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                        Player_copy["Health"] -= Damage
+                        print(f"{choice} is used")
+                        print(target["Type"], f" does {Damage} damage")
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time
         class Head:
             def Headbutt(Player_Skip,Player_copy,typewriters,**kwargs ):
                 global typewriter
@@ -61,6 +167,142 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time,Player_Skip
             
+            def Consumption(Player_copy,typewriters,**kwargs ):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+
+
+                if Turn_Time >= 0.5:
+                    if 10 < target["Stamina"]:
+                        Combat_cost = 10 * ( 1 - target["Magic Density"] /  500 )
+                        target["Stamina"] -= Combat_cost
+                        Evasion_Chance = random.randint(1,100)
+                        choice = "Consumption"
+                        if Evasion_Chance > (min(100,(Player_copy["Evasion"] * 1.5))):
+                            print("\nYou have been eaten\n")
+                            Player_copy["Health"] = 0
+                        else:
+                            print("They avoided the attack!")
+
+                    else:
+                        print("Not enough Stamina\n")
+                    Turn_Time -= 0.5
+                else:
+                    print("Not enough time")
+                return Player_copy,target,Turn_Time
+
+            def Crunch(Player_copy,typewriters,**kwargs ):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+
+                if Turn_Time >= 0.5:
+                    if 10 < target["Stamina"]:
+                        Percentage = random.random()
+                        Enemy_copy_Critical_Chance = target["Critical Chance"] / 100
+                        if target["Category"] == "Beast":
+                            Enemy_Critical_Chance *= 1.25
+                            Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                        if Percentage <= Enemy_copy_Critical_Chance:
+                            Damage = int(( 75 * target["Attack"]/  Player_copy["Defense"]) )
+                            Damage *= (1 + (target["Critical Damage"]/100))
+                            print("\n\nCritical Hit!\n")
+                        else:
+                                Damage = int(( 75 * target["Attack"]/  Player_copy["Defense"]) )
+                        Combat_cost = 10 * ( 1 - target["Magic Density"] /  500 )
+                        target["Stamina"] -= Combat_cost
+                        Evasion_Chance = random.randint(1,100)
+                        choice = "Crunch"
+                        Breaker = True
+                        if Evasion_Chance > (min(75,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            if (Player_copy["Max Health"] * 0.05) <= Damage:
+                                bleed_chance = random.random()
+                                
+                                if bleed_chance < 0.15 and (Damage >= (Player_copy["Max Health"] * 0.05) and Damage <= (Player_copy["Max Health"] * 0.1) ):
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("You are bleeding")
+                                if bleed_chance < 0.35 and (Damage >= (Player_copy["Max Health"] * 0.1) and Damage <= (Player_copy["Max Health"] * 0.15) ):
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("You are bleeding")
+                                if bleed_chance < 0.6 and (Damage >= (Player_copy["Max Health"] * 0.15) and Damage <= (Player_copy["Max Health"] * 0.2) ):
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("You are bleeding")
+                                if bleed_chance < 0.85 and (Damage >= (Player_copy["Max Health"] * 0.2) and Damage <= (Player_copy["Max Health"] * 0.3) ):
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("You are bleeding")
+                                if bleed_chance <= 1 and Damage >= (Player_copy["Max Health"] * 0.3):
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("You are bleeding")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("You are bleeding")
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(f"They do {Damage} damage")
+                        else:
+                            print("They avoided the attack!")
+
+                    else:
+                        print("Not enough Stamina\n")
+                    Turn_Time -= 0.5
+                else:
+                    print("Not enough time")
+                return Player_copy,target,Turn_Time
+
             def Bite(Player_copy,typewriters,**kwargs ):
                 global typewriter
                 typewriter = typewriters
@@ -172,7 +414,96 @@ class Enemy_Move:
                 return Player_copy,target,Turn_Time
 
         class Legs:
+            def Stomp(Player_copy,Enemy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target", None)
+                POI = kwargs.get("POI",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                if Turn_Time >= 1:
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 30   * target["Attack"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 30    * target["Attack"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
 
+                    choice = "Stomp"
+                    if 50 < target["Stamina"]:
+                        target["Stamina"] -= 50
+                        Evasion_Chance = random.randint(1,100)
+                        if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            choice = "Stomp"
+                            if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                                chance = random.randint(1,5)
+                                if chance == 1:
+                                    Player_Skip = True 
+                                    print("You are inflicted with stagger!\n")
+                                    Player_copy["Speed"] -= (Player_copy["Speed"] * random.uniform(0.1,0.2))
+                                    Player_copy["Evasion"] -= (Player_copy["Evasion"] * random.uniform(0.1,0.2))
+                        
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(f"They do {Damage} damage")
+                            
+                        else:
+                            print("You avoided the attack!")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 1
+                else:
+                    print("\nNot enough Time\n")
+                return Player_copy,target,Turn_Time,Player_Skip
+            def Pound(Player_copy,Enemy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target", None)
+                POI = kwargs.get("POI",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                if Turn_Time >= 1:
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 40   * target["Attack"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 40    * target["Attack"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+
+                    choice = "Pound"
+                    if 50 < target["Stamina"]:
+                        target["Stamina"] -= 50
+                        Evasion_Chance = random.randint(1,100)
+                        if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            choice = "Pound"
+                            if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                                chance = random.randint(1,5)
+                                if chance == 1:
+                                    Player_Skip = True 
+                                    print("You are inflicted with stagger!\n")
+                                    Player_copy["Speed"] -= (Player_copy["Speed"] * random.uniform(0.1,0.2))
+                                    Player_copy["Evasion"] -= (Player_copy["Evasion"] * random.uniform(0.1,0.2))
+                        
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(f"They do {Damage} damage")
+                            
+                        else:
+                            print("You avoided the attack!")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 1
+                else:
+                    print("\nNot enough Time\n")
+                return Player_copy,target,Turn_Time,Player_Skip
             def Front_Kick(Player_copy,typewriters,**kwargs):
                 global typewriter
                 typewriter = typewriters
@@ -340,7 +671,175 @@ class Enemy_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Turn_Time,Player_Skip
 
+            def Tail_Sweep(Player_Skip,Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                
+                if 100 < target["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (55 * target["Attack"])/  Player_copy["Defense"])
+                        Damage *= (1 + (Player_copy["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                        Damage = int( (55 * target["Attack"]) /  Player_copy["Defense"])
+                    Combat_cost = 50 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Tail Sweep"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                        if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                            chance = random.randint(1,5)
+                            if chance == 1:
+                                Player_Skip = True
+                                print("You are stunned!\n")
+
+                        print(f"{choice} is used")
+                        print(target["Type"],f" does {Damage} damage")
+                        Player_copy["Health"] -= Damage
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time,Player_Skip
+
+            def Tail_Slam(Player_Skip,Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                
+                if 50 < target["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (75 * target["Attack"])/  Player_copy["Defense"])
+                        Damage *= (1 + (Player_copy["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                        Damage = int( (75 * target["Attack"]) /  Player_copy["Defense"])
+                    Combat_cost = 50 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Tail Slam"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                        if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                            chance = random.randint(1,5)
+                            if chance == 1:
+                                Player_Skip = True
+                                print("You are stunned!\n")
+
+                        print(f"{choice} is used")
+                        print(target["Type"],f" does {Damage} damage")
+                        Player_copy["Health"] -= Damage
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time,Player_Skip
+
         class Arms:
+            def Crashing_Fist(Player_Skip,Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                if 100 < Player_copy["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (100 * target["Attack"]/  Player_copy["Defense"]) )
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                            Damage = int( (100 * Player_copy["Attack"]/  target["Defense"]) )
+                    Combat_cost = 100 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Crashing Fist"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * 3))):
+                        if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                            chance = random.randint(1,5)
+                            if chance == 1:
+                                Player_Skip = True
+                                print("You are stunned!\n")
+
+                        print(f"{choice} is used")
+                        print(target["Type"],f"does {Damage} damage")
+                        Player_copy["Health"] -= Damage
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time,Player_Skip
+            def Crude_Swing(Player_Skip,Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                if 100 < Player_copy["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (100 * target["Attack"]/  Player_copy["Defense"]) )
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                            Damage = int( (100 * Player_copy["Attack"]/  target["Defense"]) )
+                    Combat_cost = 100 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Crude Swing"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * 3))):
+                        if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
+                            chance = random.randint(1,5)
+                            if chance == 1:
+                                Player_Skip = True
+                                print("You are stunned!\n")
+
+                        print(f"{choice} is used")
+                        print(target["Type"],f"does {Damage} damage")
+                        Player_copy["Health"] -= Damage
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 1
+                return Player_copy,target,Turn_Time,Player_Skip
             def Aimed_Shot(Player_copy,typewriters,**kwargs):
                 global typewriter
                 typewriter = typewriters
@@ -687,8 +1186,8 @@ class Enemy_Move:
                         if (Player_copy["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
                             chance = random.randint(1,5)
                             if chance == 1:
-                                Enemy1_Skip = True
-                                print("The Enemy is stunned!\n")
+                                Player_Skip = True
+                                print("You are stunned!\n")
 
                         print(f"{choice} is used")
                         print(target["Type"],f"does {Damage} damage")
@@ -892,10 +1391,10 @@ class Enemy_Move:
                         Enemy_Critical_Chance = round(Enemy_Critical_Chance)
                     Percentage = random.random()
                     if Percentage <= Enemy_Critical_Chance:
-                        Damage = int( 25    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage = int( 30    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                         Damage *= (1 + (target["Critical Damage"]/100))
                     else:
-                        Damage = int( 25    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage = int( 30    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
                     while True:
                         try:   
                                 Mana_Amount = random.randint(1,target["Mana"])
@@ -911,9 +1410,73 @@ class Enemy_Move:
                     if Mana_Amount < target["Mana"]:
                         target["Mana"] -= Mana_Amount
                         Evasion_Chance = random.randint(1,100)
+                        Damage += Damage_Amount
+                        choice = "Flame Wall"
+                        if target["Attribute"] == "Fire":
+                            Damage *= 1.5
+                        if (Player_copy["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
+                            burn_chance = random.randint(1,5)
+                            if burn_chance == 1:
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("They have been burnt")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("They have been burnt")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("They have been burnt")
+
+                        Damage = round(Damage)
+
+                        Player_copy["Health"] -= Damage
+                        print(f"{choice} is used")
+                        print(target["Type"],f"does {Damage} damage")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 0.5
+                    return Player_copy,target,Turn_Time
+                def Molten_Volley(Player_copy,typewriters,**kwargs):
+                    global typewriter
+                    typewriter = typewriters
+                    target = kwargs.get("target",None)
+                    Turn_Time = kwargs.get("Turn_Time",None)
+                    Enemy1 = kwargs.get("Enemy1",None)
+                    Enemy2 = kwargs.get("Enemy2",None)
+                    Enemy3 = kwargs.get("Enemy3",None)
+
+                
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 75    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 75    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                    while True:
+                        try:   
+                                Mana_Amount = random.randint(1,target["Mana"])
+                                Damage_Amount = Mana_Amount * (25 / 50)
+                                Damage_Amount = round(Damage_Amount)
+                                Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
+                                Mana_Amount = round(Mana_Amount)
+                                if Mana_Amount > 0:
+                                    break
+                        except Exception as e:
+                            print("Error:", e)
+                    choice = "Molten Volley"
+                    if Mana_Amount < target["Mana"]:
+                        target["Mana"] -= Mana_Amount
+                        Evasion_Chance = random.randint(1,100)
                         if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
                             Damage += Damage_Amount
-                            choice = "Flame Wall"
+                            choice = "Molten Volley"
                             if target["Attribute"] == "Fire":
                                 Damage *= 1.5
                             if (Player_copy["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
@@ -942,7 +1505,75 @@ class Enemy_Move:
                             print("They avoided the attack!")
                     else:
                         print("It failed because there is not enough mana\n")
-                    Turn_Time -= 0.5
+                    Turn_Time -= 1
+                    return Player_copy,target,Turn_Time
+                def Incinerate(Player_copy,typewriters,**kwargs):
+                    global typewriter
+                    typewriter = typewriters
+                    target = kwargs.get("target",None)
+                    Turn_Time = kwargs.get("Turn_Time",None)
+                    Enemy1 = kwargs.get("Enemy1",None)
+                    Enemy2 = kwargs.get("Enemy2",None)
+                    Enemy3 = kwargs.get("Enemy3",None)
+
+                
+                    Enemy_Critical_Chance = target["Critical Chance"] / 100
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    Percentage = random.random()
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( 150    *  target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                        Damage *= (1 + (target["Critical Damage"]/100))
+                    else:
+                        Damage = int( 150    * target["Magic Damage"]    / (Player_copy["Defense"])    * (1 + target["Magic Density"] / 100))
+                    while True:
+                        try:   
+                                Mana_Amount = random.randint(1,target["Mana"])
+                                Damage_Amount = Mana_Amount * (25 / 50)
+                                Damage_Amount = round(Damage_Amount)
+                                Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
+                                Mana_Amount = round(Mana_Amount)
+                                if Mana_Amount > 0:
+                                    break
+                        except Exception as e:
+                            print("Error:", e)
+                    choice = "Incinerate"
+                    if Mana_Amount < target["Mana"]:
+                        target["Mana"] -= Mana_Amount
+                        Evasion_Chance = random.randint(1,100)
+                        if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                            Damage += Damage_Amount
+                            choice = "Incinerate"
+                            if target["Attribute"] == "Fire":
+                                Damage *= 1.5
+                            if (Player_copy["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
+                                burn_chance = random.randint(1,5)
+                                if burn_chance == 1:
+                                    if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                        print("They have been burnt")
+                                    elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                        Player_copy["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                        Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                        print("They have been burnt")
+
+                            Damage = round(Damage)
+
+                            Player_copy["Health"] -= Damage
+                            print(f"{choice} is used")
+                            print(target["Type"],f"does {Damage} damage")
+                            
+                        else:
+                            print("They avoided the attack!")
+                    else:
+                        print("It failed because there is not enough mana\n")
+                    Turn_Time -= 1.5
                     return Player_copy,target,Turn_Time
             class Ice:
                 def Ice_Shard(Player_copy,typewriters,**kwargs):
@@ -1788,6 +2419,31 @@ class Enemy_Move:
                     try:   
                         Mana_Amount = random.randint(1,target["Mana"])
                         Damage_Amount = Mana_Amount * (25 / 50)
+                        Damage_Amount = round(Damage_Amount)
+                        Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
+                        Mana_Amount = round(Mana_Amount)
+                        if Mana_Amount > 0:
+                            break
+                    except Exception as e:
+                        print("Error:", e)
+                if Mana_Amount < target["Mana"]:
+                    Power =  target["Magic Density"] *  (Mana_Amount /100)
+                    Power = round(Power)
+                    target["Health"] += Power
+                    print(f"{Power} Health has been healed")
+                else:
+                    print("Not Enough Mana")
+                Turn_Time -= 0.5
+                return target,Turn_Time
+            def Regenerate(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                Turn_Time = kwargs.get("Turn_Time",None)
+                target = kwargs.get("target",None)
+                while True:
+                    try:   
+                        Mana_Amount = random.randint(1,target["Mana"])
+                        Damage_Amount = Mana_Amount * (50 / 50)
                         Damage_Amount = round(Damage_Amount)
                         Mana_Amount = Mana_Amount * (1 + target["Magic Density"] /  500 )
                         Mana_Amount = round(Mana_Amount)
