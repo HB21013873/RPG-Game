@@ -2432,8 +2432,6 @@ class Enemy_Battle:
             
 
             if "Drake" in Boss["Type"]:
-                Attack_Chance = 0.8
-                Defense_Chance = 0.9
                 if Spell_Caster == True:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
@@ -2460,7 +2458,7 @@ class Enemy_Battle:
                 elif Spell_Caster == False:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
-                            "Bite": 25,
+                            "Crunch": 25,
                             "Tail Sweep": 15,
                             "Hardened Scales": 10,
                             "Aerial Impact":10
@@ -2469,7 +2467,7 @@ class Enemy_Battle:
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
                             "Aerial Impact": 25,
-                            "Bite": 15,
+                            "Crunch": 15,
                             "Tail Slam": 10
                         }
                         Move = gamalgo.ratio(Move_Chance)
@@ -2477,88 +2475,151 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Hardened Scales": 25,
                             "Wing Guard": 15,
-                            "Bite": 10,
+                            "Crunch": 10,
                             "Tail Sweep": 10
                         }
+
+            if "Lesser Demon Eligos" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Molten Volley": 25,
+                            "Flame Breath": 15,
+                            "Flame Wave": 10,
+                            "Regenerate":10
+                        }
                         Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Molten Volley": 25,
+                            "Incinerate": 15,
+                            "Flame Breath": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Fireball": 25,
+                            "Hellfire": 15,
+                            "Fire Hex": 10,
+                            "Regenerate": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Crunch": 25,
+                            "Tail Slam": 15,
+                            "Aerial Impact":10,
+                            "Slash":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Aerial Impact": 25,
+                            "Crunch": 15,
+                            "Tail Slam": 10,
+                            "Severance":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Slash": 25,
+                            "Wing Guard": 15,
+                            "Crunch": 10,
+                            "Tail Slam": 10
+                        }
 
-            if Boss["Category"] == "Undead":
-                if Attack_Chance <= 0.9 and Defense_Chance <= 0.9:
-                    Attack_Chance += 0.1
-                    Defense_Chance += 0.1
+            if "Ogre" in Boss["Type"]:
+                if Boss["Phase"] == "Enraged":
+                    Move_Chance = {
+                        "Crude Swing": 25,
+                        "Stomp": 15,
+                        "Hardened Skin": 10,
+                        "Crashing Fist": 10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
+                elif Boss["Phase"] == "Berserk":
+                    Move_Chance = {
+                        "Crashing Fist": 25,
+                        "Pound": 15,
+                        "Thrash": 10,
+                        "Consumption":10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
                 else:
-                    Attack_Chance = 1
-                    Defense_Chance = 0
+                    Move_Chance = {
+                        "Hardened Skin": 25,
+                        "Crude Swing": 15,
+                        "Stomp": 10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
 
-            if Boss["Category"] == "Humanoid":
-                if Attack_Chance >= 0.1:
-                    Attack_Chance -= 0.1
-                else:
-                    Attack_Chance = 0
-                    
-            if Boss["Category"] == "Demon":
-                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
-                    Attack_Chance += 0.2
-                    Defense_Chance += 0.2
-                else:
-                    Attack_Chance = 1
-                    Defense_Chance = 0
-            if Boss["Category"] == "Beast":
-                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
-                    Attack_Chance += 0.2
-                    Defense_Chance += 0.2
-                else:
-                    Attack_Chance = 1
-                    Defense_Chance = 0
-                    
-            if Boss["Category"] == "Abberation":
-                m = random.randint(1,3)
-                if m == 1:
-                    if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
-                        Attack_Chance += 0.2
-                        Defense_Chance += 0.2
+            if "Basilisk" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Toxin Spray": 25,
+                            "Noxious Breath": 15,
+                            "Petrification": 10,
+                            "Regenerate":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Noxious Breath": 25,
+                            "Petrification": 15,
+                            "Consumption": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
                     else:
-                        Attack_Chance = 1
-                        Defense_Chance = 0
-                if m == 2:
-                    if Attack_Chance >= 0.2:
-                        Attack_Chance -= 0.2
+                        Move_Chance = {
+                            "Toxin Spray": 25,
+                            "Noxious Breath": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Crunch": 25,
+                            "Tail Slam": 15,
+                            "Hardened Scales": 10,
+                            "Poisonous Fangs": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Crunch": 15,
+                            "Tail Slam": 10,
+                            "Poisonous Fangs": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
                     else:
-                        Attack_Chance = 0
-                if m == 3:
-                    if Attack_Chance >= 0.2 and Defense_Chance >= 0.2:
-                        Attack_Chance -= 0.2
-                        Defense_Chance -= 0.2
+                        Move_Chance = {
+                            "Hardened Scales": 25,
+                            "Crunch": 10,
+                            "Tail Sweep": 10,
+                        }
+
+            if "Pharoah" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Curse":25,
+                            "Pharoahs Will": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Curse": 25,
+                            "Pharoahs Will": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
                     else:
-                        Attack_Chance = 0
-                        Defense_Chance = 0
-            if Boss["Category"] == "Construct":
-                if Attack_Chance >= 0.1:
-                    Attack_Chance -= 0.1
-                else:
-                    Attack_Chance = 0
-            if Boss["Category"] == "Elemental":
-                Boss["Magic Density"] *= 1.01
-                Boss["Magic Density"] = round(Boss["Magic Density"])
-            if Boss["Behaviour"] == "Aggressive":
-                if Attack_Chance <= 0.8 and Defense_Chance <= 0.8:
-                    Attack_Chance += 0.2
-                    Defense_Chance += 0.2
-                else:
-                    Attack_Chance = 1
-                    Defense_Chance = 0
-            if Boss["Behaviour"] == "Defensive":
-                if Attack_Chance >= 0.1:
-                    Attack_Chance -= 0.1
-                else:
-                    Attack_Chance = 0
-            if Boss["Behaviour"] == "Evasive":
-                if Attack_Chance >= 0.1 and Defense_Chance >= 0.1:
-                    Attack_Chance -= 0.1
-                    Defense_Chance -= 0.1
-                else:
-                    Attack_Chance = 0
-                    Defense_Chance = 0
+                        Move_Chance = {
+                            "Curse": 25,
+                            "Pharoahs Will": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
 
             Move_Selected = Move
             if Boss["Mana"] > 0:
@@ -2571,31 +2632,55 @@ class Enemy_Battle:
                 elif Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Wall(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
-                elif Move_Selected in ["Molten Valley"] and Turn_Time >= 0.5:
+                elif Move_Selected in ["Molten Volley"] and Turn_Time >= 1:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Molten_Volley(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Regenerate"] and Turn_Time >= 0.5:
                     Boss,Turn_Time = EM.Spell_Moves.Support.Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                     break
-                elif Move_Selected in ["Incinerate"] and Turn_Time >= 0.5:
+                elif Move_Selected in ["Incinerate"] and Turn_Time >= 1.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
-                elif Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
-                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                        break
-                elif Move_Selected in ["Tail Slam"] and Turn_Time >= 1:
-                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Slam(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                        break
-                elif Move_Selected in ["Aerial Impact"] and Turn_Time >= 1:
-                        Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                        break
-                elif Move_Selected in ["Hardened Scales"] and Turn_Time >= 0.5:
-                    Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                    break
-                elif Move_Selected in ["Wing Guard"] and Turn_Time >= 0.5:
-                    Boss,Turn_Time = EM.Melee_Moves.Body.Wing_Guard(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                    break
-                elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Bite(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
-                    break
+            if Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Tail Slam"] and Turn_Time >= 1:
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Slam(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Aerial Impact"] and Turn_Time >= 1:
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Hardened Scales"] and Turn_Time >= 0.5:
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Wing Guard"] and Turn_Time >= 0.5:
+                Boss,Turn_Time = EM.Melee_Moves.Body.Wing_Guard(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Crunch"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Crunch(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Crude Swing"] and Turn_Time >= 1:
+                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crude_Swing(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Hardened Skin"] and Turn_Time >= 0.5:
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Skin(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Stomp"] and Turn_Time >= 1:
+                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Stomp(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Crashing Fist"] and Turn_Time >= 1:
+                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crashing_Fist(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Pound"] and Turn_Time >= 1:
+                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Pound(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Thrash"] and Turn_Time >= 1:
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Thrash(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Consumption"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Consumption(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            else:
+                Turn_Time -= Turn_Time
+                break
         return Boss,Player_copy,Turn_Time,Player_Skip
