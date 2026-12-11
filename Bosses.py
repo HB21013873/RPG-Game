@@ -7,6 +7,8 @@ from datetime import datetime
 from Enemy_Level_Up_abs import Level_Up_Enemy as L
 class Bosses:
     def Tier_1(Player_copy,Bosses,place):
+        print(place)
+        
         if place == "Burning Armory":
             Boss = copy.deepcopy(Bosses["Tier 1"]["Drake"])
             Boss["Level"] = random.randint(1,5)
@@ -16,7 +18,7 @@ class Bosses:
             Boss["Level"] = random.randint(1,5)
             Boss,Boss_Starting_Mana = L.Level_Up_Boss(Boss,Player_copy)
         if place == "Dark Ritual Room":
-            Boss = copy.deepcopy(Bosses["Tier 1"]["Drake"])
+            Boss = copy.deepcopy(Bosses["Tier 1"]["Lesser Demon Eligos"])
             Boss["Level"] = random.randint(1,5)
             Boss,Boss_Starting_Mana = L.Level_Up_Boss(Boss,Player_copy)
         if place == "Poison Swamp Chamber":
@@ -51,4 +53,5 @@ class Bosses:
             Boss = copy.deepcopy(Bosses["Tier 1"]["Wendigo"])
             Boss["Level"] = random.randint(1,5)
             Boss,Boss_Starting_Mana = L.Level_Up_Boss(Boss,Player_copy)
+        print(Boss)
         return Boss,Boss_Starting_Mana
