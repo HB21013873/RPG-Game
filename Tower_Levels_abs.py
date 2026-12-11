@@ -478,7 +478,7 @@ class Tower:
             else:
                 Map_Type = "None"
             for index in range(1,26):
-                s = random.randint(1,4)            
+                s = random.randint(1,5)            
                 if s == 1:
                     if Area == "Dark Manor":
                         Area_Chances = {
@@ -1271,6 +1271,16 @@ class Tower:
                     Boss["Attribute"] = "Aggressive"
                 if place == "Burning Armory":
                     print("\n The air grows hot as a Drake looms over you\n")
+                if place == "Crumbling Bridge":
+                    print("\n A shadow engulfs you as an Ogre towers over you\n")
+                if place == "Dark Ritual Room":
+                    print("\n A summoning circle starts to glow!\n")
+                    time.sleep(0.5)
+                    print("Summoning...\n")
+                    time.sleep(0.5)
+                    print("The Lesser Demon Eligos materialises at the base of the circle\n")
+                if place == "Collapsing Ruins":
+                    print("\n An ominous figure rises form its sarcophagus\n")
                 else:
                     print("Who is this?")
 
@@ -1291,11 +1301,41 @@ class Tower:
                     if x == 1:
                             Outcome = "Fled"
                             continue
-                    if Boss["Health"] <= Player_copy["Max Health"] / 2:
+                    if Boss["Health"] <= 0 and Boss["Phase"] == "Awakening":
+                        print(Boss["Type"]," has become enraged!\n")
                         Boss["Phase"] = "Enraged"
-                    if Boss["Health"] <= Player_copy["Max Health"] / 4:
-                        Boss["Phase"] = "Berserker"
-                    if Boss["Health"] <= 0:
+                        Boss["Attack"] *= 1.25
+                        Boss["Attack"] = round(Boss["Attack"])
+                        Boss["Defense"] *= 1.25
+                        Boss["Defense"] = round(Boss["Defense"])
+                        Boss["Speed"] *= 1.25
+                        Boss["Speed"] = round(Boss["Speed"])
+                        Boss["Stamina"] *= 1.25
+                        Boss["Stamina"] = round(Boss["Stamina"])
+                        Boss["Mana"] *= 1.25
+                        Boss["Mana"] = round(Boss["Mana"])
+                        Boss["Magic Density"] *= 1.25
+                        Boss["Magic Density"] = round(Boss["Magic Density"])
+                        Boss["Magic Damage"] *= 1.25
+                        Boss["Magic Damage"] = round(Boss["Magic Damage"])
+                    if Boss["Health"] <= 0 and Boss["Phase"] == "Enraged":
+                        print(Boss["Type"]," has become berserk!\n")
+                        Boss["Phase"] = "Berserk"
+                        Boss["Attack"] *= 1.25
+                        Boss["Attack"] = round(Boss["Attack"])
+                        Boss["Defense"] *= 1.25
+                        Boss["Defense"] = round(Boss["Defense"])
+                        Boss["Speed"] *= 1.25
+                        Boss["Speed"] = round(Boss["Speed"])
+                        Boss["Stamina"] *= 1.25
+                        Boss["Stamina"] = round(Boss["Stamina"])
+                        Boss["Mana"] *= 1.25
+                        Boss["Mana"] = round(Boss["Mana"])
+                        Boss["Magic Density"] *= 1.25
+                        Boss["Magic Density"] = round(Boss["Magic Density"])
+                        Boss["Magic Damage"] *= 1.25
+                        Boss["Magic Damage"] = round(Boss["Magic Damage"])
+                    if Boss["Health"] <= 0 and Boss["Phase"] == "Berserk":
                         Boss["Health"] = 0
                         xp_gained = Boss["XP"] * (Boss["Level"] /2)
                         xp_gained = round(xp_gained)
