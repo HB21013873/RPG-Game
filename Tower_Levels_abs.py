@@ -1281,6 +1281,12 @@ class Tower:
                     print("The Lesser Demon Eligos materialises at the base of the circle\n")
                 if place == "Collapsing Ruins":
                     print("\n An ominous figure rises form its sarcophagus\n")
+                if place == "Frozen Cavern":
+                    print("\n Through the raging snowstorm a yeti fades into view\n")
+                if place == "Storm Tower Top":
+                    print("\n A wizard shifts into the room and starts to coagulate mana\n")
+                if place == "Alchemist Lab":
+                    print("\n A thousand screams engulf the area as you lay eyes on an abomination\n")
                 else:
                     print("Who is this?")
 

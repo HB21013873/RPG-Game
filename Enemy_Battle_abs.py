@@ -2437,7 +2437,7 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Molten Volley": 25,
                             "Flame Breath": 15,
-                            "Flame Wave": 10,
+                            "Flame Wall": 10,
                             "Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
@@ -2452,7 +2452,7 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Fireball": 25,
                             "Flame Breath": 15,
-                            "Flame Wave": 10  
+                            "Flame Wall": 10  
                         }
                         Move = gamalgo.ratio(Move_Chance)
                 elif Spell_Caster == False:
@@ -2478,6 +2478,7 @@ class Enemy_Battle:
                             "Crunch": 10,
                             "Tail Sweep": 10
                         }
+                        Move = gamalgo.ratio(Move_Chance)
 
             if "Lesser Demon Eligos" in Boss["Type"]:
                 if Spell_Caster == True:
@@ -2485,7 +2486,7 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Molten Volley": 25,
                             "Flame Breath": 15,
-                            "Flame Wave": 10,
+                            "Flame Wall": 10,
                             "Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
@@ -2509,13 +2510,13 @@ class Enemy_Battle:
                         Move_Chance = {
                             "Crunch": 25,
                             "Tail Slam": 15,
-                            "Aerial Impact":10,
-                            "Slash":10
+                            "Soul Rend":10,
+                            "Demonic Claw":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
-                            "Aerial Impact": 25,
+                            "Soul Rend": 25,
                             "Crunch": 15,
                             "Tail Slam": 10,
                             "Severance":10
@@ -2523,12 +2524,12 @@ class Enemy_Battle:
                         Move = gamalgo.ratio(Move_Chance)
                     else:
                         Move_Chance = {
-                            "Slash": 25,
+                            "Demonic Claw": 25,
                             "Wing Guard": 15,
                             "Crunch": 10,
                             "Tail Slam": 10
                         }
-
+                        Move = gamalgo.ratio(Move_Chance)
             if "Ogre" in Boss["Type"]:
                 if Boss["Phase"] == "Enraged":
                     Move_Chance = {
@@ -2599,27 +2600,272 @@ class Enemy_Battle:
                             "Crunch": 10,
                             "Tail Sweep": 10,
                         }
-
+                        Move = gamalgo.ratio(Move_Chance)
             if "Pharoah" in Boss["Type"]:
                 if Spell_Caster == True:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
-                            "Curse":25,
-                            "Pharoahs Will": 15
+                            "Pharoahs Curse":25,
+                            "Pharoahs Will": 15,
+                            "Scarab Swarm":10,
+                            "Royal Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
-                            "Curse": 25,
-                            "Pharoahs Will": 15
+                            "Wrath Of Ra": 25,
+                            "Judgement Of Anubis": 15,
+                            "Divine Ascension":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
                     else:
                         Move_Chance = {
-                            "Curse": 25,
-                            "Pharoahs Will": 15
+                            "Pharoahs Curse": 25,
+                            "Pharoahs Will": 15,
+                            "Scarab Swarm":10,
+                            "Royal Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
+
+            if "Yeti" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Ice Shards": 25,
+                            "Frost Breath": 15,
+                            "Frost Nova": 10,
+                            "Regenerate":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Frost Breath": 25,
+                            "Frost Nova": 15,
+                            "Consumption": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Ice Shards": 25,
+                            "Regenerate": 15,
+                            "Hailstorm":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Glacial Gnash": 25,
+                            "Crashing Fist": 15,
+                            "Hardened Skin": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Crunch": 15,
+                            "Tail Slam": 10,
+                            "Collosal Impact": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Hardened Skin": 25,
+                            "Crunch": 10,
+                            "Crashing Fist": 10,
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+            if "Wizard" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Gravity Crush":25,
+                            "Mana Conversion": 15,
+                            "Arcane Spear":10,
+                            "Elemental Barrage":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Eternal Convergence": 25,
+                            "Dimensional Rift": 15,
+                            "Grand Cataclysm":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Ice Lance": 25,
+                            "Spell Disruption":15,
+                            "Mana Conversion":10,
+                            "Arcane Spear":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+            if "The Wailing Mass" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Unstable Mutation": 25,
+                            "Echoing Curse": 15,
+                            "Wailing Blast": 10,
+                            "Mass Regenerate":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Chorus Of Agony": 25,
+                            "Wrath Of The Damned": 15,
+                            "Consumption": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Wailing Blast": 25,
+                            "Phantom Chorus": 15,
+                            "Unstable Mutation":10,
+                            "Mass Regenerate": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Mass Slam": 25,
+                            "Crushing Embrace": 15,
+                            "Fleshquake": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Fleshquake": 15,
+                            "Consumption": 10,
+                            "Collosal Impact": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Mass Slam": 25,
+                            "Grasping Limbs": 10,
+                            "Bone Barrage": 10,
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+
+            if "Gnoll" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Earthshatter": 25,
+                            "Celestial Howl": 15,
+                            "Regenerate":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Wrath Of The Apex": 25,
+                            "Unbound Fury": 15
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Primal Roar": 25,
+                            "Regenerate": 15,
+                            "Earthshatter": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Mountain Breaker": 25,
+                            "Savage Mauling": 15,
+                            "Hardened Hide": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Savage Mauling": 25,
+                            "Mountain Breaker": 15,
+                            "Apex Strike": 10,
+                            "Consumption":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Hardened Hide": 25,
+                            "Brutal Slam": 15,
+                            "Crunch": 10,
+                            "Rending Claws": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+
+            if "Troll" in Boss["Type"]:
+                if Boss["Phase"] == "Enraged":
+                    Move_Chance = {
+                        "Crude Swing": 25,
+                        "Boulder Toss": 15,
+                        "Hardened Skin": 10,
+                        "Wild Claw Slashes": 10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
+                elif Boss["Phase"] == "Berserk":
+                    Move_Chance = {
+                        "Boulder Toss": 25,
+                        "Bone Snapper": 15,
+                        "Whirlwind Thrash": 10,
+                        "Consumption":10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
+                else:
+                    Move_Chance = {
+                        "Hardened Skin": 25,
+                        "Crude Swing": 15,
+                        "Wild Claw Slashes": 10
+                    }
+                    Move = gamalgo.ratio(Move_Chance)
+
+            if "Wendigo" in Boss["Type"]:
+                if Spell_Caster == True:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Soul Rend": 25,
+                            "Frozen Wasteland": 15,
+                            "Regenerate":10,
+                            "Despairing Gaze":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Soul Rend": 25,
+                            "Ethereal Rupture": 15,
+                            "Heart Of The Eternal Winter":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Frozen Wasteland": 25,
+                            "Regenerate": 15,
+                            "Frostbound Curse": 10  
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                elif Spell_Caster == False:
+                    if Boss["Phase"] == "Enraged":
+                        Move_Chance = {
+                            "Devouring Bite": 25,
+                            "Feral Mauling": 15,
+                            "Rending Claws": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    elif Boss["Phase"] == "Berserk":
+                        Move_Chance = {
+                            "Feral Mauling": 25,
+                            "Antlered Cataclysm": 15,
+                            "Devouring Bite": 10,
+                            "Consumption":10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+                    else:
+                        Move_Chance = {
+                            "Antler Gore": 15,
+                            "Devouring Bite": 10,
+                            "Rending Claws": 10
+                        }
+                        Move = gamalgo.ratio(Move_Chance)
+
 
             Move_Selected = Move
             if Boss["Mana"] > 0:
@@ -2640,6 +2886,12 @@ class Enemy_Battle:
                     break
                 elif Move_Selected in ["Incinerate"] and Turn_Time >= 1.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Hellfire"] and Turn_Time >= 1.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Hellfire(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Fire Hex"] and Turn_Time >= 1.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fire_Hex(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
             if Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
@@ -2679,6 +2931,12 @@ class Enemy_Battle:
                 break
             elif Move_Selected in ["Consumption"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Consumption(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Soul Rend"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Soul_Rend(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Demonic Claw"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Demonic_Claw(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
             else:
                 Turn_Time -= Turn_Time
