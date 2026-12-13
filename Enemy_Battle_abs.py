@@ -2893,6 +2893,9 @@ class Enemy_Battle:
                 elif Move_Selected in ["Fire Hex"] and Turn_Time >= 1.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fire_Hex(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
+                elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
             if Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
