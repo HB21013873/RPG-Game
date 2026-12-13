@@ -1199,6 +1199,111 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
+
+            def Severance(Player_copy,typewriters,**kwargs):
+                global typewriter
+                typewriter = typewriters
+                target = kwargs.get("target",None)
+                Turn_Time = kwargs.get("Turn_Time",None)
+                Enemy1 = kwargs.get("Enemy1",None)
+                Enemy2 = kwargs.get("Enemy2",None)
+                Enemy3 = kwargs.get("Enemy3",None)
+                
+                if 25 < target["Stamina"]:
+                    Percentage = random.random()
+                    Enemy_Critical_Chance = target["Critical Chance"] / 50
+                    if target["Category"] == "Beast":
+                        Enemy_Critical_Chance *= 1.25
+                        Enemy_Critical_Chance = round(Enemy_Critical_Chance)
+                    if Percentage <= Enemy_Critical_Chance:
+                        Damage = int( (25 * target["Attack"]/  Player_copy["Defense"]))
+                        Damage *= (1 + (target["Critical Damage"]/75))
+                        print("\n\nCritical Hit!\n")
+                    else:
+                            Damage = int( (25 * target["Attack"]/  Player_copy["Defense"]))
+                    Combat_cost = 25 * ( 1 - target["Magic Density"] /  500 )
+                    target["Stamina"] -= Combat_cost
+                    Evasion_Chance = random.randint(1,100)
+                    choice = "Severance"
+                    if Evasion_Chance > (min(50,(Player_copy["Evasion"] * (1 - (target["Accuracy"]/100))))):
+                        if (Player_copy["Max Health"] * 0.05) <= Damage:
+                            bleed_chance = random.random()
+                            
+                            if bleed_chance < 0.15 and (Damage >= (Player_copy["Max Health"] * 0.05) and Damage <= (Player_copy["Max Health"] * 0.1) ):
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("You are bleeding")
+                            if bleed_chance < 0.35 and (Damage >= (Player_copy["Max Health"] * 0.1) and Damage <= (Player_copy["Max Health"] * 0.15) ):
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("You are bleeding")
+                            if bleed_chance < 0.6 and (Damage >= (Player_copy["Max Health"] * 0.15) and Damage <= (Player_copy["Max Health"] * 0.2) ):
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("You are bleeding")
+                            if bleed_chance < 0.85 and (Damage >= (Player_copy["Max Health"] * 0.2) and Damage <= (Player_copy["Max Health"] * 0.3) ):
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("You are bleeding")
+                            if bleed_chance <= 1 and Damage >= (Player_copy["Max Health"] * 0.3):
+                                if Player_copy["Status Effects"]["Status 1"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 1"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 1"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 2"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 2"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 2"]["Duration"] = 3
+                                    print("You are bleeding")
+                                elif Player_copy["Status Effects"]["Status 3"]["Type"] == "None":
+                                    Player_copy["Status Effects"]["Status 3"]["Type"] = "Bleed"
+                                    Player_copy["Status Effects"]["Status 3"]["Duration"] = 3
+                                    print("You are bleeding")
+                        Player_copy["Health"] -= Damage
+                        print(f"{choice} is used")
+                        print(target["Type"], f" does {Damage} damage")
+                    else:
+                        print("They avoided the attack!")
+                else:
+                    print("Not enough Stamina\n")
+                Turn_Time -= 0.5
+                return Player_copy,target,Turn_Time
+
             def Quick_Stab(Player_copy,typewriters,**kwargs):
                 global typewriter
                 typewriter = typewriters

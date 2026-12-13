@@ -2938,6 +2938,9 @@ class Enemy_Battle:
             elif Move_Selected in ["Demonic Claw"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Demonic_Claw(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
+            elif Move_Selected in ["Severance"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Severance(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
             else:
                 Turn_Time -= Turn_Time
                 break
