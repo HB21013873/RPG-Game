@@ -12,6 +12,8 @@ from Player_Moves import Player_Move as PM
 from Player_Battle import Player_Battle as PB
 from gamalgo import gamalgo  
 from Bosses import Bosses as B
+import shutil
+import textwrap
 tw = TW(delay=0.02, jitter=True)
 Player_Battle = PB.Overall_Player_Battle()
 typewriter = True
@@ -575,6 +577,43 @@ class Tower:
                         Map[u] = "Boss Battle-Locked"
                     break
             return Map,Hidden_Map,Map_Type
+
+        def Format_Map(Map, Hidden_Map):
+            Terminal_Width = shutil.get_terminal_size().columns
+            Cell_Width = max(1, (Terminal_Width - 16) // 5)
+
+            Border = "+" + "+".join(["-" * (Cell_Width + 2)] * 5) + "+"
+
+            Result = Border + "\n"
+
+            for Row in range(5):
+                Cells = []
+
+                for Column in range(5):
+                    Position = str(Row * 5 + Column + 1)
+
+                    if Hidden_Map[Position] == "Visible":
+                        Name = Map[Position]
+                    else:
+                        Name = "[???]"
+
+                    Wrapped = textwrap.wrap(Name, width=Cell_Width) if Name else [""]
+                    Cells.append(Wrapped)
+
+                Row_Height = max(len(Cell) for Cell in Cells)
+
+                for Line in range(Row_Height):
+                    Result += "|"
+
+                    for Cell in Cells:
+                        Text = Cell[Line] if Line < len(Cell) else ""
+                        Result += f" {Text:<{Cell_Width}} |"
+
+                    Result += "\n"
+
+                Result += Border + "\n"
+
+            return Result
 
         def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type):
 
@@ -1719,20 +1758,8 @@ class Tower:
         while Main_Objective != True:
             gamalgo.Clear()
             print("                                                   ",Area)
-            print(
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
-                f"| {(Map['1'] if Hidden_Map['1'] == 'Visible' else '[???]'):<35} | {(Map['2'] if Hidden_Map['2'] == 'Visible' else '[???]'):<35} | {(Map['3'] if Hidden_Map['3'] == 'Visible' else '[???]'):<35} | {(Map['4'] if Hidden_Map['4'] == 'Visible' else '[???]'):<35} | {(Map['5'] if Hidden_Map['5'] == 'Visible' else '[???]'):<35} |\n"
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
-                f"| {(Map['6'] if Hidden_Map['6'] == 'Visible' else '[???]'):<35} | {(Map['7'] if Hidden_Map['7'] == 'Visible' else '[???]'):<35} | {(Map['8'] if Hidden_Map['8'] == 'Visible' else '[???]'):<35} | {(Map['9'] if Hidden_Map['9'] == 'Visible' else '[???]'):<35} | {(Map['10'] if Hidden_Map['10'] == 'Visible' else '[???]'):<35} |\n"
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
-                f"| {(Map['11'] if Hidden_Map['11'] == 'Visible' else '[???]'):<35} | {(Map['12'] if Hidden_Map['12'] == 'Visible' else '[???]'):<35} | {(Map['13'] if Hidden_Map['13'] == 'Visible' else '[???]'):<35} | {(Map['14'] if Hidden_Map['14'] == 'Visible' else '[???]'):<35} | {(Map['15'] if Hidden_Map['15'] == 'Visible' else '[???]'):<35} |\n"
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
-                f"| {(Map['16'] if Hidden_Map['16'] == 'Visible' else '[???]'):<35} | {(Map['17'] if Hidden_Map['17'] == 'Visible' else '[???]'):<35} | {(Map['18'] if Hidden_Map['18'] == 'Visible' else '[???]'):<35} | {(Map['19'] if Hidden_Map['19'] == 'Visible' else '[???]'):<35} | {(Map['20'] if Hidden_Map['20'] == 'Visible' else '[???]'):<35} |\n"
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+\n"
-                f"| {(Map['21'] if Hidden_Map['21'] == 'Visible' else '[???]'):<35} | {(Map['22'] if Hidden_Map['22'] == 'Visible' else '[???]'):<35} | {(Map['23'] if Hidden_Map['23'] == 'Visible' else '[???]'):<35} | {(Map['24'] if Hidden_Map['24'] == 'Visible' else '[???]'):<35} | {(Map['25'] if Hidden_Map['25'] == 'Visible' else '[???]'):<35} |\n"
-                "+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+-------------------------------------+"
-                )
-            print("Moving:", choice,"                                                                                                                                                    Mana ",Player_copy["Mana"],"    ","Health ",Player_copy["Max Health"],"/",Player_copy["Health"])
+            print(Format_Map(Map, Hidden_Map))
+            print("Moving:", choice,"\n\nMana ",Player_copy["Mana"],"    ","Health ",Player_copy["Max Health"],"/",Player_copy["Health"])
             print("\nUse Arrow Keys to Navigate")
             if Map[index].removeprefix("You-") == "Battle":
                 Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type)
