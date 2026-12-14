@@ -774,16 +774,23 @@ while leave == False:
 
 
     if Choice in ["adventure","a","1"]:
+        index = 0
         menu = ["Climb The Tower", "Arena", "Quests"]
         while True:
 
             print("\n\n\n")
+
+            print("-" * 45)
             for i, item in enumerate(menu):
+                
+                padding = (45 - len(item)) // 2
+
                 if i == index:
-                    print(f" >                {item}")
+                    print(" > " + " " * padding + item)
                 else:
-                    print(f"                  {item}")
-                print("---------------------------------------------")
+                    print("   " + " " * padding + item)
+
+                print("-" * 45)
 
             key = msvcrt.getch()
 
@@ -860,9 +867,13 @@ while leave == False:
             else:
                 print("Then go away!")
         elif Choice in ["quests","quest","q","3"]:
-            print("---------------------------------------------\n"f"                  Quests\n""---------------------------------------------\n\n")
+
+            index = 0
+    
             menu = ["Choose Specific Quest Category", "Show All"]
             while True:
+                print("\n\n\n")
+                print("-" * 45)
 
                 for i, item in enumerate(menu):
                     
@@ -884,11 +895,9 @@ while leave == False:
                     elif key2 == b'P':      
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
-                    Choice = menu[index].lower()
+                    decide = menu[index].lower()
                     break
-            decide = input("What method would you prefer?\n\n\n1. Show All\n\n2. Choose Specific Quest Categories\n").lower()
-            decide = "".join(decide.split())
-            if decide in ["1","showall","sa","s"]:
+            if decide in ["1","show all","sa","s"]:
                 print("\nNovice Slayer: [ Kill 100 Enemies ] ",Quests["Novice Slayer"],"\n")
                 print("\nVeteran Slayer: [ Kill 1,000 Enemies ] ",Quests["Veteran Slayer"],"\n")
                 print("\nLegendary Slayer: [ Kill 10,000 Enemies ] ",Quests["Legendary Slayer"],"\n")
@@ -956,11 +965,12 @@ while leave == False:
                 print("\nBehemoth: [ Heal 250,000 Health ] ",Quests["Behemoth"],"\n")
                 print("\nThe Jade Emperor: [ Heal 1,000,000 Health ] ",Quests["The Jade Emperor"],"\n")
                 
-            if decide in ["2","choosespecificquestcategories","csqc","c"]:
+            if decide in ["2","choose specific quest category","csqc","c"]:
+                index = 0
                 menu = ["Enemies Killed", "Training","Battles Fought","Battles Won","Battles Lost","Damageless battles Won","Bosses Killed","Gold Earned","Gold Spent","Health Healed"]
                 while True:
-
-
+                    print("\n\n\n")
+                    print("---------------------------------------------")
                     for i, item in enumerate(menu):
                         if i == index:
                             print(f" >                {item}")
@@ -977,11 +987,9 @@ while leave == False:
                         elif key2 == b'P':      
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
-                        Choice = menu[index].lower()
+                        decide = menu[index].lower()
                         break
-                decide = input("Choose the category of quest you would like to look at\n\n1. Enemies Killed\n2. Training\n3. Battles Fought\n4. Battles Won\n5. Battles Lost\n6. Damageless Battles Won\n7. Bosses Killed\n8. Gold Earned\n9. Gold Spent\n10. Health Healed\n\n").lower()
-                decide = "".join(decide.split())
-                if decide in ["1","enemieskilled","ek"]:
+                if decide in ["1","enemies killed","ek"]:
                     print("\nNovice Slayer: [ Kill 100 Enemies ] ",Quests["Novice Slayer"],"\n")
                     print("\nVeteran Slayer: [ Kill 1,000 Enemies ] ",Quests["Veteran Slayer"],"\n")
                     print("\nLegendary Slayer: [ Kill 10,000 Enemies ] ",Quests["Legendary Slayer"],"\n")
@@ -993,7 +1001,7 @@ while leave == False:
                     print("\nFanatic Trainer: [ Train 1,000 Times ] ",Quests["Fanatic Trainer"],"\n")
                     print("\nTireless: [ Train 5,000 Times ] ",Quests["Living Legend"],"\n")
                     print("\nPillar Of Discipline: [ Train 10,000 Times ] ",Quests["Pillar Of Discipline"],"\n")
-                if decide in ["3","battlesfought","bf"]:
+                if decide in ["3","battles fought","bf"]:
                     print("\nRecruit: [ Fight 25 Battles ] ",Quests["Recruit"],"\n")
                     print("\nFighter: [ Fight 100 Battles ] ",Quests["Fighter"],"\n")
                     print("\nVeteran: [ Fight 250 Battles ] ",Quests["Veteran"],"\n")
@@ -1005,43 +1013,43 @@ while leave == False:
                     print("\nConqueror: [ Fight 25,000 Battles ] ",Quests["Conqueror"],"\n")
                     print("\nLiving Legend: [ Fight 50,000 Battles ] ",Quests["Living Legend"],"\n")
                     print("\nEternal Warrior: [ Fight 100,000 Battles ] ",Quests["Eternal Warrior"],"\n")
-                if decide in ["4","battleswon","bw"]:
+                if decide in ["4","battles won","bw"]:
                     print("\nWinner: [ Win 50 Battles ] ",Quests["Winner"],"\n")
                     print("\nThe Professional: [ Win 500 Battles ] ",Quests["The Professional"],"\n")
                     print("\nIndomitable: [ Win 2,500 Battles ] ",Quests["Indomitable"],"\n")
                     print("\nUnstoppable Force: [ Win 10,000 Battles ] ",Quests["Unstoppable Force"],"\n")
                     print("\nThe One Above All: [ Win 25,000 Battles ] ",Quests["The One Above All"],"\n")
-                if decide in ["5","battleslost","bw"]:
+                if decide in ["5","battles lost","bw"]:
                     print("\nLoser: [ Lose 50 Battles ] ",Quests["Loser"],"\n")
                     print("\nScarred: [ Lose 500 Battles ] ",Quests["Scarred"],"\n")
                     print("\nTenacious: [ Lose 2,500 Battles ] ",Quests["Tenacious"],"\n")
                     print("\nThe Immovable: [ Lose 10,000 Battles ] ",Quests["The Immovable"],"\n")
                     print("\nThe Ever Enduring: [ Lose 25,000 Battles ] ",Quests["The Ever Enduring"],"\n")
-                if decide in ["6","damagelessbattleswon","dbw"]:
+                if decide in ["6","damageless battles won","dbw"]:
                     print("\nUnscathed: [ Win 10 Damageless Battles ] ",Quests["Unscathed"],"\n")
                     print("\nFlawless Victor: [ Win 50 Damageless Battles ] ",Quests["Flawless Victor"],"\n")
                     print("\nPhantom Menace: [ Win 250 Damageless Battles ] ",Quests["Phantom Menace"],"\n")
                     print("\nUntouchable Duelist: [ Win 1,000 Damageless Battles ] ",Quests["Untouchable Duelist"],"\n")
                     print("\nThe Peerless Champion: [ Win 5,000 Damageless Battles ] ",Quests["The Peerless Champion"],"\n")
-                if decide in ["7","bosseskilled","bk"]:
+                if decide in ["7","bosses killed","bk"]:
                     print("\nBoss Demolisher: [ Kill 5 Bosses ] ",Quests["Boss Demolisher"],"\n")
                     print("\nGiant Annihilator: [ Kill 50 Bosses ] ",Quests["Giant Annihilator"],"\n")
                     print("\nThe Bane Of Titans: [ Kill 250 Bosses ] ",Quests["The Bane Of Titans"],"\n")
                     print("\nLegend Hunter: [ Kill 1,000 Bosses ] ",Quests["Legend Hunter"],"\n")
                     print("\nOne Of The Greats: [ Kill 2,500 Bosses ] ",Quests["One Of The Greats"],"\n")
-                if decide in ["8","goldearned","ge"]:
+                if decide in ["8","gold earned","ge"]:
                     print("\nPenny Pincher: [ Earn 1,000 Gold ] ",Quests["Penny Pincher"],"\n")
                     print("\nHoarder: [ Earn 10,000 Gold ] ",Quests["Hoarder"],"\n")
                     print("\nNoble: [ Earn 100,000 Gold ] ",Quests["Noble"],"\n")
                     print("\nTycoon: [ Earn 1,000,000 Gold ] ",Quests["Tycoon"],"\n")
                     print("\nMidas: [ Earn 10,000,000 Gold ] ",Quests["Midas"],"\n")
-                if decide in ["9","goldspent","gp"]:
+                if decide in ["9","gold spent","gp"]:
                     print("\nSpender: [ Spend 1,000 Gold ] ",Quests["Spender"],"\n")
                     print("\nBig Spender: [ Spend 10,000 Gold ] ",Quests["Big Spender"],"\n")
                     print("\nHigh Roller: [ Spend 100,000 Gold ] ",Quests["High Roller"],"\n")
                     print("\nDeep Pockets: [ Spend 1,000,000 Gold ] ",Quests["Deep Pockets"],"\n")
                     print("\nPatron Of Treasure: [ Spend 10,000,000 Gold ] ",Quests["Patron Of Treasure"],"\n")
-                if decide in ["10","healthhealed","h","hh"]:
+                if decide in ["10","health healed","h","hh"]:
                     print("\nVirile: [ Heal 1,000 Health ] ",Quests["Virile"],"\n")
                     print("\nHearty: [ Heal 10,000 Health ] ",Quests["Hearty"],"\n")
                     print("\nBulky: [ Heal 50,000 Health ] ",Quests["Bulky"],"\n")
@@ -1278,9 +1286,10 @@ while leave == False:
 
         
     elif Choice in ["character","2","c"]:
+        index = 0
         menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
         while True:
-
+            print("\n\n\n")
 
             for i, item in enumerate(menu):
                 if i == index:
