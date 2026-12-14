@@ -7,6 +7,8 @@ from Arena import Arena as A
 import sys
 import copy
 import builtins
+import os
+import msvcrt
 tw = TW(delay=0.02, jitter=True)
 leave = False
 skill_points = 100
@@ -58,6 +60,9 @@ Proficiency = {"Sword":"Starter","Greatsword":"Starter","Dagger":"Starter","Spea
 Amount_Used = {"Sword":0,"Greatsword":0,"Dagger":0,"Spear":0,"Staff":0,"Wand":0,"Axe":0,"Mace":0,"Bow":0}
 Quests = {"Novice Slayer":"(Incomplete)","Veteran Slayer":"(Incomplete)","Legendary Slayer":"(Incomplete)","Well Built":"(Incomplete)","Peak Physique":"(Incomplete)","Recruit":"(Incomplete)","Fighter":"(Incomplete)","Veteran":"(Incomplete)","Battle-Hardened":"(Incomplete)","Seasoned Warrior":"(Incomplete)","Elite Combatant":"(Incomplete)","Champion":"(Incomplete)","Warlord":"(Incomplete)","Conqueror":"(Incomplete)","Living Legend":"(Incomplete)","Eternal Warrior":"(Incomplete)","Winner":"(Incomplete)","The Professional":"(Incomplete)","Indomitable":"(Incomplete)","Unstoppable Force":"(Incomplete)","The One Above All":"(Incomplete)","Loser":"(Incomplete)","Scarred":"(Incomplete)","Tenacious":"(Incomplete)","The Immovable":"(Incomplete)","The Ever Enduring":"(Incomplete)","Unscathed":"(Incomplete)","Flawless Victor":"(Incomplete)","Phantom Menace":"(Incomplete)","Untouchable Duelist":"(Incomplete)","The Peerless Champion":"(Incomplete)","Boss Demolisher":"(Incomplete)","Giant Annihilator":"(Incomplete)","The Bane Of Titans":"(Incomplete)","Legend Hunter":"(Incomplete)","One Of The Greats":"(Incomplete)","Penny Pincher":"(Incomplete)","Hoarder":"(Incomplete)","Noble":"(Incomplete)","Tycoon":"(Incomplete)","Midas":"(Incomplete)","Spender":"(Incomplete)","Big Spender":"(Incomplete)","High Roller":"(Incomplete)","Deep Pockets":"(Incomplete)","Patron Of Treasure":"(Incomplete)","Trainee":"(Incomplete)","Dedicated":"(Incomplete)","Fanatic Trainer":"(Incomplete)","Tireless":"(Incomplete)","Pillar Of Discipline":"(Incomplete)","Virile":"(Incomplete)","Hearty":"(Incomplete)","Bulky":"(Incomplete)","Behemoth":"(Incomplete)","The Jade Emperor":"(Incomplete)","Forgehand":"(Incomplete)","Skilled Blacksmith":"(Incomplete)","Elite Craftsmen":"(Incomplete)","Master Of Metal":"(Incomplete)","Artificer Of Legend":"(Incomplete)","Herbalist":"(Incomplete)","Elixir Maker":"(Incomplete)","Skilled Alchemist":"(Incomplete)","Grandmaster Brewer":"(Incomplete)","The One Who Knocks":"(Incomplete)"}
 Titles = []
+index = 0
+Choice = "None"
+
 
 def save_game(Say):
 
@@ -388,8 +393,33 @@ while leave == False:
 
     }}
 
+    menu = ["Adventure", "Character", "Facilities", "System"]
+    while True:
+        print("\n\n\n---------------------------------------------")
+        print()
+        print("Menu".center(45))
+        print()
+        print("---------------------------------------------")
 
-    print("\n---------------------------------------------\n\n""                    Menu\n\n""---------------------------------------------\n"f"                  Adventure\n""---------------------------------------------\n"f"                  Character\n""---------------------------------------------\n                  Facilities""\n---------------------------------------------\n                  System\n---------------------------------------------\n")
+        for i, item in enumerate(menu):
+            if i == index:
+                print(f" >                {item}")
+            else:
+                print(f"                  {item}")
+            print("---------------------------------------------")
+
+        key = msvcrt.getch()
+
+        if key == b'\xe0':          
+            key2 = msvcrt.getch()
+            if key2 == b'H':        
+                index = (index - 1) % len(menu)
+            elif key2 == b'P':      
+                index = (index + 1) % len(menu)
+        elif key == b'\r':
+            Choice = menu[index].lower()
+            break
+
     if Player["XP Needed"] <= Player["XP"]:
         Player["XP"] = Player["XP"] - Player["XP Needed"]
         Player["XP Needed"] = Player["XP Needed"] * 2
@@ -741,18 +771,33 @@ while leave == False:
         Player["Critical Damage"] *= 1000
         Player["Critical Damage"] = round(Player["Critical Damage"])
 
-       
-    Choice = input("")
-    Choice = Choice.lower()
-    Choice = "".join(Choice.split())
+
 
     if Choice in ["adventure","a","1"]:
-        print("\n---------------------------------------------\n"f"               Climb The Tower\n---------------------------------------------\n"f"                    Arena\n""---------------------------------------------\n"f"                    Quests\n""---------------------------------------------\n")
-        Choice = (input(""))
-        Choice = Choice.lower()
-        Choice = "".join(Choice.split())
+        menu = ["Climb The Tower", "Arena", "Quests"]
+        while True:
 
-        if Choice in ["t","tower","ctt","play","p","1","climbthetower"]:
+            print("\n\n\n")
+            for i, item in enumerate(menu):
+                if i == index:
+                    print(f" >                {item}")
+                else:
+                    print(f"                  {item}")
+                print("---------------------------------------------")
+
+            key = msvcrt.getch()
+
+            if key == b'\xe0':          
+                key2 = msvcrt.getch()
+                if key2 == b'H':        
+                    index = (index - 1) % len(menu)
+                elif key2 == b'P':      
+                    index = (index + 1) % len(menu)
+            elif key == b'\r':
+                Choice = menu[index].lower()
+                break
+
+        if Choice in ["t","tower","ctt","play","p","1","climb the tower"]:
             while True:
                 try:
                     print("What Floor do you want to go to?\n")
@@ -793,7 +838,7 @@ while leave == False:
                         Statistics["Battles Won"] += 1
                     
         elif Choice in ["arena","a","2"]:
-            print("Do you want to fight a Monster or a Player?")
+            print("\nDo you want to fight a Monster or a Player?\n")
             decision = input("")
             if decision in ["1","monster","m"]:
                 Player_copy = copy.deepcopy(Player)
@@ -815,7 +860,32 @@ while leave == False:
             else:
                 print("Then go away!")
         elif Choice in ["quests","quest","q","3"]:
-            print("---------------------------------------------\n"f"                  Quests\n""---------------------------------------------\n")
+            print("---------------------------------------------\n"f"                  Quests\n""---------------------------------------------\n\n")
+            menu = ["Choose Specific Quest Category", "Show All"]
+            while True:
+
+                for i, item in enumerate(menu):
+                    
+                    padding = (45 - len(item)) // 2
+
+                    if i == index:
+                        print(" > " + " " * padding + item)
+                    else:
+                        print("   " + " " * padding + item)
+
+                    print("-" * 45)
+
+                key = msvcrt.getch()
+
+                if key == b'\xe0':          
+                    key2 = msvcrt.getch()
+                    if key2 == b'H':        
+                        index = (index - 1) % len(menu)
+                    elif key2 == b'P':      
+                        index = (index + 1) % len(menu)
+                elif key == b'\r':
+                    Choice = menu[index].lower()
+                    break
             decide = input("What method would you prefer?\n\n\n1. Show All\n\n2. Choose Specific Quest Categories\n").lower()
             decide = "".join(decide.split())
             if decide in ["1","showall","sa","s"]:
@@ -887,6 +957,28 @@ while leave == False:
                 print("\nThe Jade Emperor: [ Heal 1,000,000 Health ] ",Quests["The Jade Emperor"],"\n")
                 
             if decide in ["2","choosespecificquestcategories","csqc","c"]:
+                menu = ["Enemies Killed", "Training","Battles Fought","Battles Won","Battles Lost","Damageless battles Won","Bosses Killed","Gold Earned","Gold Spent","Health Healed"]
+                while True:
+
+
+                    for i, item in enumerate(menu):
+                        if i == index:
+                            print(f" >                {item}")
+                        else:
+                            print(f"                  {item}")
+                        print("---------------------------------------------")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        Choice = menu[index].lower()
+                        break
                 decide = input("Choose the category of quest you would like to look at\n\n1. Enemies Killed\n2. Training\n3. Battles Fought\n4. Battles Won\n5. Battles Lost\n6. Damageless Battles Won\n7. Bosses Killed\n8. Gold Earned\n9. Gold Spent\n10. Health Healed\n\n").lower()
                 decide = "".join(decide.split())
                 if decide in ["1","enemieskilled","ek"]:
@@ -1186,8 +1278,28 @@ while leave == False:
 
         
     elif Choice in ["character","2","c"]:
-        print("\n---------------------------------------------\n"f"                  Avatar\n---------------------------------------------\n"f"                  Skill Tree""\n---------------------------------------------\n"f"                  Combatives\n---------------------------------------------\n"f"                  Move Memory\n---------------------------------------------\n                  Use Skill Book\n---------------------------------------------\n                  Titles\n---------------------------------------------\n\n")
-        Choice = input("")
+        menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
+        while True:
+
+
+            for i, item in enumerate(menu):
+                if i == index:
+                    print(f" >                {item}")
+                else:
+                    print(f"                  {item}")
+                print("---------------------------------------------")
+
+            key = msvcrt.getch()
+
+            if key == b'\xe0':          
+                key2 = msvcrt.getch()
+                if key2 == b'H':        
+                    index = (index - 1) % len(menu)
+                elif key2 == b'P':      
+                    index = (index + 1) % len(menu)
+            elif key == b'\r':
+                Choice = menu[index].lower()
+                break
         if Choice in ["avatar","a","1"]:
             Width = 45
 
@@ -2121,7 +2233,7 @@ while leave == False:
             back = input("---------------------------------------------\n\nPress enter to return\n\n")
 
                 
-        elif Choice in ["skilltree","st","skill","tree","2"]:
+        elif Choice in ["skill tree","st","skill","tree","2"]:
             while skill_points > 0:
 
 
@@ -2326,7 +2438,7 @@ while leave == False:
                     print("\n",Combat_Skill_list["Impulsive Swing"],"\n")
                 elif choice in ["jab"] and Skills["Jab"]["Level"] != "Not Learned":
                     print("\n",Combat_Skill_list["Jab"],"\n")
-        elif Choice in  ["movememory","m","mm","4"]:
+        elif Choice in  ["move memory","m","mm","4"]:
             Choice = ""
             Move_Set = []
             print("You have 15 characters per slot")
