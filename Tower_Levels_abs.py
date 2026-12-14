@@ -6,6 +6,7 @@ import builtins
 import msvcrt
 from Level_1 import Level_1 as L1
 from Level_2 import Level_2 as L2
+from Level_3 import Level_3 as L3
 from Enemy_Battle_abs import Enemy_Battle as E_Battle
 from datetime import datetime
 from Player_Moves import Player_Move as PM
@@ -633,7 +634,13 @@ class Tower:
                     Enemy1,Enemy2,Enemy1_Weakpoint,Enemy2_Weakpoint, = L2.Level_2(Enemy,Player_copy,b,place)
                 elif b >= 1:
                     Enemy1,Enemy1_Weakpoint = L2.Level_2(Enemy,Player_copy,b,place)
-
+            if Tower_Level_Choice == 3:
+                if b >= 3:
+                    Enemy1,Enemy2,Enemy3,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint, = L3.Level_3(Enemy,Player_copy,b,place)
+                elif b >= 2:
+                    Enemy1,Enemy2,Enemy1_Weakpoint,Enemy2_Weakpoint, = L3.Level_3(Enemy,Player_copy,b,place)
+                elif b >= 1:
+                    Enemy1,Enemy1_Weakpoint = L3.Level_3(Enemy,Player_copy,b,place)
 
             if Enemy1["Category"] == "Abberation":
 
@@ -1274,7 +1281,7 @@ class Tower:
             return Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used   
         
         def Boss_Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type,Bosses,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint):
-            Boss,Boss_Starting_Mana = B.Tier_1(Player_copy,Bosses,place)
+            Boss,Boss_Starting_Mana = B.Tier_1(Player_copy,Bosses,place,Tower_Level_Choice)
             Battle_End = False
             if Map_Type == "No Mana":
                 Player_copy["Mana"] = 0
@@ -1567,13 +1574,6 @@ class Tower:
                             Boss["Stamina"] = round(Boss["Stamina"])
                         print(f"\n---------------\n Turn End\n---------------\n")
 
-                    if fighter == fighters_sorted[-1]:
-                        if b >= 3:
-                            Player_copy, Enemy3,n, place,Game =Status_Effect3(Player_copy, Enemy3,n, place,Game)
-                        if b >= 2:
-                            Player_copy, Enemy2,n, place,Game = Status_Effect2(Player_copy, Enemy2,n, place,Game)
-                        if b >= 1:
-                            Player_copy, Enemy1,n, place,Game = Status_Effect1(Player_copy, Enemy1,n, place,Game)
 
                         Player_copy,n,Game = Player_Status_Effect(Player_copy,n,Game)
 
