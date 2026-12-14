@@ -2621,7 +2621,6 @@ class Enemy_Battle:
                     else:
                         Move_Chance = {
                             "Pharoahs Curse": 25,
-                            "Pharoahs Will": 15,
                             "Scarab Swarm":10,
                             "Royal Regenerate":10
                         }
@@ -2631,9 +2630,8 @@ class Enemy_Battle:
                 if Spell_Caster == True:
                     if Boss["Phase"] == "Enraged":
                         Move_Chance = {
-                            "Ice Shards": 25,
+                            "Ice Shard": 25,
                             "Frost Breath": 15,
-                            "Frost Nova": 10,
                             "Regenerate":10
                         }
                         Move = gamalgo.ratio(Move_Chance)
@@ -2646,7 +2644,7 @@ class Enemy_Battle:
                         Move = gamalgo.ratio(Move_Chance)
                     else:
                         Move_Chance = {
-                            "Ice Shards": 25,
+                            "Ice Shard": 25,
                             "Regenerate": 15,
                             "Hailstorm":10
                         }
@@ -2661,8 +2659,7 @@ class Enemy_Battle:
                         Move = gamalgo.ratio(Move_Chance)
                     elif Boss["Phase"] == "Berserk":
                         Move_Chance = {
-                            "Crunch": 15,
-                            "Tail Slam": 10,
+                            "Glacial Gnash": 15,
                             "Collosal Impact": 10
                         }
                         Move = gamalgo.ratio(Move_Chance)
@@ -2884,6 +2881,12 @@ class Enemy_Battle:
                 elif Move_Selected in ["Regenerate"] and Turn_Time >= 0.5:
                     Boss,Turn_Time = EM.Spell_Moves.Support.Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                     break
+                elif Move_Selected in ["Royal Regenerate"] and Turn_Time >= 0.5:
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Royal_Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Mass Regenerate"] and Turn_Time >= 0.5:
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Mass_Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    break
                 elif Move_Selected in ["Incinerate"] and Turn_Time >= 1.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
@@ -2896,6 +2899,30 @@ class Enemy_Battle:
                 elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
                     Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
+                elif Move_Selected in ["Noxious Breath"] and Turn_Time >= 1:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Noxious_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Grappling Vines"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Petrification(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Scarab Swarm"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Scarab_Swarm(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Hailstorm"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Hailstorm(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Pharoahs Curse"] and Turn_Time >= 1.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Dark.Pharoahs_Curse(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Ice Shard"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Frost Nova"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Nova(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
+                elif Move_Selected in ["Frost Breath"] and Turn_Time >= 0.5:
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    break
             if Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
@@ -2904,6 +2931,9 @@ class Enemy_Battle:
                 break
             elif Move_Selected in ["Aerial Impact"] and Turn_Time >= 1:
                 Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Collosal Impact"] and Turn_Time >= 1:
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Collosal_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Hardened Scales"] and Turn_Time >= 0.5:
                 Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
@@ -2914,20 +2944,29 @@ class Enemy_Battle:
             elif Move_Selected in ["Crunch"] and Turn_Time >= 0.5:
                 Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Crunch(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
+            elif Move_Selected in ["Glacial Gnash"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Glacial_Gnash(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
+            elif Move_Selected in ["Poisonous Fangs"] and Turn_Time >= 0.5:
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Poisonous_Fangs(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
             elif Move_Selected in ["Crude Swing"] and Turn_Time >= 1:
-                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crude_Swing(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crude_Swing(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Hardened Skin"] and Turn_Time >= 0.5:
                 Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Skin(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
                 break
+            elif Move_Selected in ["Hardened Hide"] and Turn_Time >= 0.5:
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Hide(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                break
             elif Move_Selected in ["Stomp"] and Turn_Time >= 1:
-                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Stomp(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Stomp(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Crashing Fist"] and Turn_Time >= 1:
-                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crashing_Fist(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crashing_Fist(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Pound"] and Turn_Time >= 1:
-                Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Pound(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Pound(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Thrash"] and Turn_Time >= 1:
                 Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Thrash(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
