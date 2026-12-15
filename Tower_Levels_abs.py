@@ -1900,8 +1900,8 @@ class Tower:
                         Skill_Books["Shock"] = True
                     elif award == "Heal":
                         Skill_Books["Heal"] = True
-                    elif award == "Analysis":
-                        Skill_Books["Analysis"] = True
+                    elif award == "Analyse":
+                        Skill_Books["Analyse"] = True
                     elif award == "River Fist":
                         Skill_Books["River Fist"] = True
                     elif award == "Purify":
