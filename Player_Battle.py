@@ -7,6 +7,8 @@ from Level_1 import Level_1 as L1
 from Enemy_Battle_abs import Enemy_Battle as E_Battle
 from datetime import datetime
 from Player_Moves import Player_Move as PM
+import msvcrt
+import os
 tw = TW(delay=0.02, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
@@ -67,10 +69,29 @@ class Player_Battle:
                     Enemy3["Health"] = 0
                 if Player_Skip == False:
                     while True:
-                        print("Fight\nAvatar\nPotions\nInteract\nWait\nRetreat\n")
-                        tw = TW(delay=0.02, jitter=True)
-                        battle_choice = input("")
-                        battle_choice = battle_choice.lower()
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
                             continue
                         if battle_choice in ["fight","f","1"]:
@@ -87,23 +108,53 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
-                            while True:
-                                print("\nChoose the enemy to attack:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")",dead_enemy2,"\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],dead_enemy3,")","\n")
-                                enemy_choice = input("")
-                                enemy_choice = enemy_choice.lower()
-                                if enemy_choice in ["1","enemy1","enemy 1"] and Enemy1["Health"] > 0:
-                                        target = Enemy1
+                            enemy_menu = []
+
+                            if Enemy1["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy1,
+                                                "text": f"lvl {Enemy1['Level']} {Enemy1['Type']} (Health: {Enemy1['Health']})"})
+
+                            if Enemy2["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy2,
+                                                "text": f"lvl {Enemy2['Level']} {Enemy2['Type']} (Health: {Enemy2['Health']})"})
+
+                            if Enemy3["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy3,
+                                                "text": f"lvl {Enemy3['Level']} {Enemy3['Type']} (Health: {Enemy3['Health']})"})
+
+                            if not enemy_menu:
+                                print("\nAll enemies are dead.")
+                                target = None
+                            else:
+                                index = 0
+
+                                while True:
+                                    print("\n\n\n------------------------------------------------------------------------------------------")
+                                    print()
+                                    print("Choose Enemy".center(90))
+                                    print()
+                                    print("------------------------------------------------------------------------------------------")
+
+                                    for i, item in enumerate(enemy_menu):
+                                        if i == index:
+                                            print(f" >                {item['text']}")
+                                        else:
+                                            print(f"                  {item['text']}")
+                                        print("------------------------------------------------------------------------------------------")
+
+                                    key = msvcrt.getch()
+
+                                    if key == b'\xe0':          
+                                        key2 = msvcrt.getch()
+                                        if key2 == b'H':        
+                                            index = (index - 1) % len(enemy_menu)
+                                        elif key2 == b'P':      
+                                            index = (index + 1) % len(enemy_menu)
+
+                                    elif key == b'\r':
+                                        target = enemy_menu[index]["obj"]
                                         break
-                                elif enemy_choice in ["2","enemy2","enemy 2"] and Enemy2["Health"] > 0:
-                                        target = Enemy2
-                                        break
-                                elif enemy_choice in ["3","enemy3","enemy 3"] and Enemy3["Health"] > 0:
-                                        target = Enemy3
-                                        break
-                                elif enemy_choice in [""]:
-                                        break
-                                else:
-                                    print("\nNot an option\n")
+
                             print("Choose what move to use.")
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
@@ -111,23 +162,50 @@ class Player_Battle:
                             
                             if (skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list):
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI= POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -137,23 +215,50 @@ class Player_Battle:
 
                             elif (skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list):
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI= POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -163,23 +268,50 @@ class Player_Battle:
 
                             elif (skill_choice in ["slash"] and "Slash" in Combat_Skill_list):
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI= POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -190,23 +322,50 @@ class Player_Battle:
                         
                             elif (skill_choice in ["jab"] and "Jab" in Combat_Skill_list):
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI= POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -230,17 +389,52 @@ class Player_Battle:
                             
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI in["head","leftarm","rightarm"]:
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
                                     else:
                                         print("Not an option.")
@@ -248,23 +442,50 @@ class Player_Battle:
                                 
                             elif skill_choice in ["manablast"] and "Mana Blast" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -274,23 +495,50 @@ class Player_Battle:
  
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -303,23 +551,50 @@ class Player_Battle:
                                 Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -328,23 +603,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -353,23 +655,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -378,23 +707,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -415,23 +771,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2,dead_enemy3=dead_enemy3)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -440,23 +823,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -465,23 +875,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -499,23 +936,50 @@ class Player_Battle:
                                 Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -1817,10 +2281,29 @@ class Player_Battle:
                     Enemy1["Health"] = 0
                 if Player_Skip == False:
                     while True:
-                        print("Fight\nAvatar\nPotions\nInteract\nWait\nRetreat")
-                        tw = TW(delay=0.02, jitter=True)
-                        battle_choice = input("")
-                        battle_choice = battle_choice.lower()
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","p","potions"]:
                             continue
                         if battle_choice in ["fight","f","1"]:
@@ -1837,20 +2320,49 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
-                            while True:
-                                print("\nChoose the enemy to attack:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")",dead_enemy2,"\n")
-                                enemy_choice = input("")
-                                enemy_choice = enemy_choice.lower()
-                                if enemy_choice in ["1","enemy1","enemy 1"] and Enemy1["Health"] > 0:
-                                        target = Enemy1
+                            enemy_menu = []
+
+                            if Enemy1["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy1,
+                                                "text": f"lvl {Enemy1['Level']} {Enemy1['Type']} (Health: {Enemy1['Health']})"})
+
+                            if Enemy2["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy2,
+                                                "text": f"lvl {Enemy2['Level']} {Enemy2['Type']} (Health: {Enemy2['Health']})"})
+
+
+                            if not enemy_menu:
+                                print("\nAll enemies are dead.")
+                                target = None
+                            else:
+                                index = 0
+
+                                while True:
+                                    print("\n\n\n------------------------------------------------------------------------------------------")
+                                    print()
+                                    print("Choose Enemy".center(90))
+                                    print()
+                                    print("------------------------------------------------------------------------------------------")
+
+                                    for i, item in enumerate(enemy_menu):
+                                        if i == index:
+                                            print(f" >                {item['text']}")
+                                        else:
+                                            print(f"                  {item['text']}")
+                                        print("------------------------------------------------------------------------------------------")
+
+                                    key = msvcrt.getch()
+
+                                    if key == b'\xe0':          
+                                        key2 = msvcrt.getch()
+                                        if key2 == b'H':        
+                                            index = (index - 1) % len(enemy_menu)
+                                        elif key2 == b'P':      
+                                            index = (index + 1) % len(enemy_menu)
+
+                                    elif key == b'\r':
+                                        target = enemy_menu[index]["obj"]
                                         break
-                                elif enemy_choice in ["2","enemy2","enemy 2"] and Enemy2["Health"] > 0:
-                                        target = Enemy2
-                                        break
-                                elif enemy_choice in [""]:
-                                    break
-                                else:
-                                    print("\nNot an option\n")
                             print("Choose what move to use.")
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
@@ -1858,23 +2370,50 @@ class Player_Battle:
                             
                             if skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -1885,23 +2424,50 @@ class Player_Battle:
                             
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -1925,17 +2491,52 @@ class Player_Battle:
                         
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI in["head","leftarm","rightarm"]:
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
                                     else:
                                         print("Not an option.")
@@ -1944,23 +2545,50 @@ class Player_Battle:
 
                             elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -1971,23 +2599,50 @@ class Player_Battle:
 
                             elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -1999,23 +2654,50 @@ class Player_Battle:
                                 
                             elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2025,23 +2707,50 @@ class Player_Battle:
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2054,23 +2763,50 @@ class Player_Battle:
                                 Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2079,23 +2815,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2104,23 +2867,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2129,23 +2919,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2166,23 +2983,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2191,23 +3035,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2217,23 +3088,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -2252,23 +3150,50 @@ class Player_Battle:
                                 Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3407,10 +4332,30 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        print("Fight\nAvatar\nPotions\nInteract\nWait\nRetreat")
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
                         tw = TW(delay=0.02, jitter=True)
-                        battle_choice = input("")
-                        battle_choice = battle_choice.lower()
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
                             continue
                         if battle_choice in ["fight","f","1"]:
@@ -3428,7 +4373,9 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Enemy1
+                            print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n")
+                            print("------------------------------------------------------------------------------------------")
                             print("Choose what move to use.")
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
@@ -3436,23 +4383,50 @@ class Player_Battle:
                             
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3462,23 +4436,50 @@ class Player_Battle:
 
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3501,17 +4502,52 @@ class Player_Battle:
                                 
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI in["head","leftarm","rightarm"]:
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
                                     else:
                                         print("Not an option.")
@@ -3521,23 +4557,50 @@ class Player_Battle:
 
                             elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3549,23 +4612,50 @@ class Player_Battle:
 
                             elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3577,23 +4667,50 @@ class Player_Battle:
                             elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
 
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3603,23 +4720,50 @@ class Player_Battle:
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3634,23 +4778,50 @@ class Player_Battle:
                                 Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3660,23 +4831,50 @@ class Player_Battle:
 
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3685,23 +4883,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3710,23 +4935,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3747,23 +4999,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_enemy1,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3772,23 +5051,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3797,23 +5103,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -3832,23 +5165,50 @@ class Player_Battle:
                                 Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -4810,10 +6170,30 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        print("Fight\nAvatar\nPotions\nInteract\nWait")
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
                         tw = TW(delay=0.02, jitter=True)
-                        battle_choice = input("")
-                        battle_choice = battle_choice.lower()
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","wait","w","5","potions","p"]:
                             continue
                         if battle_choice in ["fight","f","1"]:
@@ -4831,7 +6211,9 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Boss
+                            print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Boss["Level"],Boss["Type"],"( Health:",Boss["Health"],")",dead_boss,"\n")
+                            print("------------------------------------------------------------------------------------------")
                             print("Choose what move to use.")
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
@@ -4839,23 +6221,50 @@ class Player_Battle:
                             
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -4865,23 +6274,50 @@ class Player_Battle:
 
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -4904,17 +6340,52 @@ class Player_Battle:
                                 
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI in["head","leftarm","rightarm"]:
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
                                     else:
                                         print("Not an option.")
@@ -4924,23 +6395,50 @@ class Player_Battle:
 
                             elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -4952,23 +6450,50 @@ class Player_Battle:
 
                             elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -4980,23 +6505,50 @@ class Player_Battle:
                             elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
 
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5006,23 +6558,50 @@ class Player_Battle:
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5037,23 +6616,50 @@ class Player_Battle:
                                 Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5063,23 +6669,50 @@ class Player_Battle:
 
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5088,23 +6721,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5113,23 +6773,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5150,23 +6837,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_boss,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5175,23 +6889,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5200,23 +6941,50 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
@@ -5235,23 +7003,50 @@ class Player_Battle:
                                 Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
-                                    print("\nWhere do you want to hit:\n\n1. Head\n\n2. Left Arm\n\n3. Right Arm\n\n4. Chest\n\n5. Back\n\n6. Left Leg\n\n7. Right Leg\n")
-                                    POI = input("")
-                                    POI = POI.lower()
-                                    POI = "".join(POI.split())
-                                    if POI == "1":
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
                                         POI = "head"
-                                    if POI == "2":
+                                    if POI == "left arm":
                                         POI = "leftarm"
-                                    if POI == "3":
+                                    if POI == "right arm":
                                         POI = "rightarm"
-                                    if POI == "4":
+                                    if POI == "chest":
                                         POI = "chest"
-                                    if POI == "5":
+                                    if POI == "back":
                                         POI = "back"
-                                    if POI == "6":
+                                    if POI == "left leg":
                                         POI = "leftleg"
-                                    if POI == "7":
+                                    if POI == "right leg":
                                         POI = "rightleg"
                                     if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
                                         break
