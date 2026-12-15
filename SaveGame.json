@@ -219,9 +219,9 @@
             }
         },
         "Training": {
-            "Lock": "(Locked)",
+            "Lock": "(Unlocked)",
             "Lightweight": {
-                "Status": "(Locked)"
+                "Status": "(Unlocked)"
             },
             "Running": {
                 "Status": "(Locked)"
@@ -275,20 +275,20 @@
     },
     "Unlocked_Functions": {
         "Training": {
-            "Status": "(Locked)"
+            "Status": "(Unlocked)"
         },
         "Smithing": {
-            "Status": "(Locked)"
+            "Status": "Locked"
         },
         "Alchemy": {
-            "Status": "(Locked)"
+            "Status": "Locked"
         },
         "The Hall of Classes": {
-            "Status": "(Locked)"
+            "Status": "Locked"
         }
     },
-    "Skill_Points": 100,
-    "Name": "player",
+    "Skill_Points": 99,
+    "Name": "Push Up",
     "Skills": {
         "Mana Blast": {
             "Damage": 20,
@@ -489,6 +489,20 @@
             "Cost": 80,
             "Level": "Starter",
             "Time": 0.5
+        },
+        "Quick Stab": {
+            "Damage": 45,
+            "Cost": 40,
+            "Level": "Starter",
+            "Weight": "Heavy",
+            "Time": 0.5
+        },
+        "Slash": {
+            "Damage": 60,
+            "Cost": 55,
+            "Level": "Starter",
+            "Weight": "Heavy",
+            "Time": 1
         }
     },
     "Spell List": {
@@ -562,7 +576,7 @@
     "Memory": 4,
     "Max Limit": 25,
     "Statistics": {
-        "Battles Fought": 1,
+        "Battles Fought": 0,
         "Battles Won": 0,
         "Battles Lost": 0,
         "Enemies Killed": 0,
@@ -579,7 +593,7 @@
         "Fireball": false,
         "Headbutt": false,
         "Axe Kick": false,
-        "Analysis": false,
+        "Analyse": false,
         "Heal": false,
         "Grappling Vines": false,
         "River Fist": false,
@@ -603,7 +617,7 @@
         "Fireball": 0,
         "Headbutt": 0,
         "Axe Kick": 0,
-        "Analysis": 0,
+        "Analyse": 0,
         "Heal": 0,
         "Grappling Vines": 0,
         "River Fist": 0,
@@ -729,5 +743,23 @@
         "The One Who Knocks": "(Incomplete)"
     },
     "Titles": [],
-    "Typewriter": false
+    "Typewriter": false,
+    "Floor Type": {
+        "1": "Undecided",
+        "2": "Undecided",
+        "3": "Undecided",
+        "4": "Undecided",
+        "5": "Undecided",
+        "6": "Undecided",
+        "7": "Undecided",
+        "8": "Undecided",
+        "9": "Undecided",
+        "10": "Undecided"
+    },
+    "Class Progression": {
+        "Progress": 0,
+        "Milestone to reach": 0,
+        "Development": "0%"
+    },
+    "Method List": {}
 }

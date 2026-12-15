@@ -2833,6 +2833,27 @@ while leave == False:
                 
         
     elif Choice in ["system","s","4"]:
+        menu = ["Save", "Load", "Exit", "Set Name","Statistics","Text Speed"]
+        while True:
+
+            for i, item in enumerate(menu):
+                if i == index:
+                    print(f" >                {item}")
+                else:
+                    print(f"                  {item}")
+                print("---------------------------------------------")
+
+            key = msvcrt.getch()
+
+            if key == b'\xe0':          
+                key2 = msvcrt.getch()
+                if key2 == b'H':        
+                    index = (index - 1) % len(menu)
+                elif key2 == b'P':      
+                    index = (index + 1) % len(menu)
+            elif key == b'\r':
+                Choice = menu[index].lower()
+                break
         print("\n---------------------------------------------\n""                  Save\n""---------------------------------------------\n""                  Load\n---------------------------------------------\n                  Exit\n---------------------------------------------\n                  Set Name\n---------------------------------------------\n                  Statistics\n---------------------------------------------\n                  Text Speed\n---------------------------------------------\n\n")
         Choice = input("")
         Choice = Choice.lower()
@@ -5568,53 +5589,56 @@ while leave == False:
                         Player["Gold"] -= 175
                         Statistics["Gold Spent"] += 175
                         print("Gear Purchased")
-        elif Choice in ["training","t","5"]:
-            if Skill_Tree["Training"]["Lock"] == "(Unlocked)":
-                index = 0
-                menu = [
-                    "Sword Swing",
-                    "Run",
-                    "Weight Carry",
-                    "Dead Hang",
-                    "Neck Bridge",
-                    "Push Up"
-                ]
 
-                while True:
-                    print("\n\n\n")
+        elif Choice in ["training","t","5"]:
+            index = 0
+
+            menu = [
+                ("Sword Swing", "Sword Swing", "swordswing"),
+                ("Run", "Running", "run"),
+                ("Weight Carry", "Weight Carry", "weightcarry"),
+                ("Dead Hang", "Dead Hang", "deadhang"),
+                ("Neck Bridge", "Neck Bridge", "neckbridge"),
+                ("Push Up", "Push Up", "pushup")
+            ]
+
+            training = ""
+
+            while True:
+                print("\n\n\n")
+                print("---------------------------------------------------------------")
+
+                for i, item in enumerate(menu):
+                    status = Skill_Tree["Training"][item[1]]["Status"]
+
+                    if i == index:
+                        print(f" >                       {item[0]} [{status}]")
+                    else:
+                        print(f"                         {item[0]} [{status}]")
+
                     print("---------------------------------------------------------------")
 
-                    for i, item in enumerate(menu):
-                        status = Skill_Tree.get(item, {}).get("Status", "")
+                key = msvcrt.getch()
 
-                        if i == index:
-                            print(f" >                       {item} {f'[{status}]' if status else ''}")
-                        else:
-                            print(f"                         {item} {f'[{status}]' if status else ''}")
+                if key == b'\xe0':
+                    key2 = msvcrt.getch()
 
-                        print("---------------------------------------------------------------")
+                    if key2 == b'H':
+                        index = (index - 1) % len(menu)
 
-                    key = msvcrt.getch()
+                    elif key2 == b'P':
+                        index = (index + 1) % len(menu)
 
-                    if key == b'\xe0':
-                        key2 = msvcrt.getch()
+                elif key == b'\r':
+                    training = menu[index][2]
+                    break
 
-                        if key2 == b'H':
-                            index = (index - 1) % len(menu)
+                elif key == b'\x08':
+                    break
 
-                        elif key2 == b'P':
-                            index = (index + 1) % len(menu)
-
-                    elif key == b'\r':
-                        Choice = menu[index].lower()
-                        break
-                    elif key == b'\x08':   
-                        break
-                print("Choose Your Training:\n\n"f"Sword Swing {Skill_Tree['Training']['Sword Swing']['Status']}\nRun {Skill_Tree['Training']['Running']['Status']}\nWeight Carry {Skill_Tree['Training']['Weight Carry']['Status']}\nDead Hang {Skill_Tree['Training']['Dead Hang']['Status']}\nNeck Bridge {Skill_Tree['Training']['Neck Bridge']['Status']}\nPush Up {Skill_Tree['Training']['Push Up']['Status']}")
-                training = input("")
-                training = training.lower()
-                training = "".join(training.split())
+            if Skill_Tree["Training"]["Lock"] == "(Unlocked)":
                 rep = 0
+
                 if training in ["1","swordswing","s","ss"]:
                     if Skill_Tree["Training"]["Sword Swing"]["Status"] == "(Unlocked)":
                         amount = (Body_Condition["Biceps"]["Strength"]* 1.2) + (Body_Condition["Triceps"]["Strength"] * 0.8) + (Body_Condition["Shoulders"]["Strength"]* 0.5)
