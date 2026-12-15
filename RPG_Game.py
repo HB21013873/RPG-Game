@@ -25,25 +25,25 @@ def print(*args, sep=" ", end="\n"):
 
 Player = {"XP":0,"XP Needed":100,"Max Health":100,"Health":100,"Attack":10,"Defense":10,"Speed":10,"Magic Density":10,"Magic Damage":10,"Level":1,"Stamina":500,"Critical Chance":5,"Critical Damage":125,"Evasion":2,"Accuracy":75,"Mana":0,"Tower Level":1,"Buff":{"Type":"None","Value":5,"Duration":3},"Title":"None","Status Effects":{"Status 1":{"Type":"None","Value":0,"Duration":0} ,"Status 2":{"Type":"None","Value":0,"Duration":0},"Status 3":{"Type":"None","Value":0,"Duration":0} },"Gold":100000,"Title":"None","Class":"None"}
     
-
+method = ""
 Game = {"Current Effect":{"Type":"None","Value":5,"Duration":3}}
 Method_list = {} 
 Gear = {"Type":{"Helmet":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Shoulderwear":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Armwear":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Chestplate":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Legwear":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Footwear":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Weapon":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}},"Offhand":{"None":{"Attack":0,"Magic Damage":0,"Critical Chance":0,"Speed":0,"Defense":0,"Max Health":0}}}}
 Spell_list = {"Mana Blast":{"Damage": 20,"Cost":35,"Level":"Starter","Weight":"Medium","Time":0.5}}
-Skills = {"Mana Blast":{"Damage":20,"Cost":35,"Level":"Starter","Weight":"Medium","Time":0.5},"Fireball":{"Damage":55,"Cost":70,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Straight Punch":{"Damage":20,"Cost":25,"Level":"Starter","Weight":"Medium","Time":0.5},"Headbutt":{"Damage":75,"Cost":60,"Level":"Not Learned","Weight":"Heavy","Time":1},"Axe Kick":{"Damage":90,"Cost":75,"Level":"Not Learned","Weight":"Heavy","Time":1},"Analyse":{"Power":30,"Cost":40,"Level":"Not Learned","Time":0.5},"Heal":{"Power":45,"Cost":80,"Level":"Not Learned","Time":0.5},"Spinning Back Kick":{"Damage":110,"Cost":90,"Level":"Not Learned","Weight":"Heavy","Time":1},"Ice Shard":{"Damage":50,"Cost":65,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Shock":{"Damage":45,"Cost":55,"Level":"Not Learned","Weight":"Medium","Time":0.5},"River Fist":{"Damage":60,"Cost":60,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Mud Shot":{"Damage":40,"Cost":45,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Life Drain":{"Damage":45,"Cost":75,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Purify":{"Damage":35,"Cost":50,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Domination":{"Power": 0,"Cost": 120,"Level":"Not Learned","Weight":"Heavy","Time":1},"Grappling Vines":{"Damage":0,"Cost":75,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Stone Slipstream":{"Damage":70,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Corrupting Touch":{"Damage":65,"Cost":90,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Impulsive Swing":{"Damage":120,"Cost":100,"Level":"Starter","Weight":"Heavy","Time":1},"Jab":{"Damage":18,"Cost":5,"Level":"Not Learned","Weight":"Light","Time":0.1},"Bite":{"Damage":40,"Cost":20,"Level":"Starter","Weight":"Medium","Time":0.5},"Devour Essence":{"Power":80,"Cost":120,"Level":"Not Learned","Weight":"Heavy","Time":0.5},"Front Kick":{"Damage":35,"Cost":20,"Level":"Starter","Weight":"Heavy","Time":0.5},"Aimed Shot":{"Damage":40,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Toxin Spray":{"Damage":30,"Cost":45,"Level":"Not Learned","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Groundbreaker":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Groundbreaker":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Tremor":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Empower":{"Power":45,"Cost":80,"Level":"Starter","Time":0.5}}
+Skills = {"Mana Blast":{"Damage":20,"Cost":35,"Level":"Starter","Weight":"Medium","Time":0.5},"Fireball":{"Damage":55,"Cost":70,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Straight Punch":{"Damage":20,"Cost":25,"Level":"Starter","Weight":"Medium","Time":0.5},"Headbutt":{"Damage":75,"Cost":60,"Level":"Not Learned","Weight":"Heavy","Time":1},"Axe Kick":{"Damage":90,"Cost":75,"Level":"Not Learned","Weight":"Heavy","Time":1},"Analyse":{"Power":30,"Cost":40,"Level":"Not Learned","Time":0.5},"Heal":{"Power":45,"Cost":80,"Level":"Not Learned","Time":0.5},"Spinning Back Kick":{"Damage":110,"Cost":90,"Level":"Not Learned","Weight":"Heavy","Time":1},"Ice Shard":{"Damage":50,"Cost":65,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Shock":{"Damage":45,"Cost":55,"Level":"Not Learned","Weight":"Medium","Time":0.5},"River Fist":{"Damage":60,"Cost":60,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Mud Shot":{"Damage":40,"Cost":45,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Life Drain":{"Damage":45,"Cost":75,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Purify":{"Damage":35,"Cost":50,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Domination":{"Power": 0,"Cost": 120,"Level":"Not Learned","Weight":"Heavy","Time":1},"Grappling Vines":{"Damage":0,"Cost":75,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Stone Slipstream":{"Damage":70,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Corrupting Touch":{"Damage":65,"Cost":90,"Level":"Not Learned","Weight":"Medium","Time":0.5},"Impulsive Swing":{"Damage":120,"Cost":100,"Level":"Starter","Weight":"Heavy","Time":1},"Jab":{"Damage":18,"Cost":5,"Level":"Not Learned","Weight":"Light","Time":0.1},"Bite":{"Damage":40,"Cost":20,"Level":"Starter","Weight":"Medium","Time":0.5},"Devour Essence":{"Power":80,"Cost":120,"Level":"Not Learned","Weight":"Heavy","Time":0.5},"Front Kick":{"Damage":35,"Cost":20,"Level":"Starter","Weight":"Heavy","Time":0.5},"Aimed Shot":{"Damage":40,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Toxin Spray":{"Damage":30,"Cost":45,"Level":"Not Learned","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":35,"Cost":25,"Level":"Starter","Weight":"Heavy","Time":0.5},"Groundbreaker":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Groundbreaker":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Tremor":{"Damage":75,"Cost":80,"Level":"Not Learned","Weight":"Heavy","Time":1},"Empower":{"Power":45,"Cost":80,"Level":"Starter","Time":0.5},"Quick Stab":{"Damage":45,"Cost":40,"Level":"Starter","Weight":"Heavy","Time":0.5},"Slash":{"Damage":60,"Cost":55,"Level":"Starter","Weight":"Heavy","Time":1}}
 Combat_Skill_list = {"Straight Punch":{"Damage":20,"Cost":25,"Level":"Starter","Weight":"Medium","Time":0.5},"Bite":{"Damage":40,"Cost":20,"Level":"Starter","Weight":"Medium","Time":0.5},"Quick Stab":{"Damage":45,"Cost":40,"Level":"Starter","Weight":"Heavy","Time":0.5},"Slash":{"Damage":60,"Cost":55,"Level":"Starter","Weight":"Heavy","Time":1},"Front Kick":{"Damage":35,"Cost":20,"Level":"Starter","Weight":"Heavy","Time":0.5},"Aimed Shot":{"Damage":25,"Cost":50,"Level":"Starter","Weight":"Heavy","Time":0.5},"Tackle":{"Damage":25,"Cost":50,"Level":"Tackle","Weight":"Medium","Time":0.5},"Impulsive Swing":{"Damage":120,"Cost":100,"Level":"Starter","Weight":"Heavy","Time":1}}
 Body_Condition = {"Biceps":{"Strength":5},"Triceps":{"Strength":5},"Hands":{"Strength":5},"Shoulders":{"Strength":5},"Chest":{"Strength":5},"Trapezius":{"Strength":5},"Abdomen":{"Strength":5},"Back":{"Strength":5},"Legs":{"Strength":5},"Head":{"Strength":5}}
 Base_Stats = {"XP":0,"XP Needed":100,"Max Health":100,"Health":100,"Attack":10,"Defense":10,"Speed":10,"Magic Density":10,"Magic Damage":10,"Level":1,"Stamina":500,"Critical Chance":5,"Critical Damage":125,"Evasion":2,"Accuracy":75,"Mana":0,"Tower Level":1,"Buff":{"Type":"None","Value":5,"Duration":3}}
 treasure_list = ["Wood","Stone","Cloth","Glass","Spirit Essence","String","Healing Herb","Mana Herb","Bitter Herb","Coal"]
 inventory = {"Orc Tusk":5,"Galvano Flower":5,"Copper":100,"Wood":100,"Orb":100,"Gear":["Copper Dagger"],"Potions":[]}
 Skill_Tree = {"General": {"Advanced Mind":{"Status":"(Locked)"},"Bloodthirsty":{"Status":"(Locked)"},"Momentum":{"Status":"(Locked)"},"Arcane Echo":{"Status":"(Locked)"},"Fast Recovery":{"Status":"(Locked)"},"Meditative Mind":{"Status":"(Locked)"},"Strong Body":{"Status":"(Locked)"}},"Training": { "Lock": "(Locked)","Lightweight": {"Status": "(Locked)"},"Running": {"Status": "(Locked)"}, "Sword Swing": {"Status": "(Locked)"}, "Weight Carry": {"Status": "(Locked)"}, "Dead Hang": {"Status": "(Locked)"}, "Neck Bridge": {"Status": "(Locked)"}, "Push Up": {"Status": "(Locked)"}} ,"Smithing": { "Lock": "(Locked)","Apprenticeship": {"Status": "(Locked)"},"Hit em": {"Status": "(Locked)"}, "Skill 3": {"Status": "(Locked)"}} ,"Alchemy": { "Lock": "(Locked)","Scientific Cooking": {"Status": "(Locked)"},"Skill 2": {"Status": "(Locked)"}, "Skill 3": {"Status": "(Locked)"}},"The Hall of Classes": { "Lock": "(Locked)","Inauguration":{"Status":"(Locked)"}}}
-Unlocked_Functions = {"Training":{"Status": "(Locked)"},"Smithing":{"Status":"(Locked)"},"Alchemy":{"Status":"(Locked)"},"The Hall of Classes":{"Status": "(Locked)"}}
+Unlocked_Functions = {"Training":{"Status": "Locked"},"Smithing":{"Status":"Locked"},"Alchemy":{"Status":"Locked"},"The Hall of Classes":{"Status": "Locked"}}
 Class_Progression = {"Progress":0,"Milestone to reach":0,"Development":"0%"}
 name = "player"
 Move_Set = ()
 Memory = 4
 Floor_Type = {"1":"Undecided","2":"Undecided","3":"Undecided","4":"Undecided","5":"Undecided","6":"Undecided","7":"Undecided","8":"Undecided","9":"Undecided","10":"Undecided"}
-Chest_items = {"Skill Books":["Fireball","Headbutt","Axe Kick","Analysis","Heal","Grappling Vines","River Fist","Shock","Life Drain","Devour Essence","Purify","Spinning Back Kick","Ice Shard","Mud Shot","Tremor","Groundbreaker","Jab","Stone Slipstream","Domination","Corrupting Touch","Toxin Spray","Empower"],"Gear":{"Common":[""],"Uncommon":[""]}}
+Chest_items = {"Skill Books":["Fireball","Headbutt","Axe Kick","Analyse","Heal","Grappling Vines","River Fist","Shock","Life Drain","Devour Essence","Purify","Spinning Back Kick","Ice Shard","Mud Shot","Tremor","Groundbreaker","Jab","Stone Slipstream","Domination","Corrupting Touch","Toxin Spray","Empower"],"Gear":{"Common":[""],"Uncommon":[""]}}
 Say = True
 Max_Limit = 25
 Weapon_Name = ""
@@ -53,9 +53,9 @@ Armwear_Name = ""
 Chestplate_Name = ""
 Legwear_Name = ""
 Footwear_Name = ""
-Skill_Books = {"Fireball":False,"Headbutt":False,"Axe Kick":False,"Analysis":False,"Heal":False,"Grappling Vines":False,"River Fist":False,"Shock":False,"Life Drain":False,"Devour Essence":False,"Purify":False,"Spinning Back Kick":False,"Ice Shard":False,"Mud Shot":False,"Tremor":False,"Groundbreaker":False,"Jab":False,"Stone Slipstream":False,"Domination":False,"Corrupting Touch":False,"Toxin Spray":False,"Empower":False}
+Skill_Books = {"Fireball":False,"Headbutt":False,"Axe Kick":False,"Analyse":False,"Heal":False,"Grappling Vines":False,"River Fist":False,"Shock":False,"Life Drain":False,"Devour Essence":False,"Purify":False,"Spinning Back Kick":False,"Ice Shard":False,"Mud Shot":False,"Tremor":False,"Groundbreaker":False,"Jab":False,"Stone Slipstream":False,"Domination":False,"Corrupting Touch":False,"Toxin Spray":False,"Empower":False}
 Statistics = {"Battles Fought": 0,"Battles Won":0,"Battles Lost":0,"Enemies Killed":0,"Damageless Battles Won":0,"Bosses Killed":0,"Training Sessions":0,"Gold Earned":0,"Gold Spent":0,"Health Healed":0,"Gear Forged":0,"Potions Brewed":0}
-Amount_Practiced = {"Fireball":0,"Headbutt":0,"Axe Kick":0,"Analysis":0,"Heal":0,"Grappling Vines":0,"River Fist":0,"Shock":0,"Life Drain":0,"Devour Essence":0,"Purify":0,"Spinning Back Kick":0,"Ice Shard":0,"Mud Shot":0,"Tremor":0,"Groundbreaker":0,"Jab":0,"Stone Slipstream":0,"Domination":0,"Corrupting Touch":0,"Toxin Spray":0,"Empower":0,"Straight Punch":0,"Front Kick":0,"Bite":0,"Aimed Shot":0,"Slash":0,"Quick Stab":0,"Tackle":0,"Mana Blast":0}
+Amount_Practiced = {"Fireball":0,"Headbutt":0,"Axe Kick":0,"Analyse":0,"Heal":0,"Grappling Vines":0,"River Fist":0,"Shock":0,"Life Drain":0,"Devour Essence":0,"Purify":0,"Spinning Back Kick":0,"Ice Shard":0,"Mud Shot":0,"Tremor":0,"Groundbreaker":0,"Jab":0,"Stone Slipstream":0,"Domination":0,"Corrupting Touch":0,"Toxin Spray":0,"Empower":0,"Straight Punch":0,"Front Kick":0,"Bite":0,"Aimed Shot":0,"Slash":0,"Quick Stab":0,"Tackle":0,"Mana Blast":0}
 Proficiency = {"Sword":"Starter","Greatsword":"Starter","Dagger":"Starter","Spear":"Starter","Staff":"Starter","Wand":"Starter","Axe":"Starter","Mace":"Starter","Bow":"Starter"}
 Amount_Used = {"Sword":0,"Greatsword":0,"Dagger":0,"Spear":0,"Staff":0,"Wand":0,"Axe":0,"Mace":0,"Bow":0}
 Quests = {"Novice Slayer":"(Incomplete)","Veteran Slayer":"(Incomplete)","Legendary Slayer":"(Incomplete)","Well Built":"(Incomplete)","Peak Physique":"(Incomplete)","Recruit":"(Incomplete)","Fighter":"(Incomplete)","Veteran":"(Incomplete)","Battle-Hardened":"(Incomplete)","Seasoned Warrior":"(Incomplete)","Elite Combatant":"(Incomplete)","Champion":"(Incomplete)","Warlord":"(Incomplete)","Conqueror":"(Incomplete)","Living Legend":"(Incomplete)","Eternal Warrior":"(Incomplete)","Winner":"(Incomplete)","The Professional":"(Incomplete)","Indomitable":"(Incomplete)","Unstoppable Force":"(Incomplete)","The One Above All":"(Incomplete)","Loser":"(Incomplete)","Scarred":"(Incomplete)","Tenacious":"(Incomplete)","The Immovable":"(Incomplete)","The Ever Enduring":"(Incomplete)","Unscathed":"(Incomplete)","Flawless Victor":"(Incomplete)","Phantom Menace":"(Incomplete)","Untouchable Duelist":"(Incomplete)","The Peerless Champion":"(Incomplete)","Boss Demolisher":"(Incomplete)","Giant Annihilator":"(Incomplete)","The Bane Of Titans":"(Incomplete)","Legend Hunter":"(Incomplete)","One Of The Greats":"(Incomplete)","Penny Pincher":"(Incomplete)","Hoarder":"(Incomplete)","Noble":"(Incomplete)","Tycoon":"(Incomplete)","Midas":"(Incomplete)","Spender":"(Incomplete)","Big Spender":"(Incomplete)","High Roller":"(Incomplete)","Deep Pockets":"(Incomplete)","Patron Of Treasure":"(Incomplete)","Trainee":"(Incomplete)","Dedicated":"(Incomplete)","Fanatic Trainer":"(Incomplete)","Tireless":"(Incomplete)","Pillar Of Discipline":"(Incomplete)","Virile":"(Incomplete)","Hearty":"(Incomplete)","Bulky":"(Incomplete)","Behemoth":"(Incomplete)","The Jade Emperor":"(Incomplete)","Forgehand":"(Incomplete)","Skilled Blacksmith":"(Incomplete)","Elite Craftsmen":"(Incomplete)","Master Of Metal":"(Incomplete)","Artificer Of Legend":"(Incomplete)","Herbalist":"(Incomplete)","Elixir Maker":"(Incomplete)","Skilled Alchemist":"(Incomplete)","Grandmaster Brewer":"(Incomplete)","The One Who Knocks":"(Incomplete)"}
@@ -803,6 +803,8 @@ while leave == False:
             elif key == b'\r':
                 Choice = menu[index].lower()
                 break
+            elif key == b'\x08':   
+                break
 
         if Choice in ["t","tower","ctt","play","p","1","climb the tower"]:
             while True:
@@ -897,6 +899,8 @@ while leave == False:
                 elif key == b'\r':
                     decide = menu[index].lower()
                     break
+                elif key == b'\x08':   
+                    break
             if decide in ["1","show all","sa","s"]:
                 print("\nNovice Slayer: [ Kill 100 Enemies ] ",Quests["Novice Slayer"],"\n")
                 print("\nVeteran Slayer: [ Kill 1,000 Enemies ] ",Quests["Veteran Slayer"],"\n")
@@ -988,6 +992,8 @@ while leave == False:
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
                         decide = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
                         break
                 if decide in ["1","enemies killed","ek"]:
                     print("\nNovice Slayer: [ Kill 100 Enemies ] ",Quests["Novice Slayer"],"\n")
@@ -1290,7 +1296,7 @@ while leave == False:
         menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
         while True:
             print("\n\n\n")
-
+            print("---------------------------------------------")
             for i, item in enumerate(menu):
                 if i == index:
                     print(f" >                {item}")
@@ -1308,6 +1314,8 @@ while leave == False:
                     index = (index + 1) % len(menu)
             elif key == b'\r':
                 Choice = menu[index].lower()
+                break
+            elif key == b'\x08':   
                 break
         if Choice in ["avatar","a","1"]:
             Width = 45
@@ -2243,137 +2251,279 @@ while leave == False:
 
                 
         elif Choice in ["skill tree","st","skill","tree","2"]:
-            while skill_points > 0:
 
+            index = 0
 
+            while True:
 
-                print("\nType the name of the skill you want to unlock.\n")
-                print("Skill Points:",skill_points,"\n\nPress enter to return\n\n\n---------------------------------------------\nGeneral\n---------------------------------------------")
-                print(f"Advanced Mind: {Skill_Tree['General']['Advanced Mind']['Status']}     [ Memory Capacity becomes 8 ]")
-                print(f"Bloodthirsty: {Skill_Tree['General']['Bloodthirsty']['Status']}      [ 25% of Max Health gained each kill ]")
-                print(f"Momentum: {Skill_Tree['General']['Momentum']['Status']}          [ 10% Speed gained each kill ]")
-                print(f"Arcane Echo: {Skill_Tree['General']['Arcane Echo']['Status']}       [ 10% chance to repeat a spell ]")
-                print(f"Fast Recovery: {Skill_Tree['General']['Fast Recovery']['Status']}     [ 25% Stamina recovered each turn instead of 10% ]")
-                print(f"Meditative Mind: {Skill_Tree['General']['Meditative Mind']['Status']}   [ Waiting restores Mana ]")
-                print(f"Strong Body: {Skill_Tree['General']['Strong Body']['Status']}       [ Max Limit for body upgrades to 50 ]")
-                print(f"\n---------------------------------------------\nTraining\n---------------------------------------------\nLightweight: {Skill_Tree['Training']['Lightweight']['Status']}")
+                skills = [
+                    ("lightweight", "Training", "Lightweight"),
+                    ("apprenticeship", "Smithing", "Apprenticeship"),
+                    ("scientificcooking", "Alchemy", "Scientific Cooking"),
+                    ("inauguration", "The Hall of Classes", "Inauguration"),
+                    ("advancedmind", "General", "Advanced Mind"),
+                    ("bloodthirsty", "General", "Bloodthirsty"),
+                    ("momentum", "General", "Momentum"),
+                    ("arcaneecho", "General", "Arcane Echo"),
+                    ("fastrecovery", "General", "Fast Recovery"),
+                    ("meditativemind", "General", "Meditative Mind"),
+                    ("strongbody", "General", "Strong Body")
+                ]
+
                 if Skill_Tree["Training"]["Lock"] == "(Unlocked)":
-                    print(f"Run! : {Skill_Tree['Training']['Running']['Status']}")
-                    print(f"Sword Swing: {Skill_Tree['Training']['Sword Swing']['Status']}")
-                    print(f"Weight Carry: {Skill_Tree['Training']['Weight Carry']['Status']}")
-                    print(f"Dead Hang: {Skill_Tree['Training']['Dead Hang']['Status']}")
-                    print(f"Neck Bridge: {Skill_Tree['Training']['Neck Bridge']['Status']}")
-                    print(f"Push Up: {Skill_Tree['Training']['Push Up']['Status']}")
+                    skills.extend([
+                        ("run", "Training", "Running"),
+                        ("swordswing", "Training", "Sword Swing"),
+                        ("weightcarry", "Training", "Weight Carry"),
+                        ("deadhang", "Training", "Dead Hang"),
+                        ("neckbridge", "Training", "Neck Bridge"),
+                        ("pushup", "Training", "Push Up")
+                    ])
 
-                print("\n---------------------------------------------\nSmithing\n---------------------------------------------")
-                print(f"Apprenticeship: {Skill_Tree['Smithing']['Apprenticeship']['Status']}")
                 if Skill_Tree["Smithing"]["Lock"] == "(Unlocked)":
-                    print(f"Hit em! :{Skill_Tree['Smithing']['Hit em']['Status']}")
+                    skills.append(("hitem", "Smithing", "Hit em"))
 
-                print("\n---------------------------------------------\nAlchemy\n---------------------------------------------")
-                print(f"Scientific Cooking: {Skill_Tree['Alchemy']['Scientific Cooking']['Status']}")
                 if Skill_Tree["Alchemy"]["Lock"] == "(Unlocked)":
-                    print(f"Skill 2: {Skill_Tree['Alchemy']['Skill 2']['Status']}")
-                print("\n---------------------------------------------\nThe Hall of Classes\n---------------------------------------------")
-                print(f"Inauguration: {Skill_Tree['The Hall of Classes']['Inauguration']['Status']}")
-                Target = input("")
-                Target = Target.lower()
-                Target = "".join(Target.split())
-                if (Target == "lightweight" and skill_points > 0) and Skill_Tree["Training"]["Lock"] != "(Unlocked)" :
+                    skills.append(("skill2", "Alchemy", "Skill 2"))
+
+                index = min(index, len(skills) - 1)
+
+                while True:
+
+                    selected_skill = skills[index]
+
+                    print("\nSkill Points:", skill_points)
+                    print("\nPress ESC to return\n\n---------------------------------------------\nGeneral\n---------------------------------------------")
+
+                    general_skills = [
+                        ("advancedmind", "Advanced Mind", "     [ Memory Capacity becomes 8 ]"),
+                        ("bloodthirsty", "Bloodthirsty", "      [ 25% of Max Health gained each kill ]"),
+                        ("momentum", "Momentum", "          [ 10% Speed gained each kill ]"),
+                        ("arcaneecho", "Arcane Echo", "       [ 10% chance to repeat a spell ]"),
+                        ("fastrecovery", "Fast Recovery", "     [ 25% Stamina recovered each turn instead of 10% ]"),
+                        ("meditativemind", "Meditative Mind", "   [ Waiting restores Mana ]"),
+                        ("strongbody", "Strong Body", "       [ Max Limit for body upgrades to 50 ]")
+                    ]
+
+                    for target, name, description in general_skills:
+                        marker = "> " if selected_skill[0] == target else "  "
+                        print(f"{marker}{name}: {Skill_Tree['General'][name]['Status']}{description}")
+
+                    print("\n---------------------------------------------\nTraining\n---------------------------------------------")
+
+                    marker = "> " if selected_skill[0] == "lightweight" else "  "
+                    print(f"{marker}Lightweight: {Skill_Tree['Training']['Lightweight']['Status']}")
+
+                    if Skill_Tree["Training"]["Lock"] == "(Unlocked)":
+                        for target, name in [
+                            ("run", "Running"),
+                            ("swordswing", "Sword Swing"),
+                            ("weightcarry", "Weight Carry"),
+                            ("deadhang", "Dead Hang"),
+                            ("neckbridge", "Neck Bridge"),
+                            ("pushup", "Push Up")
+                        ]:
+                            marker = "> " if selected_skill[0] == target else "  "
+                            display_name = "Run!" if name == "Running" else name
+                            print(f"{marker}{display_name}: {Skill_Tree['Training'][name]['Status']}")
+
+                    print("\n---------------------------------------------\nSmithing\n---------------------------------------------")
+
+                    marker = "> " if selected_skill[0] == "apprenticeship" else "  "
+                    print(f"{marker}Apprenticeship: {Skill_Tree['Smithing']['Apprenticeship']['Status']}")
+
+                    if Skill_Tree["Smithing"]["Lock"] == "(Unlocked)":
+                        marker = "> " if selected_skill[0] == "hitem" else "  "
+                        print(f"{marker}Hit em! :{Skill_Tree['Smithing']['Hit em']['Status']}")
+
+                    print("\n---------------------------------------------\nAlchemy\n---------------------------------------------")
+
+                    marker = "> " if selected_skill[0] == "scientificcooking" else "  "
+                    print(f"{marker}Scientific Cooking: {Skill_Tree['Alchemy']['Scientific Cooking']['Status']}")
+
+                    if Skill_Tree["Alchemy"]["Lock"] == "(Unlocked)":
+                        marker = "> " if selected_skill[0] == "skill2" else "  "
+                        print(f"{marker}Skill 2: {Skill_Tree['Alchemy']['Skill 2']['Status']}")
+
+                    print("\n---------------------------------------------\nThe Hall of Classes\n---------------------------------------------")
+
+                    marker = "> " if selected_skill[0] == "inauguration" else "  "
+                    print(f"{marker}Inauguration: {Skill_Tree['The Hall of Classes']['Inauguration']['Status']}")
+                    print("\n---------------------------------------------")
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':
+                        key2 = msvcrt.getch()
+
+                        if key2 == b'H':
+                            index = (index - 1) % len(skills)
+
+                        elif key2 == b'P':
+                            index = (index + 1) % len(skills)
+
+                    elif key == b'\r':
+                        Target = selected_skill[0]
+                        break
+
+                    elif key == b'\x1b':
+                        Target = ""
+                        break
+                    elif key == b'\x08':  
+                        Target = ""
+                        break
+
+                if Target == "":
+                    break
+
+                if skill_points <= 0:
+                    break
+
+
+                if Target == "lightweight" and Skill_Tree["Training"]["Lock"] != "(Unlocked)":
                     Skill_Tree["Training"]["Lock"] = "(Unlocked)"
                     Skill_Tree["Training"]["Lightweight"]["Status"] = "(Unlocked)"
                     Unlocked_Functions["Training"]["Status"] = "(Unlocked)"
                     print("\nPurchase Complete!\n")
                     skill_points -= 1
-                elif (Target == "apprenticeship" and skill_points > 0) and Skill_Tree["Smithing"]["Lock"] != "(Unlocked)" :
+
+                elif Target == "apprenticeship" and Skill_Tree["Smithing"]["Lock"] != "(Unlocked)":
                     Skill_Tree["Smithing"]["Lock"] = "(Unlocked)"
                     Skill_Tree["Smithing"]["Apprenticeship"]["Status"] = "(Unlocked)"
                     Unlocked_Functions["Smithing"]["Status"] = "(Unlocked)"
                     print("\nPurchase Complete!\n")
                     skill_points -= 1
-                elif (Target == "scientificcooking" and skill_points > 0) and Skill_Tree["Alchemy"]["Lock"] != "(Unlocked)" :
+
+                elif Target == "scientificcooking" and Skill_Tree["Alchemy"]["Lock"] != "(Unlocked)":
                     Skill_Tree["Alchemy"]["Lock"] = "(Unlocked)"
                     Skill_Tree["Alchemy"]["Scientific Cooking"]["Status"] = "(Unlocked)"
                     Unlocked_Functions["Alchemy"]["Status"] = "(Unlocked)"
                     print("\nPurchase Complete!\n")
                     skill_points -= 1
-                elif (Target == "inauguration" and skill_points > 0) and Skill_Tree["The Hall of Classes"]["Lock"] != "(Unlocked)" :
+
+                elif Target == "inauguration" and Skill_Tree["The Hall of Classes"]["Lock"] != "(Unlocked)":
                     Skill_Tree["The Hall of Classes"]["Lock"] = "(Unlocked)"
                     Skill_Tree["The Hall of Classes"]["Inauguration"]["Status"] = "(Unlocked)"
                     Unlocked_Functions["The Hall of Classes"]["Status"] = "(Unlocked)"
                     print("\nPurchase Complete!\n")
                     skill_points -= 1
-                
-                elif Skill_Tree["Training"]["Lock"] == "(Unlocked)" and Skill_Tree["Training"]["Running"]["Status"] != "(Unlocked)":
-                    if (Target == "run" and skill_points > 0):
-                        Skill_Tree["Training"]["Running"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "swordswing" and skill_points > 0) and Skill_Tree["Training"]["Sword Swing"]["Status"] != "(Unlocked)":
-                        Skill_Tree["Training"]["Sword Swing"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "weightcarry" and skill_points > 0) and Skill_Tree["Training"]["Weight Carry"]["Status"] != "(Unlocked)":
-                        Skill_Tree["Training"]["Weight Carry"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "deadhang" and skill_points > 0) and Skill_Tree["Training"]["Dead Hang"]["Status"] != "(Unlocked)":
-                        Skill_Tree["Training"]["Dead Hang"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "neckbridge" and skill_points > 0) and Skill_Tree["Training"]["Neck Bridge"]["Status"] != "(Unlocked)":
-                        Skill_Tree["Training"]["Neck Bridge"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "pushup" and skill_points > 0):
-                        Skill_Tree["Training"]["Push Up"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "advancedmind" and skill_points > 0) and Skill_Tree["General"]["Advanced Mind"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Advanced Mind"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                        Memory = 8
-                    elif (Target == "bloodthirsty" and skill_points > 0) and Skill_Tree["General"]["Bloodthirsty"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Bloodthirsty"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "momentum" and skill_points > 0) and Skill_Tree["General"]["Momentum"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Momentum"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "arcaneecho" and skill_points > 0) and Skill_Tree["General"]["Arcane Echo"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Arcane Echo"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "fastrecovery" and skill_points > 0) and Skill_Tree["General"]["Fast Recovery"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Fast Recovery"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "meditativemind" and skill_points > 0) and Skill_Tree["General"]["Meditative Mind"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Meditative Mind"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                    elif (Target == "strongbody" and skill_points > 0) and Skill_Tree["General"]["Strong Body"]["Status"] != "(Unlocked)":
-                        Skill_Tree["General"]["Strong Body"]["Status"] = "(Unlocked)"
-                        print("\nPurchase Complete!\n")
-                        skill_points -= 1
-                        Max_Limit = 50
-                    else:
-                        print("Not enough Skill Points or already unlocked")
-                    
-                elif Target == "":
-                    break
+
+                elif Target == "run" and Skill_Tree["Training"]["Running"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Running"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "swordswing" and Skill_Tree["Training"]["Sword Swing"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Sword Swing"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "weightcarry" and Skill_Tree["Training"]["Weight Carry"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Weight Carry"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "deadhang" and Skill_Tree["Training"]["Dead Hang"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Dead Hang"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "neckbridge" and Skill_Tree["Training"]["Neck Bridge"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Neck Bridge"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "pushup" and Skill_Tree["Training"]["Push Up"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Training"]["Push Up"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "hitem" and Skill_Tree["Smithing"]["Hit em"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Smithing"]["Hit em"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "skill2" and Skill_Tree["Alchemy"]["Skill 2"]["Status"] != "(Unlocked)":
+                    Skill_Tree["Alchemy"]["Skill 2"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "advancedmind" and Skill_Tree["General"]["Advanced Mind"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Advanced Mind"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+                    Memory = 8
+
+                elif Target == "bloodthirsty" and Skill_Tree["General"]["Bloodthirsty"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Bloodthirsty"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "momentum" and Skill_Tree["General"]["Momentum"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Momentum"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "arcaneecho" and Skill_Tree["General"]["Arcane Echo"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Arcane Echo"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "fastrecovery" and Skill_Tree["General"]["Fast Recovery"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Fast Recovery"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "meditativemind" and Skill_Tree["General"]["Meditative Mind"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Meditative Mind"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+
+                elif Target == "strongbody" and Skill_Tree["General"]["Strong Body"]["Status"] != "(Unlocked)":
+                    Skill_Tree["General"]["Strong Body"]["Status"] = "(Unlocked)"
+                    print("\nPurchase Complete!\n")
+                    skill_points -= 1
+                    Max_Limit = 50
+
                 else:
                     print("Not enough Skill Points or already unlocked")
 
         elif Choice in ["combatives","c","3"]:
+            index = 0
+    
+            menu = ["Search For A Specific Move", "Show All"]
+            while True:
+                print("\n\n\n")
+                print("-" * 45)
+
+                for i, item in enumerate(menu):
+                    
+                    padding = (45 - len(item)) // 2
+
+                    if i == index:
+                        print(" > " + " " * padding + item)
+                    else:
+                        print("   " + " " * padding + item)
+
+                    print("-" * 45)
+
+                key = msvcrt.getch()
+
+                if key == b'\xe0':          
+                    key2 = msvcrt.getch()
+                    if key2 == b'H':        
+                        index = (index - 1) % len(menu)
+                    elif key2 == b'P':      
+                        index = (index + 1) % len(menu)
+                elif key == b'\r':
+                    method = menu[index].lower()
+                    break
+                elif key == b'\x08':   
+                    break
+                    method = ""
             Choice = ""
-            method = input("\nWhat do you want to do?\n1. Search for a specific move\n\n2. Show all\n\n")
-            method = method.lower()
-            method = "".join(method.split())
+
             
-            if method in ["2","showall"]:
+            if method in ["2","show all"]:
                 print("\n\nSpells\n---------------------------------------------")
                 for key,value in Spell_list.items():
                     print(key,":",value)
@@ -2381,7 +2531,7 @@ while leave == False:
                 for key,value in Combat_Skill_list.items():
                     print(key,":",value)
                 back = input("\n---------------------------------------------\n\nPress enter to return\n\n")
-            elif method in ["1","search"]:
+            elif method in ["1","search for a specific move"]:
                 choice = input("\n Enter the name of the move\n")
                 choice = choice.lower()
                 choice = "".join(choice.split())
@@ -2447,6 +2597,8 @@ while leave == False:
                     print("\n",Combat_Skill_list["Impulsive Swing"],"\n")
                 elif choice in ["jab"] and Skills["Jab"]["Level"] != "Not Learned":
                     print("\n",Combat_Skill_list["Jab"],"\n")
+            else:
+                pass
         elif Choice in  ["move memory","m","mm","4"]:
             Choice = ""
             Move_Set = []
@@ -2461,101 +2613,122 @@ while leave == False:
                     print("Don't try to put several moves inside one slot")
 
 
-        elif Choice in ["5","use skill book","useskillbook","usb","u"]:
-            print("\nChoose one of the following:\n")
-            if Skill_Books["Fireball"] == True:
-               print("\nLearn Fireball\n")
-            if Skill_Books["Headbutt"] == True:
-               print("\nLearn Headbutt\n")
-            if Skill_Books["Axe Kick"] == True:
-               print("\nLearn Axe Kick\n")
-            if Skill_Books["Analyse"] == True:
-               print("\nLearn Analyse\n")
-            if Skill_Books["Heal"] == True:
-               print("\nLearn Heal\n")
-            if Skill_Books["Grappling Vines"] == True:
-               print("\nLearn Grappling Vines\n")
-            if Skill_Books["River Fist"] == True:
-               print("\nLearn River Fist\n")
-            if Skill_Books["Shock"] == True:
-               print("\nLearn Shock\n")
-            if Skill_Books["Life Drain"] == True:
-               print("\nLearn Life Drain\n")
-            if Skill_Books["Devour Essence"] == True:
-               print("\nLearn Devour Essence\n")
-            if Skill_Books["Purify"] == True:
-               print("\nLearn Purify\n")
-            if Skill_Books["Spinning Back Kick"] == True:
-               print("\nLearn Spinning Back Kick\n")
-            if Skill_Books["Ice Shard"] == True:
-               print("\nLearn Ice Shard\n")
-            if Skill_Books["Mud Shot"] == True:
-               print("\nLearn Mud Shot\n")
-            if Skill_Books["Tremor"] == True:
-               print("\nLearn Tremor\n")
-            if Skill_Books["Groundbreaker"] == True:
-               print("\nLearn Groundbreaker\n")
-            if Skill_Books["Jab"] == True:
-               print("\nLearn Jab\n")
-            if Skill_Books["Stone Slipstream"] == True:
-               print("\nLearn Stone Slipstream\n")
-            if Skill_Books["Domination"] == True:
-               print("\nLearn Domination\n")
-            if Skill_Books["Corrupting Touch"] == True:
-               print("\nLearn Corrupting Touch\n")
-            if Skill_Books["Toxin Spray"] == True:
-               print("\nLearn Toxin Spray\n")
-            if Skill_Books["Empower"] == True:
-               print("\nLearn Empower\n")
 
-            chosen = input("")
-            chosen_normal = chosen
-            chosen = chosen.lower()
-            chosen = "".join(chosen.split())
+        elif Choice in ["5","use skill books","useskillbook","usb","u"]:
+            Skill_Names = [
+                "Fireball",
+                "Headbutt",
+                "Axe Kick",
+                "Analyse",
+                "Heal",
+                "Grappling Vines",
+                "River Fist",
+                "Shock",
+                "Life Drain",
+                "Devour Essence",
+                "Purify",
+                "Spinning Back Kick",
+                "Ice Shard",
+                "Mud Shot",
+                "Tremor",
+                "Groundbreaker",
+                "Jab",
+                "Stone Slipstream",
+                "Domination",
+                "Corrupting Touch",
+                "Toxin Spray",
+                "Empower"
+            ]
+
+            Available_Skills = [skill for skill in Skill_Names if Skill_Books[skill] == True]
+
+            chosen = ""
+            chosen_normal = ""
+
+            if Available_Skills:
+                Selected = 0
+
+                while True:
+                    print("\nChoose one of the following:\n")
+
+                    for i, skill in enumerate(Available_Skills):
+                        if i == Selected:
+                            print(f"> Learn {skill}")
+                        else:
+                            print(f"  Learn {skill}")
+
+                    Key = msvcrt.getch()
+
+                    if Key == b'\xe0':
+                        Key = msvcrt.getch()
+
+                        if Key == b'H':
+                            Selected = (Selected - 1) % len(Available_Skills)
+
+                        elif Key == b'P':
+                            Selected = (Selected + 1) % len(Available_Skills)
+
+                    elif Key == b'\r':
+                        chosen_normal = Available_Skills[Selected]
+                        break
+
+                    elif Key == b'\x1b':
+                        break
+                        chosen_normal = ""
+                    elif key == b'\x08':   
+                        break
+                        chosen_normal = ""
+
+                chosen = "".join(chosen_normal.lower().split())
+
+            else:
+                print("\nYou have no skill books to learn from.")
+                time.sleep(1)
+
             if chosen in ["fireball"] and Skill_Books["Fireball"] == True:
                 Spell_list["Fireball"] = {"Damage":55,"Cost":70,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["Fireball"]["Level"] = "Starter"
-                
+
             elif chosen in ["headbutt"] and Skill_Books["Headbutt"] == True:
                 Spell_list["Headbutt"] = {"Damage":25,"Cost":50,"Level":"Starter","Weight":"Heavy","Time":1}
                 Skills["Headbutt"]["Level"] = "Starter"
-                
+
             elif chosen in ["axekick"] and Skill_Books["Axe Kick"] == True:
                 Spell_list["Axe Kick"] = {"Damage":90,"Cost":75,"Level":"Starter","Weight":"Heavy","Time":1}
                 Skills["Axe Kick"]["Level"] = "Starter"
-                
-            elif chosen in ["analyse"] and Skill_Books["Analysis"] == True:
+
+            elif chosen in ["analyse"] and Skill_Books["Analyse"] == True:
                 Spell_list["Analyse"] = {"Power":30,"Cost":40,"Level":"Starter","Time":0.5}
                 Skills["Analyse"]["Level"] = "Starter"
-                
+
             elif chosen in ["heal"] and Skill_Books["Heal"] == True:
                 Spell_list["Heal"] = {"Power":45,"Cost":80,"Level":"Starter","Time":0.5}
                 Skills["Heal"]["Level"] = "Starter"
-                
+
             elif chosen in ["grapplingvines"] and Skill_Books["Grappling Vines"] == True:
                 Spell_list["Grappling Vines"] = {"Damage":0,"Cost":75,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["Grappling Vines"]["Level"] = "Starter"
-                
+
             elif chosen in ["riverfist"] and Skill_Books["River Fist"] == True:
                 Spell_list["River Fist"] = {"Damage":60,"Cost":60,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["River Fist"]["Level"] = "Starter"
-                
+
             elif chosen in ["shock"] and Skill_Books["Shock"] == True:
                 Spell_list["Shock"] = {"Damage":45,"Cost":55,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["Shock"]["Level"] = "Starter"
-                
+
             elif chosen in ["lifedrain"] and Skill_Books["Life Drain"] == True:
                 Spell_list["Life Drain"] = {"Damage":45,"Cost":75,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["Life Drain"]["Level"] = "Starter"
-                
+
             elif chosen in ["devouressence"] and Skill_Books["Devour Essence"] == True:
                 Spell_list["Devour Essence"] = {"Power":80,"Cost":120,"Level":"Starter","Weight":"Heavy","Time":0.5}
                 Skills["Devour Essence"]["Level"] = "Starter"
-                
+
             elif chosen in ["purify"] and Skill_Books["Purify"] == True:
                 Spell_list["Purify"] = {"Damage":35,"Cost":50,"Level":"Starter","Weight":"Medium","Time":0.5}
                 Skills["Purify"]["Level"] = "Starter"
-                
+
             elif chosen in ["spinningbackkick"] and Skill_Books["Spinning Back Kick"] == True:
                 Spell_list["Spinning Back Kick"] = {"Damage":110,"Cost":90,"Level":"Starter","Weight":"Heavy","Time":1}
                 Skills["Spinning Back Kick"]["Level"] = "Starter"
@@ -2585,7 +2758,7 @@ while leave == False:
                 Skills["Stone Slipstream"]["Level"] = "Starter"
 
             elif chosen in ["domination"] and Skill_Books["Domination"] == True:
-                Spell_list["Domination"] = {"Power": 0,"Cost": 120,"Level":"Not Learned","Weight":"Heavy","Time":1}
+                Spell_list["Domination"] = {"Power":0,"Cost":120,"Level":"Not Learned","Weight":"Heavy","Time":1}
                 Skills["Domination"]["Level"] = "Starter"
 
             elif chosen in ["corruptingtouch"] and Skill_Books["Corrupting Touch"] == True:
@@ -2600,192 +2773,62 @@ while leave == False:
                 Spell_list["Empower"] = {"Power":45,"Cost":80,"Level":"Starter","Time":0.5}
                 Skills["Empower"]["Level"] = "Starter"
 
-            print(f"\nYou have learned {chosen_normal}!\n")
+            if chosen_normal != "":
+                print(f"\nYou have learned {chosen_normal}!\n")
+
+
 
         elif Choice in ["6","titles","title","t"]:
             print("\nCurrent Title: ",Player["Title"],"\n\n---------------------------------------------")
-            for x in Titles:
-                print(x)
+
             if Titles == []:
                 print("\nYou have no titles\n")
-            print("---------------------------------------------\n\n")
+
+            else:
+                menu = Titles.copy()
+                index = 0
+
+                while True:
+                    print("\n\n")
+                    print("-" * 45)
+
+                    for i, item in enumerate(menu):
+                        padding = (45 - len(item)) // 2
+
+                        if i == index:
+                            print(" > " + " " * padding + item)
+                        else:
+                            print("   " + " " * padding + item)
+
+                        print("-" * 45)
+
+                    print("\nUse the arrow keys to select a title.")
+                    print("Press Enter to equip or Escape to return.")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':
+                        key2 = msvcrt.getch()
+
+                        if key2 == b'H':
+                            index = (index - 1) % len(menu)
+
+                        elif key2 == b'P':
+                            index = (index + 1) % len(menu)
+
+                    elif key == b'\r':
+                        Player["Title"] = menu[index]
+                        print(f"\n{menu[index]} Equipped\n")
+                        break
+
+                    elif key == b'\x1b':
+                        break
+                    elif key == b'\x08':   
+                        break
+
+            print("---------------------------------------------\n")
             stop = input("\nPress enter to continue\n")
-            if Titles != []:
-                print("What Title you would you like to equip?")
-                equipped = input("")
-                equipped = equipped.lower()
-                equipped = "".join(equipped.split())
-                if equipped in ["noviceslayer"] and "Novice Slayer" in Titles:
-                    Player["Title"] = "Novice Slayer"
-                    print("\nTitle Equipped\n")
-                if equipped in ["veteranslayer"] and "Veteran Slayer" in Titles:
-                    Player["Title"] = "Veteran Slayer"
-                    print("\nTitle Equipped\n")
-                if equipped in ["legendaryslayer"] and "Legendary Slayer" in Titles:
-                    Player["Title"] = "Legendary Slayer"
-                    print("\nTitle Equipped\n")
-                if equipped in ["wellbuilt"] and "Well Built" in Titles:
-                    Player["Title"] = "Well Built"
-                    print("\nTitle Equipped\n")
-                if equipped in ["peakphysique"] and "Peak Physique" in Titles:
-                    Player["Title"] = "Peak Physique"
-                    print("\nTitle Equipped\n")
-                if equipped in ["recruit"] and "Recruit" in Titles:
-                    Player["Title"] = "Recruit"
-                    print("\nTitle Equipped\n")
-                if equipped in ["fighter"] and "Fighter" in Titles:
-                    Player["Title"] = "Fighter"
-                    print("\nTitle Equipped\n")
-                if equipped in ["veteran"] and "Veteran" in Titles:
-                    Player["Title"] = "Veteran"
-                    print("\nTitle Equipped\n")
-                if equipped in ["battlehardened","battle-hardened"] and "Battle-Hardened" in Titles:
-                    Player["Title"] = "Battle-Hardened"
-                    print("\nTitle Equipped\n")
-                if equipped in ["seasonedwarrior"] and "Seasoned Warrior" in Titles:
-                    Player["Title"] = "Seasoned Warrior"
-                    print("\nTitle Equipped\n")
-                if equipped in ["elitecombatant"] and "Elite Combatant" in Titles:
-                    Player["Title"] = "Elite Combatant"
-                    print("\nTitle Equipped\n")
-                if equipped in ["champion"] and "Champion" in Titles:
-                    Player["Title"] = "Champion"
-                    print("\nTitle Equipped\n")
-                if equipped in ["warlord"] and "Warlord" in Titles:
-                    Player["Title"] = "Warlord"
-                    print("\nTitle Equipped\n")
-                if equipped in ["conqueror"] and "Conqueror" in Titles:
-                    Player["Title"] = "Conqueror"
-                    print("\nTitle Equipped\n")
-                if equipped in ["livinglegend"] and "Living Legend" in Titles:
-                    Player["Title"] = "Living Legend"
-                    print("\nTitle Equipped\n")
-                if equipped in ["eternalwarrior"] and "Eternal Warrior" in Titles:
-                    Player["Title"] = "Eternal Warrior"
-                    print("\nTitle Equipped\n")
-                if equipped in ["winner"] and "Winner" in Titles:
-                    Player["Title"] = "Winner"
-                    print("\nTitle Equipped\n")
-                if equipped in ["theprofessional"] and "The Professional" in Titles:
-                    Player["Title"] = "The Professional"
-                    print("\nTitle Equipped\n")
-                if equipped in ["indomitable"] and "Indomitable" in Titles:
-                    Player["Title"] = "Indomitable"
-                    print("\nTitle Equipped\n")
-                if equipped in ["unstoppableforce"] and "Unstoppable Force" in Titles:
-                    Player["Title"] = "Unstoppable Force"
-                    print("\nTitle Equipped\n")
-                if equipped in ["theoneaboveall"] and "The One Above All" in Titles:
-                    Player["Title"] = "The One Above All"
-                    print("\nTitle Equipped\n")
-                if equipped in ["loser"] and "Loser" in Titles:
-                    Player["Title"] = "Loser"
-                    print("\nTitle Equipped\n")
-                if equipped in ["scarred"] and "Scarred" in Titles:
-                    Player["Title"] = "Scarred"
-                    print("\nTitle Equipped\n")
-                if equipped in ["tenacious"] and "Tenacious" in Titles:
-                    Player["Title"] = "Tenacious"
-                    print("\nTitle Equipped\n")
-                if equipped in ["theimmovable"] and "The Immovable" in Titles:
-                    Player["Title"] = "The Immovable"
-                    print("\nTitle Equipped\n")
-                if equipped in ["theeverenduring"] and "The Ever Enduring" in Titles:
-                    Player["Title"] = "The Ever Enduring"
-                    print("\nTitle Equipped\n")
-                if equipped in ["unscathed"] and "Unscathed" in Titles:
-                    Player["Title"] = "Unscathed"
-                    print("\nTitle Equipped\n")
-                if equipped in ["flawlessvictor"] and "Flawless Victor" in Titles:
-                    Player["Title"] = "Flawless Victor"
-                    print("\nTitle Equipped\n")
-                if equipped in ["phantommenace"] and "Phantom Menace" in Titles:
-                    Player["Title"] = "Phantom Menace"
-                    print("\nTitle Equipped\n")
-                if equipped in ["untouchableduelist"] and "Untouchable Duelist" in Titles:
-                    Player["Title"] = "Untouchable Duelist"
-                    print("\nTitle Equipped\n")
-                if equipped in ["thepeerlesschampion"] and "The Peerless Champion" in Titles:
-                    Player["Title"] = "The Peerless Champion"
-                    print("\nTitle Equipped\n")
-                if equipped in ["bossdemolisher"] and "Boss Demolisher" in Titles:
-                    Player["Title"] = "Boss Demolisher"
-                    print("\nTitle Equipped\n")
-                if equipped in ["giantannihilator"] and "Giant Annihilator" in Titles:
-                    Player["Title"] = "Giant Annihilator"
-                    print("\nTitle Equipped\n")
-                if equipped in ["thebaneoftitans"] and "The Bane Of Titans" in Titles:
-                    Player["Title"] = "The Bane Of Titans"
-                    print("\nTitle Equipped\n")
-                if equipped in ["legendhunter"] and "Legend Hunter" in Titles:
-                    Player["Title"] = "Legend Hunter"
-                    print("\nTitle Equipped\n")
-                if equipped in ["oneofthegreats"] and "One Of The Greats" in Titles:
-                    Player["Title"] = "One Of The Greats"
-                    print("\nTitle Equipped\n")
-                if equipped in ["pennypincher"] and "Penny Pincher" in Titles:
-                    Player["Title"] = "Penny Pincher"
-                    print("\nTitle Equipped\n")
-                if equipped in ["hoarder"] and "Hoarder" in Titles:
-                    Player["Title"] = "Hoarder"
-                    print("\nTitle Equipped\n")
-                if equipped in ["noble"] and "Noble" in Titles:
-                    Player["Title"] = "Noble"
-                    print("\nTitle Equipped\n")
-                if equipped in ["tycoon"] and "Tycoon" in Titles:
-                    Player["Title"] = "Tycoon"
-                    print("\nTitle Equipped\n")
-                if equipped in ["midas"] and "Midas" in Titles:
-                    Player["Title"] = "Midas"
-                    print("\nTitle Equipped\n")
-                if equipped in ["spender"] and "Spender" in Titles:
-                    Player["Title"] = "Spender"
-                    print("\nTitle Equipped\n")
-                if equipped in ["bigspender"] and "Big Spender" in Titles:
-                    Player["Title"] = "Big Spender"
-                    print("\nTitle Equipped\n")
-                if equipped in ["highroller"] and "High Roller" in Titles:
-                    Player["Title"] = "High Roller"
-                    print("\nTitle Equipped\n")
-                if equipped in ["deeppockets"] and "Deep Pockets" in Titles:
-                    Player["Title"] = "Deep Pockets"
-                    print("\nTitle Equipped\n")
-                if equipped in ["patronoftreasure"] and "Patron Of Treasure" in Titles:
-                    Player["Title"] = "Patron Of Treasure"
-                    print("\nTitle Equipped\n")
-                if equipped in ["trainee"] and "Trainee" in Titles:
-                    Player["Title"] = "Trainee"
-                    print("\nTitle Equipped\n")
-                if equipped in ["dedicated"] and "Dedicated" in Titles:
-                    Player["Title"] = "Dedicated"
-                    print("\nTitle Equipped\n")
-                if equipped in ["fanatictrainer"] and "Fanatic Trainer" in Titles:
-                    Player["Title"] = "Fanatic Trainer"
-                    print("\nTitle Equipped\n")
-                if equipped in ["tireless"] and "Tireless" in Titles:
-                    Player["Title"] = "Tireless"
-                    print("\nTitle Equipped\n")
-                if equipped in ["pillarofdiscipline"] and "Pillar Of Discipline" in Titles:
-                    Player["Title"] = "Pillar Of Discipline"
-                    print("\nTitle Equipped\n")
-                if equipped in ["virile"] and "Virile" in Titles:
-                    Player["Title"] = "Virile"
-                    print("\nTitle Equipped\n")
-                if equipped in ["hearty"] and "Hearty" in Titles:
-                    Player["Title"] = "Hearty"
-                    print("\nTitle Equipped\n")
-                if equipped in ["bulky"] and "Bulky" in Titles:
-                    Player["Title"] = "Bulky"
-                    print("\nTitle Equipped\n")
-                if equipped in ["behemoth"] and "Behemoth" in Titles:
-                    Player["Title"] = "Behemoth"
-                    print("\nTitle Equipped\n")
-                if equipped in ["thejadeemperor"] and "The Jade Emperor" in Titles:
-                    Player["Title"] = "The Jade Emperor"
-                    print("\nTitle Equipped\n")
-                if equipped in ["admin"] and "Admin" in Titles:
-                    Player["Title"] = "Admin"
-                    print("\nYou have become an 'Admin'\n")
+
                 
                 
         
@@ -2841,88 +2884,895 @@ while leave == False:
             
     elif Choice in ["facilities","f","fc","3"]:
 
-        
-        print("\n---------------------------------------------\n             Simulation\n---------------------------------------------\n             Market\n---------------------------------------------\n             Mine\n---------------------------------------------\n             Forest\n---------------------------------------------\n             "f"Training {Unlocked_Functions['Training']['Status']}\n""---------------------------------------------\n             "f"Smithing {Unlocked_Functions['Smithing']['Status']}\n""---------------------------------------------\n             "f"Alchemy {Unlocked_Functions['Alchemy']['Status']}\n---------------------------------------------\n            "f" The Hall of Classes {Unlocked_Functions['The Hall of Classes']['Status']}\n---------------------------------------------")
-        Choice = input("")
-        Choice = Choice.lower()
-        
+        index = 0
+        menu = [
+            "Simulation",
+            "Market",
+            "Mine",
+            "Forest",
+            "Training",
+            "Smithing",
+            "Alchemy",
+            "The Hall of Classes"
+        ]
+
+        while True:
+            print("\n\n\n")
+            print("---------------------------------------------------------------")
+
+            for i, item in enumerate(menu):
+                status = Unlocked_Functions.get(item, {}).get("Status", "")
+
+                if i == index:
+                    print(f" >                       {item} {f'[{status}]' if status else ''}")
+                else:
+                    print(f"                         {item} {f'[{status}]' if status else ''}")
+
+                print("---------------------------------------------------------------")
+
+            key = msvcrt.getch()
+
+            if key == b'\xe0':
+                key2 = msvcrt.getch()
+
+                if key2 == b'H':
+                    index = (index - 1) % len(menu)
+
+                elif key2 == b'P':
+                    index = (index + 1) % len(menu)
+
+            elif key == b'\r':
+                Choice = menu[index].lower()
+                break
+            elif key == b'\x08':   
+                break
+
         if Choice in ["simulation","sim","1"]:
             chance = 0
-            print("What skills do you want to learn?\n\nPress Enter to go back\n\n1. Melee Moves\n\n2. Magic Spells\n")
-            Choice = input("").lower()
-            Choice = "".join(Choice.split())
-            if Choice in ["1","meleemoves","mm","melee","meleemove"]:
-                print("What area do you want to practice a move for?\n\nPress Enter to go back\n\n1. Head\n\n2. Arms\n\n3. Legs\n")
+            index = 0
+            menu = ["Melee Moves", "Magic Spells"]
+            while True:
 
-                Melee_Choice = input("").lower()
-                Melee_Choice = "".join(Melee_Choice.split())
+                print("\n\n\n")
+
+                print("-" * 45)
+                for i, item in enumerate(menu):
+                    
+                    padding = (45 - len(item)) // 2
+
+                    if i == index:
+                        print(" > " + " " * padding + item)
+                    else:
+                        print("   " + " " * padding + item)
+
+                    print("-" * 45)
+
+                key = msvcrt.getch()
+
+                if key == b'\xe0':          
+                    key2 = msvcrt.getch()
+                    if key2 == b'H':        
+                        index = (index - 1) % len(menu)
+                    elif key2 == b'P':      
+                        index = (index + 1) % len(menu)
+                elif key == b'\r':
+                    Choice = menu[index].lower()
+                    break
+                elif key == b'\x08':   
+                    break
+            if Choice in ["1","melee moves","mm","melee","meleemove"]:
+                index = 0
+                menu = ["Head","Arms","Legs"]
+                while True:
+
+                    print("\n\n\n")
+
+                    print("-" * 45)
+                    for i, item in enumerate(menu):
+                        
+                        padding = (45 - len(item)) // 2
+
+                        if i == index:
+                            print(" > " + " " * padding + item)
+                        else:
+                            print("   " + " " * padding + item)
+
+                        print("-" * 45)
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        Melee_Choice = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
+                        break
+                        Melee_Choice = ""
+
+
                 if Melee_Choice in ["1","head","heads"]:
-                    print(f"\n Headbutt (5% Chance) (",Skills["Headbutt"]["Level"],")")
-                    print(f"\n Bite (5% Chance) (",Skills["Bite"]["Level"],")")
+                    Head_Moves = [
+                        "Headbutt",
+                        "Bite"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Head_Moves:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+
+                    else:
+                        print("You have not learnt any Head Melee Moves.")
 
                 elif Melee_Choice in ["2","arms","arm"]:
-                    print(f"\n Impulsive Swing (5% Chance) (",Skills["Impulsive Swing"]["Level"],")")
-                    print(f"\n Jab (5% Chance) (",Skills["Jab"]["Level"],")")
-                    print(f"\n Aimed Shot (5% Chance) (",Skills["Aimed Shot"]["Level"],")")
-                    print(f"\n Straight Punch (5% Chance) (",Skills["Straight Punch"]["Level"],")")
-                    print(f"\n Tackle (5% Chance) (",Skills["Tackle"]["Level"],")")
-                    print(f"\n Slash (5% Chance) (",Skills["Slash"]["Level"],")")
-                    print(f"\n Quick Stab (5% Chance) (",Skills["Quick Stab"]["Level"],")")
+                    Arm_Moves = [
+                        "Impulsive Swing",
+                        "Jab",
+                        "Aimed Shot",
+                        "Straight Punch",
+                        "Tackle",
+                        "Slash",
+                        "Quick Stab"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Arm_Moves:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+
+                    else:
+                        print("You have not learnt any Arm Melee Moves.")
+
 
                 elif Melee_Choice in ["3","legs","leg"]:
-                    print(f"\n Spinning Back Kick (5% Chance)  (",Skills["Spinning Back Kick"]["Level"],")")
-                    print(f"\n Axe Kick (5% Chance) (",Skills["Axe Kick"]["Level"],")")
-                    print(f"\n Front Kick (5% Chance) (",Skills["Front Kick"]["Level"],")")
-                    print(f"\n Groundbreaker (5% Chance) (",Skills["Groundbreaker"]["Level"],")")
+                    Leg_Moves = [
+                        "Spinning Back Kick",
+                        "Axe Kick",
+                        "Front Kick",
+                        "Groundbreaker"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Leg_Moves:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+
+                    else:
+                        print("You have not learnt any Leg Melee Moves.")
 
 
-            if Choice in ["2","magicspells","ms","magic","spells"]:
-                print("What category of spell do you want to practice?\n\nPress Enter to go back\n\n1. Fire\n\n2. Water\n\n3. Lightning\n\n4. Ground\n\n5. Nature\n\n6. Mind\n\n7. Ice\n\n8. Wind\n\n9. Dark\n\n10. Light\n\n11. Arcane\n\n12. Support\n\n13. Detection\n")
-                Spell_Choice = input("").lower()
-                Spell_Choice = "".join(Spell_Choice.split())
+
+            if Choice in ["2","magic spells","ms","magic","spells"]:
+                index = 0
+                menu = ["Fire","Water","Lightning","Ground","Nature","Mind","Ice","Wind","Dark","Light","Arcane","Support","Detection"]
+                while True:
+
+                    print("\n\n\n")
+
+                    print("-" * 45)
+                    for i, item in enumerate(menu):
+                        
+                        padding = (45 - len(item)) // 2
+
+                        if i == index:
+                            print(" > " + " " * padding + item)
+                        else:
+                            print("   " + " " * padding + item)
+
+                        print("-" * 45)
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        Spell_Choice = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
+                        break
+                    Spell_Choice = ""
+
                 
-                if Spell_Choice in ["1","fire"]:
-                    print(f"\n Fireball (5% Chance)  (",Skills["Fireball"]["Level"],")")
+                if Spell_Choice in ["1", "fire"]:
+                    Fire_Spells = [
+                        "Fireball"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Fire_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+
+                    else:
+                        print("You have not learnt any Fire spells.")
                 elif Spell_Choice in ["12","support"]:
-                    print(f"\n Heal (5% Chance)  (",Skills["Heal"]["Level"],")")
+                    Support_Spells = [
+                        "Heal"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Support_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+
+                    else:
+                        print("You have not learnt any Support spells.")
                 elif Spell_Choice in ["13","detection"]:
-                    print(f"\n Analyse (5% Chance)  (",Skills["Analyse"]["Level"],")")
+                    Detection_Spells = [
+                        "Analyse"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Detection_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Detection spells.")
                 elif Spell_Choice in ["7","ice"]:
-                    print(f"\n Ice Shard (5% Chance) (",Skills["Ice Shard"]["Level"],")")
+                    Ice_Spells = [
+                        "Ice Shard"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Ice_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Ice spells.")
                 elif Spell_Choice in ["3","lightning"]:
-                    print(f"\n Shock (5% Chance) (",Skills["Shock"]["Level"],")")
+                    Lightning_Spells = [
+                        "Shock"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Lightning_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Lightning spells.")
                 elif Spell_Choice in ["10","light"]:
-                    print(f"\n Purify (5% Chance) (",Skills["Purify"]["Level"],")")
+                    Light_Spells = [
+                        "Purify"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Light_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Light spells.")
                 elif Spell_Choice in ["water","2"]:
-                    print(f"\n River Fist (5% Chance) (",Skills["River Fist"]["Level"],")")
+                    Water_Spells = [
+                        "River Fist"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Water_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Water spells.")
                 elif Spell_Choice in ["4","ground"]:
-                    print(f"\n Mud Shot (5% Chance) (",Skills["Mud Shot"]["Level"],")")
-                    print(f"\n Tremor (5% Chance) (",Skills["Tremor"]["Level"],")")
+                    Ground_Spells = [
+                        "Mud Shot",
+                        "Tremor"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Ground_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Ground spells.")
+
 
                 elif Spell_Choice in ["9","dark"]:
-                    print(f"\n Life Drain (5% Chance) (",Skills["Life Drain"]["Level"],")")
-                    print(f"\n Corrupting Touch (5% Chance) (",Skills["Corrupting Touch"]["Level"],")")
-                    print(f"\n Devour Essence (5% Chance) (",Skills["Devour Essence"]["Level"],")")
-                    print(f"\n Toxin Spray (5% Chance) (",Skills["Toxin Spray"]["Level"],")")
+                    Dark_Spells = [
+                        "Life Drain",
+                        "Corrupting Touch",
+                        "Devour Essence",
+                        "Toxin Spray"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Dark_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Dark spells.")
+
 
                 elif Spell_Choice in ["6","mind"]:
-                    print(f"\n Domination (5% Chance) (",Skills["Domination"]["Level"],")")
+                    Mind_Spells = [
+                        "Domination"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Mind_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Mind spells.")
                 elif Spell_Choice in ["8","wind"]:
-                    print(f"\n Stone Slipstream (5% Chance) (",Skills["Stone Slipstream"]["Level"],")")
+                    Wind_Spells = [
+                        "Stone Slipstream"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Wind_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Wind spells.")
                 elif Spell_Choice in ["5","nature"]:
-                    print(f"\n Grappling Vines (5% Chance) (",Skills["Grappling Vines"]["Level"],")")
+                    Nature_Spells = [
+                        "Grappling Vines"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Nature_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Nature spells.")
                 elif Spell_Choice in ["11","arcane"]:
-                    print(f"\n Mana Blast (5% Chance) (",Skills["Mana Blast"]["Level"],")")
-                    print(f"\n Empower (5% Chance) (",Skills["Empower"]["Level"],")")
+                    Arcane_Spells = [
+                        "Mana Blast",
+                        "Empower"
+                    ]
+                    index = 0
+                    menu = []
+
+                    for spell in Arcane_Spells:
+                        if Skills[spell]["Level"] != "Not Learned":
+                            menu.append(spell)
+
+                    if menu:
+                        while True:
+                            print("\n\n\n")
+                            print("-" * 45)
+
+                            for i, item in enumerate(menu):
+                                padding = (45 - len(item)) // 2
+
+                                if i == index:
+                                    print(" > " + " " * padding + item)
+                                else:
+                                    print("   " + " " * padding + item)
+
+                                print("-" * 45)
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':
+                                key2 = msvcrt.getch()
+
+                                if key2 == b'H':
+                                    index = (index - 1) % len(menu)
+
+                                elif key2 == b'P':
+                                    index = (index + 1) % len(menu)
+
+                            elif key == b'\r':
+                                Choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
+                                break
+                    else:
+                        print("You have not learnt any Arcane spells.")
 
 
 
 
 
-            Choice = input("").lower()
-            Choice = "".join(Choice.split())
+
+
             Player_copy = copy.deepcopy(Player)
-            if Choice in ["spinningbackkick"] and Skills["Spinning Back Kick"]["Level"] != "Not Learned":
+            if Choice in ["spinning back kick"] and Skills["Spinning Back Kick"]["Level"] != "Not Learned":
                 while "Spinning Back Kick" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Spinning Back Kick to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -2963,7 +3813,7 @@ while leave == False:
                         break
                     
 
-            elif Choice in ["axekick"] and Skills["Axe Kick"]["Level"] != "Not Learned":
+            elif Choice in ["axe kick"] and Skills["Axe Kick"]["Level"] != "Not Learned":
                 while "Axe Kick" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Axe Kick to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3165,7 +4015,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["iceshard"] and Skills["Ice Shard"]["Level"] != "Not Learned":
+            elif Choice in ["ice shard"] and Skills["Ice Shard"]["Level"] != "Not Learned":
                 while "Ice Shard" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Ice Shard to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3244,7 +4094,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["riverfist"] and Skills["River Fist"]["Level"] != "Not Learned":
+            elif Choice in ["river fist"] and Skills["River Fist"]["Level"] != "Not Learned":
                 while "River Fist" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter River Fist to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3284,7 +4134,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["mudshot"] and Skills["Mud Shot"]["Level"] != "Not Learned":
+            elif Choice in ["mud shot"] and Skills["Mud Shot"]["Level"] != "Not Learned":
                 while "Mud Shot" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Mud Shot to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3325,7 +4175,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["lifedrain"] and Skills["Life Drain"]["Level"] != "Not Learned":
+            elif Choice in ["life drain"] and Skills["Life Drain"]["Level"] != "Not Learned":
                 while "Life Drain" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Life Drain to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3408,7 +4258,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["grapplingvines"] and Skills["Grappling Vines"]["Level"] != "Not Learned":
+            elif Choice in ["grappling vines"] and Skills["Grappling Vines"]["Level"] != "Not Learned":
                 while "Grappling Vines" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Grappling Vines to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3491,7 +4341,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["stoneslipstream"] and Skills["Stone Slipstream"]["Level"] != "Not Learned":
+            elif Choice in ["stone slipstream"] and Skills["Stone Slipstream"]["Level"] != "Not Learned":
                 while "Stone Slipstream" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Stone Slipstream to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3531,7 +4381,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["corruptingtouch"] and Skills["Corrupting Touch"]["Level"] != "Not Learned":
+            elif Choice in ["corrupting touch"] and Skills["Corrupting Touch"]["Level"] != "Not Learned":
                 while "Corrupting Touch" in Spell_list and Player_copy["Mana"] > 0:
                     print("\nEnter Corrupting Touch to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3571,7 +4421,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["impulsiveswing"] and Skills["Impulsive Swing"]["Level"] != "Not Learned":
+            elif Choice in ["impulsive swing"] and Skills["Impulsive Swing"]["Level"] != "Not Learned":
                 while "Impulsive Swing" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Impulsive Swing to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3693,7 +4543,7 @@ while leave == False:
                     elif action in [""]:
                         break
             
-            elif Choice in ["groundbreaker"] and Skills["Groundbreaker"]["Level"] != "Not Learned":
+            elif Choice in ["ground breaker"] and Skills["Groundbreaker"]["Level"] != "Not Learned":
                 while "Groundbreaker" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Groundbreaker to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3733,7 +4583,7 @@ while leave == False:
                     elif action in [""]:
                         break
 
-            elif Choice in ["devouressence"] and Skills["Devour Essence"]["Level"] != "Not Learned":
+            elif Choice in ["devour essence"] and Skills["Devour Essence"]["Level"] != "Not Learned":
                 while "Devour Essence" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Devour Essence to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3813,7 +4663,7 @@ while leave == False:
                     elif action in [""]:
                         break
                         
-            elif Choice in ["toxinspray"] and Skills["Toxin Spray"]["Level"] != "Not Learned":
+            elif Choice in ["toxin spray"] and Skills["Toxin Spray"]["Level"] != "Not Learned":
                 while "Toxin Spray" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Toxin Spray to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3854,7 +4704,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["straightpunch"] and Skills["Straight Punch"]["Level"] != "Not Learned":
+            elif Choice in ["straight punch"] and Skills["Straight Punch"]["Level"] != "Not Learned":
                 while "Straight Punch" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Straight Punch to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3895,7 +4745,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["frontkick"] and Skills["Front Kick"]["Level"] != "Not Learned":
+            elif Choice in ["front kick"] and Skills["Front Kick"]["Level"] != "Not Learned":
                 while "Front Kick" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Front Kick to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -3936,7 +4786,7 @@ while leave == False:
                         break
 
 
-            elif Choice in ["quickstab"] and Skills["Quick Stab"]["Level"] != "Not Learned":
+            elif Choice in ["quick stab"] and Skills["Quick Stab"]["Level"] != "Not Learned":
                 while "Quick Stab" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Quick Stab to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -4056,7 +4906,7 @@ while leave == False:
                     elif action in [""]:
                         break
                         
-            elif Choice in ["manablast"] and Skills["Mana Blast"]["Level"] != "Not Learned":
+            elif Choice in ["mana blast"] and Skills["Mana Blast"]["Level"] != "Not Learned":
                 while "Mana Blast" in Combat_Skill_list and Player_copy["Stamina"] > 0:
                     print("\nEnter Mana Blast to practice the move\n\nPress enter to go back\n")
                     action = input("").lower()
@@ -4149,12 +4999,35 @@ while leave == False:
 
 
         elif Choice in ["market","m","2"]:
-            print("\n Welcome to the market! \n\n Which merchant would you like to visit?\n\n1. Book Merchant\n\n2. Gear Merchant")
+            print("\n\n Welcome to the market! \n\n Which merchant would you like to visit?\n\n")
+            menu = ["Book Merchant", "Gear Merchant"]
+            while True:
+                print("---------------------------------------------")
+                for i, item in enumerate(menu):
+                    if i == index:
+                        print(f" >                {item}")
+                    else:
+                        print(f"                  {item}")
+                    print("---------------------------------------------")
+                print("\n\n\n")
 
-            option = input("")
+                key = msvcrt.getch()
+
+                if key == b'\xe0':          
+                    key2 = msvcrt.getch()
+                    if key2 == b'H':        
+                        index = (index - 1) % len(menu)
+                    elif key2 == b'P':      
+                        index = (index + 1) % len(menu)
+                elif key == b'\r':
+                    option = menu[index].lower()
+                    break
+                elif key == b'\x08':   
+                    break
 
 
-            if option in ["bookmerchant","bm","b","1"]:
+
+            if option in ["book merchant","bm","b","1"]:
                 print("Do you want to purchase a chest for 1000 Gold?\n\n * This will give you a random skill book")
                 option = input("").lower()
                 option = "".join(option.split())
@@ -4170,8 +5043,8 @@ while leave == False:
                         Skill_Books["Shock"] = True
                     elif award == "Heal":
                         Skill_Books["Heal"] = True
-                    elif award == "Analysis":
-                        Skill_Books["Analysis"] = True
+                    elif award == "Analyse":
+                        Skill_Books["Analyse"] = True
                     elif award == "River Fist":
                         Skill_Books["River Fist"] = True
                     elif award == "Purify":
@@ -4208,12 +5081,35 @@ while leave == False:
                 else:
                     print("\n\nOk\n")
 
-            if option in ["gearmerchant","2","gm","g"]:
+            if option in ["gear merchant","2","gm","g"]:
                 found = False
                 print("\nWhat type of gear do you want to buy?\n\n1. Helmet\n2. Shoulderwear\n3. Chestplate\n4. Armwear\n5. Legwear\n6. Footwear\n7. Weapon\n8. Offhand\n")
-                the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = input("")
-                the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = the_choice_made_by_the_user_in_response_to_being_asked_a_prompt.lower()
-                the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = "".join(the_choice_made_by_the_user_in_response_to_being_asked_a_prompt.split())
+                menu = ["Helmet", "Shoulderwear","Chestplate","Armwear","Legwear","Footwear","Weapon","Offhand"]
+                while True:
+                    print("---------------------------------------------")
+                    for i, item in enumerate(menu):
+                        if i == index:
+                            print(f" >                {item}")
+                        else:
+                            print(f"                  {item}")
+                        print("---------------------------------------------")
+                    print("\n\n\n")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
+                        break
+                        the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = ""
+
                 
                 if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["1","helmet","h"]:
                     print("What helmet would you like to buy?\n\n")
@@ -4674,6 +5570,46 @@ while leave == False:
                         print("Gear Purchased")
         elif Choice in ["training","t","5"]:
             if Skill_Tree["Training"]["Lock"] == "(Unlocked)":
+                index = 0
+                menu = [
+                    "Sword Swing",
+                    "Run",
+                    "Weight Carry",
+                    "Dead Hang",
+                    "Neck Bridge",
+                    "Push Up"
+                ]
+
+                while True:
+                    print("\n\n\n")
+                    print("---------------------------------------------------------------")
+
+                    for i, item in enumerate(menu):
+                        status = Skill_Tree.get(item, {}).get("Status", "")
+
+                        if i == index:
+                            print(f" >                       {item} {f'[{status}]' if status else ''}")
+                        else:
+                            print(f"                         {item} {f'[{status}]' if status else ''}")
+
+                        print("---------------------------------------------------------------")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':
+                        key2 = msvcrt.getch()
+
+                        if key2 == b'H':
+                            index = (index - 1) % len(menu)
+
+                        elif key2 == b'P':
+                            index = (index + 1) % len(menu)
+
+                    elif key == b'\r':
+                        Choice = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
+                        break
                 print("Choose Your Training:\n\n"f"Sword Swing {Skill_Tree['Training']['Sword Swing']['Status']}\nRun {Skill_Tree['Training']['Running']['Status']}\nWeight Carry {Skill_Tree['Training']['Weight Carry']['Status']}\nDead Hang {Skill_Tree['Training']['Dead Hang']['Status']}\nNeck Bridge {Skill_Tree['Training']['Neck Bridge']['Status']}\nPush Up {Skill_Tree['Training']['Push Up']['Status']}")
                 training = input("")
                 training = training.lower()
@@ -5529,7 +6465,7 @@ while leave == False:
                     
             else:
                 print("\n\nThis is Locked\n\n\n\n\n")
-        elif Choice in ["thoc","thehallofclasses","t","class","classes","the","hall","8"]:
+        elif Choice in ["thoc","the hall of classes","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
                 while True:
                     print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n")
