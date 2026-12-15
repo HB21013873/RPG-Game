@@ -1,8 +1,14 @@
 import random
 import time
+from Text_Writing_Style import TypeWriter as TW
 import sys
 import builtins
-from Text_Writing_Style import TypeWriter as TW
+from Level_1 import Level_1 as L1
+from Enemy_Battle_abs import Enemy_Battle as E_Battle
+from datetime import datetime
+from Player_Moves import Player_Move as PM
+import msvcrt
+import os
 tw = TW(delay=0.02, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
@@ -12,3244 +18,7938 @@ def print(*args, sep=" ", end="\n"):
         sys.stdout.write(end)
     else:
         builtins.print(*args, sep=sep, end=end)
-class Player_Move:
-    class Melee_Moves:
-        class Head:
-            def Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
+Moves = PM()
+class Player_Battle:
+    class Overall_Player_Battle:
+            def Player3_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
                 global typewriter
                 typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Headbutt"]["Time"]:
-                    if Combat_Skill_list["Headbutt"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int(( Combat_Skill_list["Headbutt"]["Damage"] * Player_copy["Attack"]/  target["Defense"]) )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( Combat_Skill_list["Headbutt"]["Damage"] * Player_copy["Attack"]/ ( target["Defense"]))
-                        Combat_cost = Combat_Skill_list["Headbutt"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Headbutt"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                    if target == Enemy1:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy1_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy2:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy2_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy3:
-                                        chance = random.randint(1,5)
-                                        if chance == 3:
-                                            Enemy3_Skip = True
-                                            print("The Enemy is stunned!\n")
+                Battle_End = False
+                battle_choice = ""
+                x = 0
+                n = 0
+                turn_over = False 
+                lever = False
+                Weapon_Held = False
+                Metal_Weapon = False
+                player_shadows = False
+                if "None" not in Gear["Type"]["Weapon"]:
+                    Weapon_Held = True
+                    Weapon_Names = Gear["Type"]["Weapon"].keys()
+                    Metal_Weapon = any(
+                        metal in Weapon_Name
+                        for Weapon_Name in Weapon_Names
+                        if Weapon_Name != "None"
+                        for metal in ("Steel", "Iron", "Copper")
+                    )
+                dead_enemy1 = ""
+                dead_enemy2 = ""
+                dead_enemy3 = ""
+                if place == "Poison Swamp Chamber":
+                    Game["Current Effect"]["Type"] = "Poison"
+                    Game["Current Effect"]["Duration"] = 100
+                if place == "Collapsing Ruins":
+                    Game["Current Effect"]["Type"] = "Falling Rubble"
+                    Game["Current Effect"]["Duration"] = 10
+                if place == "Storm Tower Top":
+                    Game["Current Effect"]["Type"] = "Thundering"
+                    Game["Current Effect"]["Duration"] = 10
 
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\nThe attack goes though!\n")
-                        else:
-                            print("They avoided the attack!")
+                
 
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Headbutt"]["Time"]
-                else:
-                    print("Not enough time")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-            def Bite(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Bite"]["Time"]:
-                    if Combat_Skill_list["Bite"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int(( Combat_Skill_list["Bite"]["Damage"] * Player_copy["Attack"]/  target["Defense"]) + (Body_Condition["Head"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int(( Combat_Skill_list["Bite"]["Damage"] * Player_copy["Attack"]/  target["Defense"]) + (Body_Condition["Head"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Bite"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Bite"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (target["Max Health"] * 0.05) <= Damage:
-                                    bleed_chance = random.random()
-                                    if bleed_chance < 0.15 and (Damage >= (target["Max Health"] * 0.05) and Damage <= (target["Max Health"] * 0.1) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.35 and (Damage >= (target["Max Health"] * 0.1) and Damage <= (target["Max Health"] * 0.15) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.6 and (Damage >= (target["Max Health"] * 0.15) and Damage <= (target["Max Health"] * 0.2) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.85 and (Damage >= (target["Max Health"] * 0.2) and Damage <= (target["Max Health"] * 0.3) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 1 and (Damage >= target["Max Health"] * 0.3):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Bite"]["Time"]
-                else:
-                    print("Not enough time")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-
-
-        class Legs:
-
-            def Front_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Front Kick"]["Time"]:
-                    if Combat_Skill_list["Front Kick"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Front Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ( Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Front Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+( Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Front Kick"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Front Kick"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Front Kick"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-            
-            def Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Axe Kick"]["Time"]:
-                    if Combat_Skill_list["Axe Kick"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Axe Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                            Damage = int( (Combat_Skill_list["Axe Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Axe Kick"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Axe Kick"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                    if target == Enemy1:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy1_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy2:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy2_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy3:
-                                        chance = random.randint(1,5)
-                                        if chance == 3:
-                                            Enemy3_Skip = True
-                                            print("The Enemy is stunned!\n")
-
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                target["Health"] -= Damage
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Axe Kick"]["Time"]
-                else:
-                    print("Not enough Time")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-
-            def Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Spinning Back Kick"]["Time"]:
-                    if Combat_Skill_list["Spinning Back Kick"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Spinning Back Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Spinning Back Kick"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Spinning Back Kick"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Spinning Back Kick"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                    if target == Enemy1:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy1_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy2:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy2_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy3:
-                                        chance = random.randint(1,5)
-                                        if chance == 3:
-                                            Enemy3_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                target["Health"] -= Damage
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Spinning Back Kick"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-            def Groundbreaker(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Combat_Skill_list["Groundbreaker"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Combat_Skill_list["Groundbreaker"]["Damage"]    * Player_copy["Attack"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Combat_Skill_list["Groundbreaker"]["Damage"]    * Player_copy["Attack"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-
-                        choice = "Groundbreaker"
-                        Breaker = True
-                        if Combat_Skill_list < Player_copy["Stamina"]:
-                            Player_copy["Stamina"] -= Combat_Skill_list["Groundbreaker"]["Cost"]
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                    choice = "Groundbreaker"
-                                    Breaker = True
-                                    if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                        if target == Enemy1:
-                                            chance = random.randint(1,5)
-                                            if chance == 1:
-                                                Enemy1_Skip = True
-                                                print("The enemy is inflicted with stagger!\n")
-                                                target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                        if target == Enemy2:
-                                            chance = random.randint(1,5)
-                                            if chance == 1:
-                                                Enemy2_Skip = True
-                                                print("The enemy is inflicted with stagger!\n")
-                                                target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                        if target == Enemy3:
-                                            chance = random.randint(1,5)
-                                            if chance == 3:
-                                                Enemy3_Skip = True
-                                                print("The enemy is inflicted with stagger!\n")
-                                                target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                    target["Health"] -= Damage
-                                    print(f"{choice} is used")
-                                    print(f"{name} does {Damage} damage")
+                    
+                if Enemy1["Health"] <= 0:
+                    dead_enemy1 = "(Dead)"
+                    Enemy1["Health"] = 0
+                if Enemy2["Health"] <= 0:
+                    dead_enemy2 = "(Dead)"
+                    Enemy2["Health"] = 0
+                if Enemy3["Health"] <= 0:
+                    dead_enemy3 = "(Dead)"
+                    Enemy3["Health"] = 0
+                if Player_Skip == False:
+                    while True:
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
                                 else:
-                                    print("\n The attack goes through!\n")
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Combat_Skill_list["Groundbreaker"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
 
-        class Arms:
-            def Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Straight Punch"]["Time"]:
-                    if Combat_Skill_list["Straight Punch"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Straight Punch"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Straight Punch"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Straight Punch"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Straight Punch"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"\n{choice} is used\n")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Straight Punch"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
+                            key = msvcrt.getch()
 
-            def Aimed_Shot(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Aimed Shot"]["Time"]:
-                    if Combat_Skill_list["Aimed Shot"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int(( Combat_Skill_list["Aimed Shot"]["Damage"] * Player_copy["Attack"]/  target["Defense"]) + (Body_Condition["Head"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                            Damage = int(( Combat_Skill_list["Aimed Shot"]["Damage"] * Player_copy["Attack"]/  target["Defense"]) + (Body_Condition["Head"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Aimed Shot"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Aimed Shot"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/20))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (target["Max Health"] * 0.05) <= Damage:
-                                    bleed_chance = random.random()
-                                    if bleed_chance < 0.15 and (Damage >= (target["Max Health"] * 0.05) and Damage <= (target["Max Health"] * 0.1) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.35 and (Damage >= (target["Max Health"] * 0.1) and Damage <= (target["Max Health"] * 0.15) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.6 and (Damage >= (target["Max Health"] * 0.15) and Damage <= (target["Max Health"] * 0.2) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.85 and (Damage >= (target["Max Health"] * 0.2) and Damage <= (target["Max Health"] * 0.3) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 1 and (Damage >= target["Max Health"] * 0.3):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
+                        if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
+                            continue
+                        if battle_choice in ["fight","f","1"]:
+                            turn_over = True
+                            Breaker = False
+                            try:
+                                for i, item in enumerate(Move_Set, start=1):
 
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
+                                    if isinstance(item, tuple) and len(item) == 2:
+                                        move_name, power = item
+                                        print(f"{i}. {move_name} {power}")
+                                    else:
 
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Aimed Shot"]["Time"]
-                else:
-                    print("Not enough time")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-
-
-            def Tackle(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Tackle"]["Time"]:
-                    if Combat_Skill_list["Tackle"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Tackle"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Shoulder"]["Strength"] + Body_Condition["Legs"]["Strength"] + Body_Condition["Back"]["Strength"]) /3) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Tackle"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Shoulder"]["Strength"] + Body_Condition["Legs"]["Strength"] + Body_Condition["Back"]["Strength"]) /3) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Tackle"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Tackle"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Tackle"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-
-            def Slash(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Slash"]["Time"]:
-                    if Combat_Skill_list["Slash"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 50
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Slash"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/75)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Slash"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Slash"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Slash"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (target["Max Health"] * 0.05) <= Damage:
-                                    bleed_chance = random.random()
-                                    if bleed_chance < 0.15 and (Damage >= (target["Max Health"] * 0.05) and Damage <= (target["Max Health"] * 0.1) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.35 and (Damage >= (target["Max Health"] * 0.1) and Damage <= (target["Max Health"] * 0.15) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.6 and (Damage >= (target["Max Health"] * 0.15) and Damage <= (target["Max Health"] * 0.2) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.85 and (Damage >= (target["Max Health"] * 0.2) and Damage <= (target["Max Health"] * 0.3) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 1 and (Damage >= target["Max Health"] * 0.3):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Slash"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-
-
-            def Quick_Stab(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Quick Stab"]["Time"]:
-                    if Combat_Skill_list["Quick Stab"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 50
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Quick Stab"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/75)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Quick Stab"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Quick Stab"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Quick Stab"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (target["Max Health"] * 0.05) <= Damage:
-                                    bleed_chance = random.random()
-                                    if bleed_chance < 0.15 and (Damage >= (target["Max Health"] * 0.05) and Damage <= (target["Max Health"] * 0.1) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.35 and (Damage >= (target["Max Health"] * 0.1) and Damage <= (target["Max Health"] * 0.15) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.6 and (Damage >= (target["Max Health"] * 0.15) and Damage <= (target["Max Health"] * 0.2) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 0.85 and (Damage >= (target["Max Health"] * 0.2) and Damage <= (target["Max Health"] * 0.3) ):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                    if bleed_chance < 1 and (Damage >= target["Max Health"] * 0.3):
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Bleed"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print(f"{target['Type']} is bleeding")
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Quick Stab"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-            def Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Impulsive Swing"]["Time"]:
-                    if Combat_Skill_list["Impulsive Swing"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Impulsive Swing"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                            Damage = int( (Combat_Skill_list["Impulsive Swing"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ (Body_Condition["Legs"]["Strength"]) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Impulsive Swing"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Impulsive Swing"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * 3))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                    if target == Enemy1:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy1_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy2:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy2_Skip = True
-                                            print("The Enemy is stunned!\n")
-                                    if target == Enemy3:
-                                        chance = random.randint(1,5)
-                                        if chance == 3:
-                                            Enemy3_Skip = True
-                                            print("The Enemy is stunned!\n")
-
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                target["Health"] -= Damage
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Impulsive Swing"]["Time"]
-                else:
-                    print("Not enough Time")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-            def Jab(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = False
-                target = kwargs.get("target", None)
-                Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                Enemy1 = kwargs.get("Enemy1",None)
-                Enemy2 = kwargs.get("Enemy2",None)
-                Enemy3 = kwargs.get("Enemy3",None)
-                name = kwargs.get("name",None)
-                POI = kwargs.get("POI",None)
-                Body_Condition = kwargs.get("Body_Condition",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                if Turn_Time >= Combat_Skill_list["Jab"]["Time"]:
-                    if Combat_Skill_list["Jab"]["Cost"] < Player_copy["Stamina"]:
-                        Percentage = random.random()
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( (Combat_Skill_list["Jab"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                                Damage = int( (Combat_Skill_list["Jab"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"] )
-                        Combat_cost = Combat_Skill_list["Jab"]["Cost"] * ( 1 - Player_copy["Magic Density"] /  500 )
-                        Player_copy["Stamina"] -= Combat_cost
-                        Evasion_Chance = random.randint(1,100)
-                        choice = "Jab"
-                        Breaker = True
-                        if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                            if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                            else:
-                                print("\n The attack goes through!\n")
-                        else:
-                            print("They avoided the attack!")
-                    else:
-                        print("Not enough Stamina\n")
-                    Turn_Time -= Combat_Skill_list["Jab"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-
- 
-    class Spell_Moves:
-        class Elemental:
-
-            class Fire:
-                def Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Fireball"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Fireball"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Fireball"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Fireball"]["Damage"] / Spell_list["Fireball"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
+                                        print(f"{i}. {item}")
                             except:
-                                print("Not a number")
-                        choice = "Fireball"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Ice":
-                                    Damage *= 2
-                                if target["Attribute"] == "Fire":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Water":
-                                    Damage *= 0.5
-                                choice = "Fireball"
-                                Breaker = True
-                                if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-                                    burn_chance = random.randint(1,5)
-                                    if burn_chance == 1:
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Burn"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 3
-                                            print("They have been burnt")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Burn"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 3
-                                            print("They have been burnt")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Burn"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 3
-                                            print("They have been burnt")
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-                                                burn_chance = random.randint(1,5)
-                                                if burn_chance == 1:
-                                                    if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 1"]["Type"] = "Burn"
-                                                        target["Status Effects"]["Status 1"]["Duration"] = 3
-                                                        print("They have been burnt")
-                                                    elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 2"]["Type"] = "Burn"
-                                                        target["Status Effects"]["Status 2"]["Duration"] = 3
-                                                        print("They have been burnt")
-                                                    elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 3"]["Type"] = "Burn"
-                                                        target["Status Effects"]["Status 3"]["Duration"] = 3
-                                                        print("They have been burnt")
-                                            Worked = True
-                                        else:
-                                            chance = False
+                                print("\nNo moves set\n")
+                            enemy_menu = []
+
+                            if Enemy1["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy1,
+                                                "text": f"lvl {Enemy1['Level']} {Enemy1['Type']} (Health: {Enemy1['Health']})"})
+
+                            if Enemy2["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy2,
+                                                "text": f"lvl {Enemy2['Level']} {Enemy2['Type']} (Health: {Enemy2['Health']})"})
+
+                            if Enemy3["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy3,
+                                                "text": f"lvl {Enemy3['Level']} {Enemy3['Type']} (Health: {Enemy3['Health']})"})
+
+                            if not enemy_menu:
+                                print("\nAll enemies are dead.")
+                                target = None
                             else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Fireball"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-            class Ice:
-                def Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Ice Shard"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Ice Shard"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Ice Shard"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Ice Shard"]["Damage"] / Spell_list["Ice Shard"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Ice Shard"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Fire":
-                                    Damage *= 2
-                                if target["Attribute"] == "Ice":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Water":
-                                    Damage *= 2
-                                choice = "Ice Shard"
-                                Breaker = True
-                                if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-                                    freeze_chance = random.randint(1,5)
-                                    if freeze_chance == 1:
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Freeze"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 2
-                                            print("They have been Frozen")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Freeze"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 2
-                                            print("They have been Frozen")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Freeze"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 2
-                                            print("They have been Frozen")
+                                index = 0
 
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-                                                freeze_chance = random.randint(1,5)
-                                                if freeze_chance == 1:
-                                                    if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 1"]["Type"] = "Freeze"
-                                                        target["Status Effects"]["Status 1"]["Duration"] = 2
-                                                        print("They have been Frozen")
-                                                    elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 2"]["Type"] = "Freeze"
-                                                        target["Status Effects"]["Status 2"]["Duration"] = 2
-                                                        print("They have been Frozen")
-                                                    elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 3"]["Type"] = "Freeze"
-                                                        target["Status Effects"]["Status 3"]["Duration"] = 2
-                                                        print("They have been Frozen")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Ice Shard"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-            class Lightning:
-                def Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Shock"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        Percentage2 = random.random()
-                        Percentage3 = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy1["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy1["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        if Enemy2 != None:
-                            if Percentage2 <= Player_copy_Critical_Chance:
-                                Damage2 = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy2["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                                Damage2 = round(Damage2 * (1 + (Player_copy["Critical Damage"]/100)))
-                            else:
-                                Damage2 = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy2["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        if Enemy3 != None:
-                            if Percentage3 <= Player_copy_Critical_Chance:
-                                Damage3 = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy3["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                                Damage3 = round(Damage3 * (1 + (Player_copy["Critical Damage"]/100)))
-                            else:
-                                Damage3 = int( Spell_list["Shock"]["Damage"]    * Player_copy["Magic Damage"]    / (Enemy3["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Shock"]["Damage"] / Spell_list["Shock"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Shock"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                if target["Attribute"] == "Ground":
-                                    Damage_Amount = 0 
-                                if target["Attribute"] == "Water":
-                                    Damage_Amount *= 2
-                                if target["Attribute"] == "Lightning":
-                                    Damage_Amount *= 0.5
-                                if target["Attribute"] == "Wind":
-                                    Damage *= 2
-
-                                Damage += Damage_Amount
-                                if Enemy2 != None:
-                                    Damage2 += Damage_Amount
-                                    Damage2 = round(Damage2)
-                                if Enemy3 != None:
-                                    Damage3  += Damage_Amount
-                                    Damage3 = round(Damage3)
-                                    
-                                choice = "Shock"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                Enemy1["Health"] -= Damage
-                                if Enemy2 != None:
-                                    Enemy2["Health"] -= Damage2
-                                if Enemy3 != None:
-                                    Enemy3["Health"] -= Damage3
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage to",Enemy1["Type"])
-                                if Enemy2 != None:
-                                    print(f"{name} does {Damage2} damage to",Enemy2["Type"])
-                                if Enemy3 != None:
-                                    print(f"{name} does {Damage3} damage to",Enemy3["Type"])
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            Enemy1["Health"] -= Damage
-                                            if Enemy2 != None:
-                                                Enemy2["Health"] -= Damage2
-                                            if Enemy3 != None:
-                                                Enemy3["Health"] -= Damage3
-                                            print(f"{choice} is used")
-                                            print(f"{name} does {Damage} damage to",Enemy1["Type"])
-                                            if Enemy2 != None:
-                                                print(f"{name} does {Damage2} damage to",Enemy2["Type"])
-                                            if Enemy3 != None:
-                                                print(f"{name} does {Damage3} damage to",Enemy3["Type"])
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Shock"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-            class Water:
-                def River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Body_Condition = kwargs.get("Body_Condition",None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["River Fist"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["River Fist"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100)/2)
-                            Damage += int( ((Spell_list["River Fist"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"])/2)
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                            print("\n\nCritical Hit!\n")
-                        else:
-                            Damage = int( Spell_list["River Fist"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage += int( ((Spell_list["River Fist"]["Damage"] * Player_copy["Attack"]/  target["Defense"])+ ((Body_Condition["Biceps"]["Strength"] + Body_Condition["Triceps"]["Strength"] + Body_Condition["Hands"]["Strength"]) /3) / target["Defense"])/2)
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["River Fist"]["Damage"] / Spell_list["River Fist"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "River Fist"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Fire":
-                                    Damage *= 2
-                                if target["Attribute"] == "Water":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Earth":
-                                    Damage *= 2
-                                choice = "River Fist"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["River Fist"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-            class Earth:
-                def Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Mud Shot"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Mud Shot"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Mud Shot"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Mud Shot"]["Damage"] / Spell_list["Mud Shot"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Mud Shot"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Earth":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Water":
-                                    Damage *= 2
-                                if target["Attribute"] == "Lightning":
-                                    Damage *= 2 
-                                choice = "Mud Shot"
-                                Breaker = True
-                                mud_chance = random.randint(1,5)
-                                if mud_chance == 1 and target == Enemy1:
-                                    Enemy1["Accuracy"] -= (Enemy1["Accuracy"] * 0.1)
-                                    print(Enemy1["Type"]," Accuracy has decreased by 10%")
-                                if mud_chance == 1 and target == Enemy2:
-                                    Enemy2["Accuracy"] -= (Enemy2["Accuracy"] * 0.1)
-                                    print(Enemy2["Type"]," Accuracy has decreased by 10%")
-                                if mud_chance == 1 and target == Enemy3:
-                                    Enemy3["Accuracy"] -= (Enemy3["Accuracy"] * 0.1)
-                                    print(Enemy3["Type"]," Accuracy has decreased by 10%")
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            mud_chance = random.randint(1,5)
-                                            if mud_chance == 1 and target == Enemy1:
-                                                Enemy1["Accuracy"] -= (Enemy1["Accuracy"] * 0.1)
-                                                print(Enemy1["Type"]," Accuracy has decreased by 10%")
-                                            if mud_chance == 1 and target == Enemy2:
-                                                Enemy2["Accuracy"] -= (Enemy2["Accuracy"] * 0.1)
-                                                print(Enemy2["Type"]," Accuracy has decreased by 10%")
-                                            if mud_chance == 1 and target == Enemy3:
-                                                Enemy3["Accuracy"] -= (Enemy3["Accuracy"] * 0.1)
-                                                print(Enemy3["Type"]," Accuracy has decreased by 10%")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Mud Shot"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-                
-                def Tremor(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Tremor"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Tremor"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Tremor"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Tremor"]["Damage"] / Spell_list["Tremor"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Tremor"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Earth":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Water":
-                                    Damage *= 2
-                                choice = "Tremor"
-                                Breaker = True
-                                if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                    if target == Enemy1:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy1_Skip = True
-                                            print("The enemy is inflicted with stagger!\n")
-                                            target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                            target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                    if target == Enemy2:
-                                        chance = random.randint(1,5)
-                                        if chance == 1:
-                                            Enemy2_Skip = True
-                                            print("The enemy is inflicted with stagger!\n")
-                                            target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                            target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                    if target == Enemy3:
-                                        chance = random.randint(1,5)
-                                        if chance == 3:
-                                            Enemy3_Skip = True
-                                            print("The enemy is inflicted with stagger!\n")
-                                            target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                            target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            if (target["Max Health"] * random.uniform(0.1,0.25)) <= Damage:
-                                                if target == Enemy1:
-                                                    chance = random.randint(1,5)
-                                                    if chance == 1:
-                                                        Enemy1_Skip = True
-                                                        print("The enemy is inflicted with stagger!\n")
-                                                        target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                        target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                                if target == Enemy2:
-                                                    chance = random.randint(1,5)
-                                                    if chance == 1:
-                                                        Enemy2_Skip = True
-                                                        print("The enemy is inflicted with stagger!\n")
-                                                        target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                        target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                                if target == Enemy3:
-                                                    chance = random.randint(1,5)
-                                                    if chance == 3:
-                                                        Enemy3_Skip = True
-                                                        print("The enemy is inflicted with stagger!\n")
-                                                        target["Speed"] -= (target["Speed"] * random.uniform(0.1,0.2))
-                                                        target["Evasion"] -= (target["Evasion"] * random.uniform(0.1,0.2))
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Tremor"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-            class Wind:
-                def Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Stone Slipstream"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Stone Slipstream"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Stone Slipstream"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Stone Slipstream"]["Damage"] / Spell_list["Stone Slipstream"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Stone Slipstream"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Wind":
-                                    Damage *= 0.5
-                                choice = "Stone Slipstream"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                    
-                                Damage /= 4
-                                Damage = round(Damage)
-                                num_Moves = random.randint(1,6)
-                                for x in range(num_Moves):
-                                    target["Health"] -= Damage
-                                    chance = random.randint(1,8)
-                                    if chance == 1 or chance == 2:
-                                        target["Defense"] -= 1
-                                    elif chance == 3 or chance == 4:
-                                        target["Defense"] -= 5
-                                Damage *= num_Moves
-                                Damage = round(Damage)
-                                print(f"\n{choice} is used\n")
-                                print(f"\nYou hit {num_Moves} times")
-                                print(f"{name} does {Damage} damage")
-                                Damage /= num_Moves
-                                Damage = round(Damage)
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            num_Moves = random.randint(1,6)
-                                            for x in range(num_Moves):
-                                                target["Health"] -= Damage
-                                                chance = random.randint(1,8)
-                                                if chance == 1 or chance == 2:
-                                                    target["Defense"] -= 1
-                                                elif chance == 3 or chance == 4:
-                                                    target["Defense"] -= 5
-                                            Damage *= num_Moves
-                                            Damage = round(Damage)
-                                            print(f"\nYou hit {num_Moves} times")
-                                            print(f"{name} does {Damage} damage")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Stone Slipstream"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-            class Dark:
-                def Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Life Drain"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Life Drain"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Life Drain"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Life Drain"]["Damage"] / Spell_list["Life Drain"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Life Drain"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Dark":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Decay":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Light":
-                                    Damage *= 2
-                                if target["Attribute"] == "Holy":
-                                    Damage *= 2
-                                if target["Attribute"] == "Cursed":
-                                    Damage *= 0.5
-                                choice = "Life Drain"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if target["Category"] == "Demon":
-                                    Damage *= 0.5
-
-                                Damage = Damage * 0.8
-                                Damage = round(Damage)
-                                target["Health"] -= Damage
-                                Health_Gained = round(Damage/2)
-                                Player_copy["Health"] += Health_Gained
-                                Player_copy["Health"] = round(Player_copy["Health"])
-                                Player_copy["Health"] = min(Player_copy["Health"],Player_copy["Max Health"])
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                print("Health is now ",Player_copy["Health"])
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            Player_copy["Health"] += Health_Gained
-                                            Player_copy["Health"] = round(Player_copy["Health"])
-                                            Player_copy["Health"] = min(Player_copy["Health"],Player_copy["Max Health"])
-                                            print(f"{name} does {Damage} damage")
-                                            print("Health is now ",Player_copy["Health"])
-                                            Worked = True
-                                        else:
-                                            chance = False
-                                
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Life Drain"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-
-                def Devour_Essence(Player_copy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    if Turn_Time >= Spell_list["Devour Essence"]["Time"]:
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                Mana_Amount = int(input(""))
-                                Power_Amount = Mana_Amount * (Spell_list["Devour Essence"]["Power"] / Spell_list["Devour Essence"]["Cost"])
-                                Power_Amount = round(Power_Amount)
-                                Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                Mana_Amount = round(Mana_Amount)
-                                if Mana_Amount > 0:
-                                    break
-                            except:
-                                print("Not a number")
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                choice = "Devour Essence"
-                                stat = random.choice(["Max Health","Health","Attack","Defense","Accuracy","Speed","Evasion","Mana","Stamina","Magic Damage","Magic Density","Critical Chance","Critical Damage"])
-                                if stat == "Max Health":
-                                    Player_copy["Max Health"] += Power_Amount
-                                    target["Max Health"] -= Power_Amount
-                                if stat == "Health":
-                                    Player_copy["Health"] += Power_Amount
-                                    target["Health"] -= Power_Amount
-                                if stat == "Attack":
-                                    Player_copy["Attack"] += Power_Amount
-                                    target["Attack"] -= Power_Amount
-                                if stat == "Defense":
-                                    Player_copy["Defense"] += Power_Amount
-                                    target["Defense"] -= Power_Amount
-                                if stat == "Accuracy":
-                                    Player_copy["Accuracy"] += Power_Amount
-                                    target["Accuracy"] -= Power_Amount
-                                if stat == "Speed":
-                                    Player_copy["Speed"] += Power_Amount
-                                    target["Speed"] -= Power_Amount
-                                if stat == "Evasion":
-                                    Player_copy["Evasion"] += Power_Amount
-                                    target["Evasion"] -= Power_Amount
-                                if stat == "Mana":
-                                    Player_copy["Mana"] += Power_Amount
-                                    target["Mana"] -= Power_Amount
-                                if stat == "Stamina":
-                                    Player_copy["Stamina"] += Power_Amount
-                                    target["Stamina"] -= Power_Amount
-                                if stat == "Magic Damage":
-                                    Player_copy["Magic Damage"] += Power_Amount
-                                    target["Magic Damage"] -= Power_Amount
-                                if stat == "Magic Density":
-                                    Player_copy["Magic Density"] += Power_Amount
-                                    target["Magic Density"] -= Power_Amount
-                                if stat == "Critical Chance":
-                                    Player_copy["Critical Chance"] += Power_Amount
-                                    target["Critical Chance"] -= Power_Amount
-                                if stat == "Critical Damage":
-                                    Player_copy["Critical Damage"] += Power_Amount
-                                    target["Critical Damage"] -= Power_Amount
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            stat = random.choice(["Max Health","Health","Attack","Defense","Accuracy","Speed","Evasion","Mana","Stamina","Magic Damage","Magic Density","Critical Chance","Critical Damage"])
-                                            if stat == "Max Health":
-                                                Player_copy["Max Health"] += Power_Amount
-                                                target["Max Health"] -= Power_Amount
-                                            if stat == "Health":
-                                                Player_copy["Health"] += Power_Amount
-                                                target["Health"] -= Power_Amount
-                                            if stat == "Attack":
-                                                Player_copy["Attack"] += Power_Amount
-                                                target["Attack"] -= Power_Amount
-                                            if stat == "Defense":
-                                                Player_copy["Defense"] += Power_Amount
-                                                target["Defense"] -= Power_Amount
-                                            if stat == "Accuracy":
-                                                Player_copy["Accuracy"] += Power_Amount
-                                                target["Accuracy"] -= Power_Amount
-                                            if stat == "Speed":
-                                                Player_copy["Speed"] += Power_Amount
-                                                target["Speed"] -= Power_Amount
-                                            if stat == "Evasion":
-                                                Player_copy["Evasion"] += Power_Amount
-                                                target["Evasion"] -= Power_Amount
-                                            if stat == "Mana":
-                                                Player_copy["Mana"] += Power_Amount
-                                                target["Mana"] -= Power_Amount
-                                            if stat == "Stamina":
-                                                Player_copy["Stamina"] += Power_Amount
-                                                target["Stamina"] -= Power_Amount
-                                            if stat == "Magic Damage":
-                                                Player_copy["Magic Damage"] += Power_Amount
-                                                target["Magic Damage"] -= Power_Amount
-                                            if stat == "Magic Density":
-                                                Player_copy["Magic Density"] += Power_Amount
-                                                target["Magic Density"] -= Power_Amount
-                                            if stat == "Critical Chance":
-                                                Player_copy["Critical Chance"] += Power_Amount
-                                                target["Critical Chance"] -= Power_Amount
-                                            if stat == "Critical Damage":
-                                                Player_copy["Critical Damage"] += Power_Amount
-                                                target["Critical Damage"] -= Power_Amount
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They evaded the attack!")
-                        else:
-                            print("Not enough Mana...")
-                            
-                        Turn_Time -= Spell_list["Devour Essence"]["Time"]
-                    else:
-                        print("Not enough Time...")
-                        
-                    
-                    return Player_copy,target,Turn_Time,Breaker
-            class Poison:
-                def Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Corrupting Touch"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Corrupting Touch"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Corrupting Touch"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Corrupting Touch"]["Damage"] / Spell_list["Corrupting Touch"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Corrupting Touch"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Light":
-                                    Damage *= 2
-                                if target["Attribute"] == "Holy":
-                                    Damage *= 2
-                                if target["Attribute"] == "Poison":
-                                    Damage *= 0.5
-                                choice = "Corrupting Touch"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if target["Category"] == "Demon":
-                                    Damage *= 0.5
-
-                                if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-
-                                    poison_chance = random.randint(1,5)
-                                    if poison_chance == 1:
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 2
-                                            print("They have been Corrupted")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 2
-                                            print("They have been Corrupted")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 2
-                                            print("They have been Corrupted")
-                                    
-                                Damage = Damage / 5
-                                Damage = round(Damage)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-
-                                                poison_chance = random.randint(1,5)
-                                                if poison_chance == 1:
-                                                    if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 1"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 1"]["Duration"] = 2
-                                                        print("They have been Corrupted")
-                                                    elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 2"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 2"]["Duration"] = 2
-                                                        print("They have been Corrupted")
-                                                    elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 3"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 3"]["Duration"] = 2
-                                                        print("They have been Corrupted")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Corrupting Touch"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-
-                def Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Toxin Spray"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Toxin Spray"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Toxin Spray"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Toxin Spray"]["Damage"] / Spell_list["Toxin Spray"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Toxin Spray"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Light":
-                                    Damage *= 2
-                                if target["Attribute"] == "Holy":
-                                    Damage *= 2
-                                if target["Attribute"] == "Poison":
-                                    Damage *= 0.5
-                                choice = "Toxin Spray"
-                                Breaker = True
-
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if target["Category"] == "Demon":
-                                    Damage *= 0.5
-                                if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-
-                                    poison_chance = random.randint(1,2)
-                                    if poison_chance == 1:
-                                        if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                            target["Status Effects"]["Status 1"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 1"]["Duration"] = 2
-                                            print("They have been Poisoned")
-                                        elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                            target["Status Effects"]["Status 2"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 2"]["Duration"] = 2
-                                            print("They have been Poisoned")
-                                        elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                            target["Status Effects"]["Status 3"]["Type"] = "Poison"
-                                            target["Status Effects"]["Status 3"]["Duration"] = 2
-                                            print("They have been Poisoned")
-                                    
-                                Damage = round(Damage)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            if (target["Max Health"] * random.uniform(0.05,0.15)) <= Damage:
-
-                                                poison_chance = random.randint(1,2)
-                                                if poison_chance == 1:
-                                                    if target["Status Effects"]["Status 1"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 1"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 1"]["Duration"] = 2
-                                                        print("They have been Poisoned")
-                                                    elif target["Status Effects"]["Status 2"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 2"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 2"]["Duration"] = 2
-                                                        print("They have been Poisoned")
-                                                    elif target["Status Effects"]["Status 3"]["Type"] == "None":
-                                                        target["Status Effects"]["Status 3"]["Type"] = "Poison"
-                                                        target["Status Effects"]["Status 3"]["Duration"] = 2
-                                                        print("They have been Poisoned")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Toxin Spray"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-                
-                    
-            class Light:
-                def Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Purify"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Purify"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Purify"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Purify"]["Damage"] / Spell_list["Purify"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Purify"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage += Damage_Amount
-                                if target["Attribute"] == "Dark":
-                                    Damage *= 2
-                                if target["Attribute"] == "Decay":
-                                    Damage *= 2
-                                if target["Attribute"] == "Light":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Holy":
-                                    Damage *= 0.5
-                                if target["Attribute"] == "Poison":
-                                    Damage *= 2
-                                if target["Attribute"] == "Chemical":
-                                    Damage *= 2
-                                if target["Attribute"] == "Cursed":
-                                    Damage *= 2
-                                if  target["Category"] == "Undead":
-                                    Damage *= 2
-                                if target["Category"] == "Demon":
-                                    Damage *= 3
-                                choice = "Purify"
-                                Breaker = True
-                                Damage = round(Damage)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used")
-                                print(f"{name} does {Damage} damage")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            target["Health"] -= Damage
-                                            print(f"{name} does {Damage} damage")
-                                            Worked = True
-                                        else:
-                                            chance = False
-                                
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Purify"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-        class Mind:
-            def Dominate(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    dead_enemy1 = kwargs.get("dead_enemy1","")
-                    dead_enemy2 = kwargs.get("dead_enemy2","")
-                    dead_enemy3 = kwargs.get("dead_enemy3","")
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Dominate"]["Time"]:
-                        choice = "Dominate"
-                        Breaker = True
-                        if Spell_list["Dominate"]["Cost"] < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Spell_list["Dominate"]["Cost"]
-                            if Player_copy["Level"] > target["Level"] and target["Category"] != "Undead":
-                                print(f"\n\n{choice} is used\n")
                                 while True:
-                                    if (Enemy1 != None and Enemy2 != None) and Enemy3 != None:
-                                        print("Choose the enemy to attack:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")",dead_enemy2,"\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],dead_enemy3,")","")
-                                    elif Enemy1 != None and Enemy2 != None:
-                                        print("Choose the enemy to attack:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")",dead_enemy2,"\n")
-                                    else:
-                                        print("Choose the enemy to attack:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n")                                    
-                                    enemy_choice = input("")
-                                    enemy_choice = enemy_choice.lower()
-                                    if enemy_choice in ["1","enemy1","enemy 1"]:
-                                            target2 = Enemy1
-                                    elif enemy_choice in ["2","enemy2","enemy 2"] and Enemy2 != None:
-                                            target2 = Enemy2
-                                    elif enemy_choice in ["3","enemy3","enemy 3"] and Enemy3 != None:
-                                            target2 = Enemy3
-                                if target["Spell Caster"] == True:
-                                    target2["Health"] -= target["Magic Damage"]
-                                    print(target["Type"],"uses mana blast on",target2["Type"])
-                                elif target["Spell Caster"] == False:
-                                    target2["Health"] -= target["Damage"]
-                                    print(target["Type"],"strikes",target2["Type"])
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            if target["Spell Caster"] == True:
-                                                target2["Health"] -= target["Magic Damage"]
-                                                print(target["Type"],"uses mana blast on",target2["Type"])
-                                            elif target["Spell Caster"] == False:
-                                                target2["Health"] -= target["Damage"]
-                                                print(target["Type"],"strikes",target2["Type"])
-                                            Worked = True
-                                        else:
-                                            chance = False
-                            else:
-                                print("\nThey resisted!\n")
-                        else:
-                            print("\nIt failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Dominate"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 
-        class Nature:
-                def Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Grappling Vines"]["Time"]:
+                                    print("\n\n\n------------------------------------------------------------------------------------------")
+                                    print()
+                                    print("Choose Enemy".center(90))
+                                    print()
+                                    print("------------------------------------------------------------------------------------------")
 
-                        choice = "Grappling Vines"
-                        Breaker = True
-                        if Spell_list["Grappling Vines"]["Cost"] < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Spell_list["Grappling Vines"]["Cost"]
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                chance = random.random()
-                                print(f"\n\n{choice} is used\n")
-                                if target == Enemy1 and chance > 0.3:
-                                    Enemy1_Skip = True
-                                    print(Enemy1["Type"],"is immobile!\n\n")
-                                elif target == Enemy2 and chance > 0.3:
-                                    Enemy2_Skip = True
-                                    print(Enemy2["Type"],"is immobile!\n\n")
-                                elif target == Enemy3 and chance > 0.3:
-                                    print(Enemy3["Type"],"is immobile!\n\n")
-                                    Enemy3_Skip = True
-                                else:
-                                    print("\nIt Failed... \n\n")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            print(" Arcane Echo activated\n")
-                                            print(f"\n\n{choice} is used\n")
-                                            if target == Enemy1 and chance > 0.3:
-                                                Enemy1_Skip = True
-                                                print(Enemy1["Type"],"is immobile!\n\n")
-                                            elif target == Enemy2 and chance > 0.3:
-                                                Enemy2_Skip = True
-                                                print(Enemy2["Type"],"is immobile!\n\n")
-                                            elif target == Enemy3 and chance > 0.3:
-                                                print(Enemy3["Type"],"is immobile!\n\n")
-                                                Enemy3_Skip = True
+                                    for i, item in enumerate(enemy_menu):
+                                        if i == index:
+                                            print(f" >                {item['text']}")
+                                        else:
+                                            print(f"                  {item['text']}")
+                                        print("------------------------------------------------------------------------------------------")
+
+                                    key = msvcrt.getch()
+
+                                    if key == b'\xe0':          
+                                        key2 = msvcrt.getch()
+                                        if key2 == b'H':        
+                                            index = (index - 1) % len(enemy_menu)
+                                        elif key2 == b'P':      
+                                            index = (index + 1) % len(enemy_menu)
+
+                                    elif key == b'\r':
+                                        target = enemy_menu[index]["obj"]
+                                        break
+
+                            print("Choose what move to use.")
+                            skill_choice = input("")
+                            skill_choice = skill_choice.lower()
+                            skill_choice = "".join(skill_choice.split())
+                            
+                            if (skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list):
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
                                             else:
-                                                print("\nIt Failed... \n\n")
-                                            Worked = True
-                                        else:
-                                            chance = False
+                                                print("   " + " " * padding + item)
 
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+
+                            elif (skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list):
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,typewriters,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+
+                            elif (skill_choice in ["slash"] and "Slash" in Combat_Skill_list):
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+
+                        
+                            elif (skill_choice in ["jab"] and "Jab" in Combat_Skill_list):
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                        
                                 
+                            
+                            elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
+                                POI= "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                
+                            elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
+                                POI= "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+
+                            elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
+                                POI = "chest"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                            
+                            elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                
+                            elif skill_choice in ["manablast"] and "Mana Blast" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+ 
+                            elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                            elif skill_choice in ["heal"] and "Heal" in Spell_list:
+                                Player_copy,Breaker,Turn_Time,Statistics = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                            elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                            elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                            elif skill_choice in ["shock"] and "Shock" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["purify"] and "Purify" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["domination"] and "Domination" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2,dead_enemy3=dead_enemy3)  
+                            elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                            elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip) 
+                            elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                            elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                            elif skill_choice in ["empower"] and "Empower" in Spell_list:
+                                POI = None
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                            elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             else:
-                                print("\nThey avoided the attack!\n")
-                        else:
-                            print("\nIt failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Grappling Vines"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
-        class Arcane:
-            def Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
-                    typewriter = typewriters
-                    Breaker = False
-                    target = kwargs.get("target", None)
-                    Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
-                    Enemy2_Weakpoint = kwargs.get("Enemy2_Weakpoint", None)
-                    Enemy3_Weakpoint = kwargs.get("Enemy3_Weakpoint", None)
-                    Enemy1 = kwargs.get("Enemy1",None)
-                    Enemy2 = kwargs.get("Enemy2",None)
-                    Enemy3 = kwargs.get("Enemy3",None)
-                    name = kwargs.get("name",None)
-                    POI = kwargs.get("POI",None)
-                    Turn_Time = kwargs.get("Turn_Time",None)
-                    Enemy1_Skip = kwargs.get("Enemy1_Skip",False)
-                    Enemy2_Skip = kwargs.get("Enemy2_Skip",False)
-                    Enemy3_Skip = kwargs.get("Enemy3_Skip",False)
-                    if Turn_Time >= Spell_list["Mana Blast"]["Time"]:
-                        Player_copy_Critical_Chance = Player_copy["Critical Chance"] / 100
-                        Percentage = random.random()
-                        if Percentage <= Player_copy_Critical_Chance:
-                            Damage = int( Spell_list["Mana Blast"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                            Damage = round(Damage * (1 + (Player_copy["Critical Damage"]/100)))
-                        else:
-                            Damage = int( Spell_list["Mana Blast"]["Damage"]    * Player_copy["Magic Damage"]    / (target["Defense"])    * (1 + Player_copy["Magic Density"] / 100))
-                        while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Damage_Amount = Mana_Amount * (Spell_list["Mana Blast"]["Damage"] / Spell_list["Mana Blast"]["Cost"])
-                                    Damage_Amount = round(Damage_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                        choice = "Mana Blast"
-                        Breaker = True
-                        if Mana_Amount < Player_copy["Mana"]:
-                            Player_copy["Mana"] -= Mana_Amount
-                            Evasion_Chance = random.randint(1,100)
-                            if Evasion_Chance > (min(50,(target["Evasion"] * (1 - (Player_copy["Accuracy"]/100))))):
-                                Damage *= (1+ Mana_Amount / 100)
-                                if (POI == Enemy1_Weakpoint) and target == Enemy1:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy2_Weakpoint) and target == Enemy2:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                if (POI == Enemy3_Weakpoint) and target == Enemy3:
-                                    print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
-                                        Damage = round(Damage * 5)
-                                    else:
-                                        Damage = round(Damage* 1.5)
-                                target["Health"] -= Damage
-                                print(f"{choice} is used\n")
-                                print(f"{name} does {Damage} damage\n")
-                                if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                                    chance = True
-                                    Worked = False
-                                    while chance == True:
-                                        if Worked == False:
-                                            print("...")
-                                            time.sleep(1)
-                                            print("...")
-                                            time.sleep(2)
-                                        A = random.random()
-                                        if A <= 0.1:
-                                            chance = True
-                                            target["Health"] -= Damage
-                                            Worked = True
-                                            print(" Arcane Echo activated\n")
-                                            print(f"{choice} is used\n")
-                                            print(f"{name} does {Damage} damage\n")
-                                        else:
-                                            chance = False
-                            else:
-                                print("They avoided the attack!")
-                        else:
-                            print("It failed because there is not enough mana\n")
-                        Turn_Time -= Spell_list["Mana Blast"]["Time"]
-                    else:
-                        print("\nNot enough Time\n")
-                    return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
+                                print("\n\nThis is not a skill you can use\n\n")
+                                
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                            
+                            
 
-
-            def Empower(Player_copy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = True
-                Turn_Time = kwargs.get("Turn_Time",None)
-                if Turn_Time >= Spell_list["Empower"]["Time"]:
-                    while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Power_Amount = Mana_Amount * (Spell_list["Empower"]["Power"] / Spell_list["Empower"]["Cost"])
-                                    Power_Amount = round(Power_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                    if Mana_Amount < Player_copy["Mana"]:
-                        Player_copy["Buff"]["Value"] = Power_Amount
-                        Player_copy["Buff"]["Type"] = "Attack"
-                        Player_copy["Buff"]["Duration"] = 3
-                        Player_copy["Attack"] += Player_copy["Buff"]["Value"]
-                        Player_copy["Mana"] -= Mana_Amount
-                        print("\n Empower is used\n")
-                        print(f"You feel their body surge with power\n")
-                        print(f" {Power_Amount} Attack is gained for 3 turns\n")
-                        if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                            chance = True
-                            Worked = False
-                            while chance == True:
-                                if Worked == False:
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(2)
-                                A = random.random()
-                                if A <= 0.1:
-                                    chance = True
-                                    Player_copy["Buff"]["Value"] += Power_Amount
-                                    Player_copy["Attack"] += Power_Amount
-                                    Power_Amount *= 2
-                                    Worked = True
-                                    print(" Arcane Echo activated\n")
-                                    print(f" {Power_Amount} Attack is gained for 3 turns\n")
-                                else:
-                                    chance = False
-                                    
-                                    
-                    else:
-                        print("Not Enough Mana")
-                    Breaker = True
-                    Turn_Time -= Spell_list["Empower"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                
-
-                return Player_copy,Turn_Time,Breaker
-
-
-                
-        class Support:
-            def Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Statistics,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = True
-                Turn_Time = kwargs.get("Turn_Time",None)
-                if Turn_Time >= Spell_list["Heal"]["Time"]:
-                    while True:
-                            print("How much mana do you want to use?")
-                            try:   
-                                    Mana_Amount = int(input(""))
-                                    Power_Amount = Mana_Amount * (Spell_list["Heal"]["Power"] / Spell_list["Heal"]["Cost"])
-                                    Power_Amount = round(Power_Amount)
-                                    Mana_Amount = Mana_Amount * (1- Player_copy["Magic Density"] /  500 )
-                                    Mana_Amount = round(Mana_Amount)
-                                    if Mana_Amount > 0:
-                                        break
-                            except:
-                                print("Not a number")
-                    if Mana_Amount < Player_copy["Mana"]:
-                        Power_Amount = round(Power_Amount)
-                        Player_copy["Health"] += Power_Amount
-                        if Player_copy["Max Health"] < Player_copy["Health"]:
-                            Player_copy["Health"] = Player_copy["Max Health"]
-                        Statistics["Health Healed"] += Power_Amount
-                        Player_copy["Mana"] -= Mana_Amount
-                        print(f"{Power_Amount} Health has been healed")
-                        if Skill_Tree["General"]["Arcane Echo"]["Status"] == "(Unlocked)":
-                            chance = True
-                            Worked = False
-                            while chance == True:
-                                if Worked == False:
-                                    print("...")
-                                    time.sleep(1)
-                                    print("...")
-                                    time.sleep(2)
-                                A = random.random()
-                                if A <= 0.1:
-                                    chance = True
-                                    Player_copy["Health"] += Power_Amount
-                                    if Player_copy["Max Health"] < Player_copy["Health"]:
-                                        Player_copy["Health"] = Player_copy["Max Health"]
-                                    Statistics["Health Healed"] += Power_Amount
-                                    Worked = True
-                                    print(" Arcane Echo activated\n")
-                                    print(f" {Power_Amount} Health has been healed\n")
-                                else:
-                                    chance = False
-                    else:
-                        print("Not Enough Mana")
-                    Breaker = True
-                    Turn_Time -= Spell_list["Heal"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,Breaker,Turn_Time,Statistics
-        class Detection:
-            def Analyse(Player_copy,Enemy,Spell_list,typewriters,**kwargs):
-                global typewriter
-                typewriter = typewriters
-                Breaker = True
-                target = kwargs.get("target",None)
-                Turn_Time = kwargs.get("Turn_Time",None)
-                if Turn_Time >= Spell_list["Analyse"]["Time"]:
-                    while True:
-                        try:
-                            print("How much mana do you want to use?")
-                            Mana_Amount = int(input(""))
-                            break
-                        except:
-                            print("Not a number")
-                    if Mana_Amount < Player_copy["Mana"]:
-                        Power =  Player_copy["Magic Density"] *  (Mana_Amount /100)
-                        Power = round(Power)
-                        if Power >= target["Level"]:
-                            for key,value in target.items():
+                    
+                        if battle_choice in ["avatar","a","2"]:
+                            print("--------------\nGear\n---------------\nHead:",Gear["Type"]["Helmet"],"\nShoulder:",Gear["Type"]["Shoulderwear"],"\nArm:",Gear["Type"]["Armwear"],"\nChest:",Gear["Type"]["Chestplate"],"\nLeg:",Gear["Type"]["Legwear"],"\nFeet:",Gear["Type"]["Footwear"],"\nWeapon:",Gear["Type"]["Weapon"],"\n---------------\n")
+                            print("Statistics\n---------------","\nLevel:",Player_copy["Level"],"\nHealth:",Player_copy["Health"],"/",Player["Max Health"],"\nAttack:",Player_copy["Attack"],"\nDefense:",Player_copy["Defense"],"\nSpeed:",Player_copy["Speed"],"\nMagic Density:",Player_copy["Magic Density"],"\nStamina:",Player_copy["Stamina"],"\nCritical Chance:",Player_copy["Critical Chance"],"\nCritical Damage:",Player_copy["Critical Damage"],"\nEvasion:",Player_copy["Evasion"],"\nAccuracy:",Player_copy["Accuracy"],"\nMana:",Player_copy["Mana"],"\nTower Completion:",Player_copy["Tower Level"])
+                            print("\n\nInventory\n---------------")
+                            for key,value in inventory.items():
                                 print(key,":",value,"\n")
                             back = input("---------------\n\nPress enter to return\n\n")
-                        else:
-                            print("It Failed...")
-                    else:
-                        print("Not enough Mana")
-                    Breaker = True
-                    Turn_Time -= Spell_list["Analyse"]["Time"]
-                else:
-                    print("\nNot enough Time\n")
-                return Player_copy,Breaker,Turn_Time
-            
+
+                        
+                        if battle_choice in ["interact","i","4"]:
+                            chance = random.random()
+                            Turn_Time -= 1
+                            if chance > 0.7:
+                                print("Nothing happened...")
+                            if chance <= 0.3:
+                                o = random.random()
+                                if o < 0.3:
+                                    item = random.choice(treasure_list)
+                                    if item in inventory:
+                                        inventory[item] += 1
+                                    else:
+                                        inventory[item] = 1
+                                    print(f"\n{name} found {item}!\n")
+                                else:
+                                    amount_of_gold = round(random.randint(1,50) * Gold_Multiplier)
+                                    print(f"\n{name} found {amount_of_gold} Gold\n")
+                                    Player["Gold"] += amount_of_gold
+                                    Statistics["Gold Earned"] += amount_of_gold
+                            if 0.3 < chance <= 0.7:
+                                if place == "Dark Ritual Room":
+                                    n = random.randint(1,3)
+                                    if n == 1 :
+                                        while True:
+                                            print("Choose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if Enemy1["Buff"]["Type"] not in ["None"]:
+                                                    Enemy1["Buff"]["Type"] = "None"
+                                                    Enemy1["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                if Enemy2["Buff"]["Type"] not in ["None"]:
+                                                    Enemy2["Buff"]["Type"] = "None"
+                                                    Enemy2["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                if Enemy3["Buff"]["Type"] not in ["None"]:
+                                                    Enemy3["Buff"]["Type"] = "None"
+                                                    Enemy3["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Enemy1["Buff"]["Type"] == "None" and Enemy2["Buff"]["Type"] == "None" and Enemy3["Buff"]["Type"] == "None":
+                                                print("Nothing to dispel")
+                                                break
+                                    if n == 2:
+                                        l = random.randint(1,2)
+                                        print(f"{name}'s surroundings are brimming with magic and you absorb 5% more mana")
+                                        if l == 1:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                        if l == 2:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                            print(f"The mana overwhelms you and you take 10 damage")
+                                            Player_copy["Health"] -= 10
+                                    if n == 3:
+                                        print(f"{name} smashes a nearby crystal")
+                                        Damage = int((100 / Enemy1["Defense"]))
+                                        Enemy1["Health"] -= Damage
+                                        print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                     
+                                        Damage = int((100 / Enemy2["Defense"]))
+                                        Enemy2["Health"] -= Damage
+                                        print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                     
+                                        Damage = int((100 / Enemy3["Defense"]))
+                                        Enemy3["Health"] -= Damage
+                                        print(Enemy3["Type"],f" takes {Damage} damage ")
+                                if place == "Burning Armory":
+                                    n = random.randint(1,4)
+                                    if n == 1:
+                                        print(f"{name} kicks over a brazier")
+                                        l = random.randint(1,3)
+                                        if l == 1:
+                                            print(Enemy1["Type"]," has been burnt")
+                                            if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if l == 2:
+                                            print(Enemy2["Type"]," has been burnt")
+                                            if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if l == 3:
+                                            print(Enemy3["Type"]," has been burnt")
+                                            if Enemy3["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy3["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy3["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy3["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy3["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy3["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy3["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy3["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy3["Status Effects"]["Status 3"]["Duration"] = 3
+                                    if n == 2:
+                                        print(f"{name} ignites an oil spill")
+                                        if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if Enemy3["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy3["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy3["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy3["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy3["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy3["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy3["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy3["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy3["Status Effects"]["Status 3"]["Duration"] = 3
+                                    if n == 3:
+                                        print(f"{name} spots a nearby hammer")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                Damage = int((50 / Enemy3["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                print(Enemy3["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 4:
+                                        print(f"{name} hides behind a shield rack")
+                                        print("Temporary defense boost")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Defense"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Defense"] += Player_copy["Buff"]["Value"]
+                                if place == "Crumbling Bridge":
+                                    n = random.randint(1,2)
+                                    if n == 1:
+                                        print(f"{name} prepares for a shoulder barge")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                print(f"You charge at the", Enemy1["Type"])
+                                                percentage = random.random()
+                                                if percentage >= (Enemy1["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy1["Health"] = 0
+                                                    print(Enemy1["Type"]," falls off the bridge")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                print(f"You charge at the {Enemy2['Type']}")
+                                                percentage = random.random()
+                                                if percentage >= (Enemy2["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy2["Health"] = 0
+                                                    print(Enemy2["Type"]," falls off the bridge")
+                                                break
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                print(f"You charge at the {Enemy3['Type']}")
+                                                percentage = random.random()
+                                                if percentage >= (Enemy3["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy3["Health"] = 0
+                                                    print(Enemy3["Type"]," falls off the bridge")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} cuts a support rope")
+                                        percentage1 = random.random()
+                                        if percentage1 >=0.75:
+                                            Enemy1["Health"] = 0
+                                            print(Enemy1["Type"]," falls off the bridge")
+                                        percentage2 = random.random()
+                                        if percentage2 >=0.75:
+                                            Enemy2["Health"] = 0
+                                            print(Enemy2["Type"]," falls off the bridge")
+                                        percentage3 = random.random()
+                                        if percentage3 >=0.75:
+                                            Enemy3["Health"] = 0
+                                            print(Enemy3["Type"]," falls off the bridge")
+                                if place == "Poison Swamp Chamber":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            print("\nChoose the enemy who you want to kick mud at:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Enemy1["Accuracy"] -= 10
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Enemy2["Accuracy"] -= 10
+                                                break
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                Enemy3["Accuracy"] -= 10
+                                                break
+                                    if n == 2:
+                                        print(f"{name} lures the enemies into a deeper part of the swamp")
+                                        Enemy1["Speed"] -= 10
+                                        Enemy2["Speed"] -= 10
+                                        Enemy3["Speed"] -= 10
+                                        print(Enemy1["Type"],Enemy2["Type"] ,"and", Enemy3["Type"]," have their speed decreased")
+                                    if n == 3:
+                                        print(f"{name} holds their breath")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        print("Poison resistance obtained")
+                                if place == "Collapsing Ruins":
+                                    if lever == False:
+                                        n = random.randint(1,3)
+                                    if lever == True:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        while True:
+                                            print("\nChoose the enemy who you want to push a pillar on:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy1["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy1["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((150/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((150 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                Damage = int((150 / Enemy3["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                print(Enemy3["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 1:
+                                        print(f"{name} takes cover")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Under Cover"
+                                        Player_copy["Buff"]["Duration"] = 3
+
+                                    if n == 2:
+                                        while True:
+                                            print("\nChoose the enemy who you want to throw rubble at:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                Damage = int((50 / Enemy3["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                print(Enemy3["Type"],f" takes {Damage} damage ")
+                                                break
+                                if place == "Frozen Cavern":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            print("\nChoose the enemy who you want to push:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            percentage = random.randint(1,2)
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if percentage == 1:
+                                                    print("They Slipped!")
+                                                    Enemy1_Skip = True
+                                                else:
+                                                    print("They remain balanced...")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                if percentage == 1:
+                                                        print("They Slipped!")
+                                                        Enemy2_Skip = True
+                                                else:
+                                                        print("They remain balanced...")
+                                                break
+
+                                            if Target in ["enemy3","3","enemy 3"]:
+                                                if percentage ==  1:
+                                                        print("They Slipped!")
+                                                        Enemy3_Skip = True
+                                                else:
+                                                        print("They remain balanced...")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} attempts a sliding clothesline")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy1["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print(f"{name} slipped!")
+                                                    Player_Skip = True
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print(f"{name} slipped!")
+                                                    Player_Skip = True
+                                                break
+                                            if Target in ["enemy3","enemy 3","3"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy3["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print(f"{name} slipped!")
+                                                    Player_Skip = True
+                                                break
+                                            
+                                    if n == 3:
+                                        print("An icicle fell")
+                                        Target = random.randint(1,3)
+                                        if Target == 1:
+                                            Damage = int((50/ Enemy1["Defense"]))
+                                            Enemy1["Health"] -= Damage
+                                            print(Enemy1["Type"],f" takes {Damage} damage ")
+                                        if Target == 2:
+                                            Damage = int((50 / Enemy2["Defense"]))
+                                            Enemy2["Health"] -= Damage
+                                            print(Enemy2["Type"],f" takes {Damage} damage ")
+                                        if Target == 3:
+                                            Damage = int((50 / Enemy3["Defense"]))
+                                            Enemy3["Health"] -= Damage
+                                            print(Enemy3["Type"],f" takes {Damage} damage ")
+                                if place == "Storm Tower Top":
+                                    if Weapon_Held == True:
+                                        if Metal_Weapon == True:
+                                            n= random.randint(1,3)
+                                    else:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        if Weapon_Held == True:
+                                            if Metal_Weapon == True:
+                                                print(f"{name} raises their metal weapon")
+                                                while True:
+                                                    print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                                    Target = input("")
+                                                    if Target in ["enemy1","enemy 1","1"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy1["Defense"]))
+                                                            Enemy1["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} struck yourself with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+                                                    if Target in ["enemy2","enemy 2","2"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy2["Defense"]))
+                                                            Enemy2["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} struck themself with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+
+                                                    if Target in ["enemy3","enemy 3","3"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy3["Defense"]))
+                                                            Enemy3["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} struck themself with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+                                    if n == 1:
+                                        print("a burst of strong wind occurs!")
+                                        while True:
+                                            print("\nChoose the enemy who you want to try to push:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy1["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy2["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                            if Target in ["enemy3","enemy 3","3"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy3["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} grounds themself")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Electricity Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                if place == "Alchemist Lab":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} spots an alchemist potion")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                Enemy1["Defense"] -= 10
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                Enemy2["Defense"] -= 10
+                                                break
+                                            if Target in ["enemy3","enemy 3","3"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy3["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                Enemy3["Defense"] -= 10
+                                                break
+                                    if n == 2:
+                                        print(f"{name} mixes together a few nearby potions")
+                                        potion = random.choice(["Health","Attack","Defense","Speed","Magic Density","Stamina","Critical Chance","Critical Damage","Evasion","Accuracy","Mana"])
+                                        print("Do you want to drink it?")
+                                        option = input("")
+                                        option = option.lower()
+                                        if option in ["y","yes","yeah","y"]:
+                                            if potion == "Health":
+                                                Player_copy["Health"] += 10
+                                                potion_type = "Health"
+                                            if potion == "Attack":
+                                                Player_copy["Attack"] += 10
+                                                potion_type = "Attack"
+                                            if potion == "Defense":
+                                                Player_copy["Defense"] += 10
+                                                potion_type = "Defense"
+                                            if potion == "Speed":
+                                                Player_copy["Speed"] += 10
+                                                potion_type = "Speed"
+                                            if potion == "Magic Density":
+                                                Player_copy["Magic Density"] += 10
+                                                potion_type = "Magic Density"
+                                            if potion == "Stamina":
+                                                Player_copy["Stamina"] += 10
+                                                potion_type = "Stamina"
+                                            if potion == "Critical Chance":
+                                                Player_copy["Critical Chance"] += 10
+                                                potion_type = "Critical Chance"
+                                            if potion == "Critical Damage":
+                                                Player_copy["Critical Damage"] += 10
+                                                potion_type = "Critical Damage"
+                                            if potion == "Evasion":
+                                                Player_copy["Evasion"] += 10
+                                                potion_type = "Evasion"
+                                            if potion == "Accuracy":
+                                                Player_copy["Accuracy"] += 10
+                                                potion_type = "Accuracy"
+                                            if potion == "Mana":
+                                                Player_copy["Mana"] += 10
+                                                potion_type = "Mana"
+                                            print(f"{potion_type} is increased by 10")
+                                        else:
+                                            while True:
+                                                print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                                Target = input("")
+                                                if Target in ["enemy1","enemy 1","1"]:
+                                                    if potion == "Health":
+                                                        Enemy1["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy1["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy1["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy1["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy1["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy1["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy1["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy1["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy1["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy1["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy1["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+                                                    
+                                                if Target in ["enemy2","enemy 2","2"]:
+                                                    if potion == "Health":
+                                                        Enemy2["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy2["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy1["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy2["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy2["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy2["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy2["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy2["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy2["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy2["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy2["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+
+                                                if Target in ["enemy3","enemy 3","3"]:
+                                                    if potion == "Health":
+                                                        Enemy3["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy3["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy3["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy3["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy3["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy3["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy3["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy3["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy3["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy3["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy3["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+                                        
+
+                                                                                            
+                                    if n == 3:
+                                        print(f"{name} spills a vial of acid on the ground")
+                                        Game["Current Effect"]["Type"] = "Poison"
+                                        Game["Current Effect"]["Duration"] = 3
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        
+                                if place == "Blood Arena":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name}taunts the crowd")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Attack"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Attack"] += Player_copy["Buff"]["Value"]
+                                    if n == 2:
+                                        print(f"{name} prepares for a flashy attack")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            Player_copy["Critical Chance"] += 10
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                break
+
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                break
+
+                                            if Target in ["enemy3","enemy 3","3"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy3["Health"] -= Damage
+                                                break
+                                            Player_copy["Critical Chance"] -= 10
+                                            
+
+                                    if n == 3:
+                                        print(f"{name} intimidate the enemy")
+                                        print("Attack reduced by 5")
+                                        Enemy1["Attack"] -= 5
+                                        Enemy2["Attack"] -= 5
+                                        Enemy3["Attack"] -= 5
+                                if place == "Shadow Realm Floor":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} steps into the shadows")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Evasion"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Evasion"] += Player_copy["Buff"]["Value"]
+                                        
+                                    if n == 2:
+                                        while True:
+                                            print("\nChoose the enemy who you want to pull into the shadows:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n3. ","lvl",Enemy3["Level"],Enemy3["Type"],"( Health:",Enemy3["Health"],")","")
+                                            Target = input("")
+                                            
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Enemy1["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy1["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy1["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy1["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy1["Accuracy"] -= 5
+                                                    q = 1
+                                                elif q == 1:
+                                                    Enemy1["Accuracy"] += 5
+                                                break
+
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Enemy2["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Enemy2["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy2["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy2["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy2["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy2["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy2["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy2["Accuracy"] -= 5
+                                                    w = 1
+                                                elif w == 1:
+                                                    Enemy2["Accuracy"] += 5
+                                                break
+
+                                            if Target in ["enemy3","enemy 3","3"]:
+                                                if Enemy3["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy3["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy3["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy3["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy3["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy3["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy3["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy3["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Enemy3["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Enemy3["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy3["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy3["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy3["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy3["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy3["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy3["Accuracy"] -= 5
+                                                    e = 1
+                                                elif e == 1:
+                                                    Enemy3["Accuracy"] += 5
+                                                break
+                                            
+                                    if player_shadows == False:
+                                        if n == 3:
+                                           print(f"{name} embraces the shadows")
+                                           player_shadows = True
+                                           Player_copy["Damage"] += 10
+                                           Player_copy["Defense"] -= 5
+                                           print("Damage increased by 10")
+                                           print("Defense decreased by 5")
+                                    else:
+                                        print(f"{name} is already in the shadows")
+                            
+                            Breaker = True
+                            if Breaker == True:
+                                break
+
+                        if battle_choice in ["retreat","r","6"]:
+                            if Map_Type != "No Retreat":
+                                x = random.randint(1,5)
+                            else:
+                                x = 2
+                                print("\nYou cannot escape!\n")
+                            Turn_Time -= 1
+                            if x == 1:
+                                print("Escape successful!\n")
+                                Turn_Time -= Turn_Time
+                                Battle_End = True
+                                break
+                            else:
+                                print("It failed...\n")
+                                break
+                        if battle_choice in ["wait","w","5"]:
+                            Breaker = True
+                            if Skill_Tree["General"]["Meditative Mind"]["Status"] == "(Unlocked)":
+                                Player_copy["Mana"] += (Turn_Time * 50)
+                            Turn_Time -= Turn_Time
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                        if battle_choice in ["3","potions","p"]:
+                            print("\n\n\n")
+                            if inventory["Potions"] != []:
+                                for i, potion in enumerate(inventory["Potions"], 1):
+                                    if "Power" in potion:
+                                        print(f"{i}. {potion['Type']} ( {potion['Power']} )")
+                                    else:
+                                        print(f"{i}. {potion['Type']}")
+                                while True:
+                                    try:
+                                        choice = int(input("\nChoose a potion: "))
+
+                                        if 1 <= choice <= len(inventory["Potions"]):
+                                            potion = inventory["Potions"][choice - 1]
+                                            break
+                                        else:
+                                            print("Invalid choice.")
+
+                                    except ValueError:
+                                        print("Please enter a number.")
+                                potion = inventory["Potions"][choice - 1]
+                                if potion["Type"] == "Health Potion":
+                                    Health_Gained = (round(Player_copy["Health"] * potion["Power"]))
+                                    Player_copy["Health"] += Health_Gained
+                                    if Player_copy["Max Health"] < Player_copy["Health"]:
+                                        Player_copy["Health"] = Player_copy["Max Health"]
+                                    Statistics["Health Healed"] += Health_Gained
+                                elif potion["Type"] == "Mana Potion":
+                                    Player_copy["Mana"] *= potion["Power"]
+                                    Player_copy["Mana"] = round(Player_copy["Mana"])
+                                elif potion["Type"] == "Defense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Defense M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Defense"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Defense"] = round(Player_copy["Defense"])
+                                elif potion["Type"] == "Stamina Potion":
+                                    Player_copy["Stamina"] *= potion["Power"]
+                                    Player_copy["Stamina"] = round(Player_copy["Stamina"])
+                                elif potion["Type"] == "Holy Potion":
+                                    if Player_copy["Buff"]["Type"] == "Boost Holy":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Boost Holy"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Spell Potion":
+                                    if Player_copy["Buff"]["Type"] == "Spell":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Spell"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Dense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Magic Density M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Magic Density"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Magic Density"] = round(Player_copy["Magic Density"])
+                                elif potion["Type"] == "Hasty Potion":
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Speed M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Speed"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Speed"] = round(Player_copy["Speed"])
+                                elif potion["Type"] == "Battle Potion":
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Attack M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Attack"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Attack"] = round(Player_copy["Attack"])
+                                elif potion["Type"] == "Evasion Potion":
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Evasion M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Evasion"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Evasion"] = round(Player_copy["Evasion"])
+                                elif potion["Type"] == "Focus Potion":
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Accuracy M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Accuracy"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Accuracy"] = round(Player_copy["Accuracy"])
+                                    
+                                inventory["Potions"].remove(potion)
+                            else:
+                                print("\n You have no items to use \n")
+
+
+                Player["Attack"] = max(round(Player["Attack"]),1)
+                Player["Defense"] = max(round(Player["Defense"]),1)
+                Player["Health"] = round(Player["Health"])
+                Player["Stamina"] = max(round(Player["Stamina"]),1)
+                Player["Speed"] = max(round(Player["Speed"]),1)
+                Player["Accuracy"] = max(round(Player["Accuracy"]),1)
+                Player["Critical Chance"] = max(round(Player["Critical Chance"]),1)
+                Player["Magic Density"] = max(round(Player["Magic Density"]),1)
+                Player["Magic Damage"] = max(round(Player["Magic Damage"]),1)
+                Player["Critical Damage"] = max(round(Player["Critical Damage"]),1)
+                Player["Evasion"] = max(round(Player["Evasion"]),1)
+                Player["Mana"] = round(Player["Mana"])
+
+                stop = input("\n\nPress enter to continue\n")
+                
+                return Player,Player_copy, Enemy1, Enemy2, Enemy3,n, place,player_shadows,x,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
 
 
 
 
-    class Methods:
-        def Blood_Offering(Player_copy,typewriters):
-            global typewriter
-            typewriter = typewriters
-            health_lost =  random.choice([0.05,0.1,0.15,0.2])
+            def Player2_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
+                global typewriter
+                typewriter = typewriters
+                battle_choice = ""
+                x = 0
+                n = 0
+                player_shadows = False
+                lever = False
+                Weapon_Held = False
+                Metal_Weapon = False
+                Battle_End = False
+                if "None" not in Gear["Type"]["Weapon"]:
+                    Weapon_Held = True
+                    Weapon_Names = Gear["Type"]["Weapon"].keys()
+                    Metal_Weapon = any(
+                        metal in Weapon_Name
+                        for Weapon_Name in Weapon_Names
+                        if Weapon_Name != "None"
+                        for metal in ("Steel", "Iron", "Copper")
+                    )
+                dead_enemy1 = ""
+                dead_enemy2 = ""
+                if place == "Poison Swamp Chamber":
+                    Game["Current Effect"]["Type"] = "Poison"
+                    Game["Current Effect"]["Duration"] = 100
+                if place == "Collapsing Ruins":
+                    Game["Current Effect"]["Type"] = "Falling Rubble"
+                    Game["Current Effect"]["Duration"] = 10
+                if place == "Storm Tower Top":
+                    Game["Current Effect"]["Type"] = "Thundering"
+                    Game["Current Effect"]["Duration"] = 10
+                
 
-            if health_lost == 0.05:
-                Player_copy["Health"] -= (Player_copy["Max Health"] * health_lost)
-                Player_copy["Buff"]["Value"] = ( (Player_copy["Attack"] * 0.1) + (Player_copy["Magic Damage"] * 0.1))  // 2
-                Player_copy["Buff"]["Type"] = "Attack And Magic Attack"
-                Player_copy["Buff"]["Duration"] = 3
-                print("You offer thier blood to the Gods \n\n gain 10% more attack and magic attack\n\nLose 5% of max health")
-            if health_lost == 0.1:
-                Player_copy["Health"] -= (Player_copy["Max Health"] * health_lost)
-                Player_copy["Buff"]["Value"] = ( (Player_copy["Attack"] * 0.25) + (Player_copy["Magic Damage"] * 0.25))  // 2
-                Player_copy["Buff"]["Type"] = "Attack And Magic Attack"
-                Player_copy["Buff"]["Duration"] = 3
-                print("You offer thier blood to the Gods \n\n gain 25% more attack and magic attack\n\nLose 10% of max health")
-            if health_lost == 0.15:
-                Player_copy["Health"] -= (Player_copy["Max Health"] * health_lost)
-                Player_copy["Buff"]["Value"] = ( (Player_copy["Attack"] * 0.4) + (Player_copy["Magic Damage"] * 0.4))  // 2
-                Player_copy["Buff"]["Type"] = "Attack And Magic Attack"
-                Player_copy["Buff"]["Duration"] = 3
-                print("You offer thier blood to the Gods \n\n gain 40% more attack and magic attack\n\nLose 15% of max health")
-            if health_lost == 0.2:
-                Player_copy["Health"] -= (Player_copy["Max Health"] * health_lost)
-                Player_copy["Buff"]["Value"] = ( (Player_copy["Attack"] * 0.6) + (Player_copy["Magic Damage"] * 0.6))  // 2
-                Player_copy["Buff"]["Type"] = "Attack And Magic Attack"
-                Player_copy["Buff"]["Duration"] = 3
-                print("You offer thier blood to the Gods \n\n gain 60% more attack and magic attack\n\nLose 20% of max health")
-            Breaker = True
-            return Player_copy,Breaker
-        def Blood_Frenzy(Player_copy,typewriters):
-            global typewriter
-            typewriter = typewriters
-            Player_copy["Attack"] += (Player_copy["Attack"] * 0.5)
-            Player_copy["Accuracy"] -= (Player_copy["Accuracy"] * 0.5)
-            print("\n\nYou start breathing heavily eminating a dangerous presence\n")
-            print("\nTheir physical attack increases by 50%\n")
-            print("\nTheir accuracy decreases by 50%\n")
-            Breaker = True
-            return Player_copy,Breaker
+                    
+                if Enemy1["Health"] <= 0:
+                    dead_enemy1 = "(Dead)"
+                    Enemy1["Health"] = 0
+                if Enemy2["Health"] <= 0:
+                    dead_enemy2 = "(Dead)"
+                    Enemy1["Health"] = 0
+                if Player_Skip == False:
+                    while True:
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
+                        if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","p","potions"]:
+                            continue
+                        if battle_choice in ["fight","f","1"]:
+                            turn_over = True
+                            Breaker = False
+                            try:
+                                for i, item in enumerate(Move_Set, start=1):
+
+                                    if isinstance(item, tuple) and len(item) == 2:
+                                        move_name, power = item
+                                        print(f"{i}. {move_name} {power}")
+                                    else:
+
+                                        print(f"{i}. {item}")
+                            except:
+                                print("\nNo moves set\n")
+                            enemy_menu = []
+
+                            if Enemy1["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy1,
+                                                "text": f"lvl {Enemy1['Level']} {Enemy1['Type']} (Health: {Enemy1['Health']})"})
+
+                            if Enemy2["Health"] > 0:
+                                enemy_menu.append({"obj": Enemy2,
+                                                "text": f"lvl {Enemy2['Level']} {Enemy2['Type']} (Health: {Enemy2['Health']})"})
+
+
+                            if not enemy_menu:
+                                print("\nAll enemies are dead.")
+                                target = None
+                            else:
+                                index = 0
+
+                                while True:
+                                    print("\n\n\n------------------------------------------------------------------------------------------")
+                                    print()
+                                    print("Choose Enemy".center(90))
+                                    print()
+                                    print("------------------------------------------------------------------------------------------")
+
+                                    for i, item in enumerate(enemy_menu):
+                                        if i == index:
+                                            print(f" >                {item['text']}")
+                                        else:
+                                            print(f"                  {item['text']}")
+                                        print("------------------------------------------------------------------------------------------")
+
+                                    key = msvcrt.getch()
+
+                                    if key == b'\xe0':          
+                                        key2 = msvcrt.getch()
+                                        if key2 == b'H':        
+                                            index = (index - 1) % len(enemy_menu)
+                                        elif key2 == b'P':      
+                                            index = (index + 1) % len(enemy_menu)
+
+                                    elif key == b'\r':
+                                        target = enemy_menu[index]["obj"]
+                                        break
+                            print("Choose what move to use.")
+                            skill_choice = input("")
+                            skill_choice = skill_choice.lower()
+                            skill_choice = "".join(skill_choice.split())
+                            
+                            if skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+
+                            
+                            elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+             
+                            
+                            elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+
+                            elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+
+                            elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
+                                POI = "chest"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+  
+                        
+                            elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+
+
+                            elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                            
+
+                            elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                            
+
+                                
+                            elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1=Enemy1,Enemy2=Enemy2,name=name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+
+                            elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                            elif skill_choice in ["heal"] and "Heal" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                            elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                            elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["shock"] and "Shock" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["purify"] and "Purify" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["domination"] and "Domination" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2)  
+                            elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                            
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip) 
+                            elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy)
+                            elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                
+                            elif skill_choice in ["empower"] and "Empower" in Spell_list:
+                                POI = None
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                            elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                            else:
+                                print("\nThis is not a skill you can use\n\n")
+        
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                            
+
+                    
+                        if battle_choice in ["avatar","a","2"]:
+                            print("--------------\nGear\n---------------\nHead:",Gear["Type"]["Helmet"],"\nShoulder:",Gear["Type"]["Shoulderwear"],"\nArm:",Gear["Type"]["Armwear"],"\nChest:",Gear["Type"]["Chestplate"],"\nLeg:",Gear["Type"]["Legwear"],"\nFeet:",Gear["Type"]["Footwear"],"\nWeapon:",Gear["Type"]["Weapon"],"\n---------------\n")
+                            print("Statistics\n---------------","\nLevel:",Player_copy["Level"],"\nHealth:",Player_copy["Health"],"/",Player["Max Health"],"\nAttack:",Player_copy["Attack"],"\nDefense:",Player_copy["Defense"],"\nSpeed:",Player_copy["Speed"],"\nMagic Density:",Player_copy["Magic Density"],"\nStamina:",Player_copy["Stamina"],"\nCritical Chance:",Player_copy["Critical Chance"],"\nCritical Damage:",Player_copy["Critical Damage"],"\nEvasion:",Player_copy["Evasion"],"\nAccuracy:",Player_copy["Accuracy"],"\nMana:",Player_copy["Mana"],"\nTower Completion:",Player_copy["Tower Level"])
+                            print("\n\nInventory\n---------------")
+                            for key,value in inventory.items():
+                                print(key,":",value,"\n")
+                            back = input("---------------\n\nPress enter to return\n\n")
+
+                        
+                        if battle_choice in ["interact","i","4"]:
+                            chance = random.random()
+                            Turn_Time -= 1
+                            if chance > 0.7:
+                                print("Nothing happened...")
+                            if chance <= 0.3:
+                                o = random.random()
+                                if o < 0.3:
+                                    item = random.choice(treasure_list)
+                                    if item in inventory:
+                                        inventory[item] += 1
+                                    else:
+                                        inventory[item] = 1
+                                    print(f"\n{name} found {item}!\n")
+                                else:
+                                    amount_of_gold = round(random.randint(1,50) * Gold_Multiplier)
+                                    print(f"\n{name} found {amount_of_gold} Gold\n")
+                                    Player["Gold"] += amount_of_gold
+                                    Statistics["Gold Earned"] += amount_of_gold
+                            if 0.3 < chance <= 0.7:
+                                if place == "Dark Ritual Room":
+                                    n = random.randint(1,3)
+                                    if n == 1 :
+                                        while True:
+                                            print("Choose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if Enemy1["Buff"]["Type"] not in ["None"]:
+                                                    Enemy1["Buff"]["Type"] = "None"
+                                                    Enemy1["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                if Enemy2["Buff"]["Type"] not in ["None"]:
+                                                    Enemy2["Buff"]["Type"] = "None"
+                                                    Enemy2["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+
+                                            if Enemy1["Buff"]["Type"] == "None" and Enemy2["Buff"]["Type"] == "None":
+                                                print("Nothing to dispel")
+                                                break
+                                    if n == 2:
+                                        l = random.randint(1,2)
+                                        print(f"{name}'s surroundings are brimming with magic and you absorb 5% more mana")
+                                        if l == 1:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                        if l == 2:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                            print(f"The mana overwhelms you and you take 10 damage")
+                                            Player_copy["Health"] -= 10
+                                    if n == 3:
+                                        print("You smash a nearby crystal")
+                                        Damage = int((100 / Enemy1["Defense"]))
+                                        Enemy1["Health"] -= Damage
+                                        print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                     
+                                        Damage = int((100 / Enemy2["Defense"]))
+                                        Enemy2["Health"] -= Damage
+                                        print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                     
+                                if place == "Burning Armory":
+                                    n = random.randint(1,4)
+                                    if n == 1:
+                                        print(f"{name} kicks over a brazier")
+                                        l = random.randint(1,2)
+                                        if l == 1:
+                                            print(Enemy1["Type"]," has been burnt")
+                                            if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if l == 2:
+                                            print(Enemy2["Type"]," has been burnt")
+                                            if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy2["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy2["Status Effects"]["Status 3"]["Duration"] = 3
+
+                                    if n == 2:
+                                        print(f"{name} ignites an oil spill")
+                                        if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                        if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy2["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy2["Status Effects"]["Status 3"]["Duration"] = 3
+
+                                    if n == 3:
+                                        print(f"{name} spots a nearby hammer")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 4:
+                                        print(f"{name} hides behind a shield rack")
+                                        print("Temporary defense boost")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Defense"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Defense"] += Player_copy["Buff"]["Value"]
+                                if place == "Crumbling Bridge":
+                                    n = random.randint(1,2)
+                                    if n == 1:
+                                        print(f"{name} prepares for a shoulder barge")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                print(f"You charge at the", Enemy1["Type"])
+                                                percentage = random.random()
+                                                if percentage >= (Enemy1["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy1["Health"] = 0
+                                                    print(Enemy1["Type"]," falls off the bridge")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                print(f"You charge at the {Enemy2['Type']}")
+                                                percentage = random.random()
+                                                if percentage >= (Enemy2["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy2["Health"] = 0
+                                                    print(Enemy2["Type"]," falls off the bridge")
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} cuts a support rope")
+                                        percentage1 = random.random()
+                                        if percentage1 >=0.75:
+                                            Enemy1["Health"] = 0
+                                            print(Enemy1["Type"]," falls off the bridge")
+                                        percentage2 = random.random()
+                                        if percentage2 >=0.75:
+                                            Enemy2["Health"] = 0
+                                            print(Enemy2["Type"]," falls off the bridge")
+
+                                if place == "Poison Swamp Chamber":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            print("\nChoose the enemy who you want to kick mud at:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy1["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Enemy1["Accuracy"] -= 10
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Enemy2["Accuracy"] -= 10
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} lures the enemies into a deeper part of the swamp")
+                                        Enemy1["Speed"] -= 10
+                                        Enemy2["Speed"] -= 10
+                                        print(Enemy1["Type"]," and",Enemy2["Type"]," have their speed decreased")
+                                    if n == 3:
+                                        print(f"{name} hold their breath")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        print("Poison resistance obtained")
+                                if place == "Collapsing Ruins":
+                                    if lever == False:
+                                        n = random.randint(1,3)
+                                    if lever == True:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        while True:
+                                            print("\nChoose the enemy who you want to push a pillar on:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((150/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((150 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 1:
+                                        print(f"{name} takes cover")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Under Cover"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                    if n == 2:
+                                        while True:
+                                            print("\nChoose the enemy who you want to throw rubble at:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                Damage = int((50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                print(Enemy2["Type"],f" takes {Damage} damage ")
+                                                break
+
+                                if place == "Frozen Cavern":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            print("\nChoose the enemy who you want to push:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            percentage = random.randint(1,2)
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if percentage == 1:
+                                                    print("They Slipped!")
+                                                    Enemy1_Skip = True
+                                                else:
+                                                    print("They remain balanced...")
+                                                break
+                                            if Target in ["enemy2","2","enemy 2"]:
+                                                if percentage == 1:
+                                                        print("They Slipped!")
+                                                        Enemy2_Skip = True
+                                                else:
+                                                        print("They remain balanced...")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} attempts a sliding clothesline")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print(f"{name} slipped!")
+                                                    Player_Skip = True
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print(f"{name} slipped!")
+                                                    Player_Skip = True
+                                                break
+                                            
+                                    if n == 3:
+                                        print("An icicle fell")
+                                        Target = random.randint(1,2)
+                                        if Target == 1:
+                                            Damage = int((50/ Enemy1["Defense"]))
+                                            Enemy1["Health"] -= Damage
+                                            print(Enemy1["Type"],f" takes {Damage} damage ")
+                                        if Target == 2:
+                                            Damage = int((50 / Enemy2["Defense"]))
+                                            Enemy2["Health"] -= Damage
+                                            print(Enemy2["Type"],f" takes {Damage} damage ")
+
+                                if place == "Storm Tower Top":
+                                    if Weapon_Held == True:
+                                        if Metal_Weapon == True:
+                                            n= random.randint(1,3)
+                                    else:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        if Weapon_Held == True:
+                                            if Metal_Weapon == True:
+                                                print(f"{name} raise their metal weapon")
+                                                while True:
+                                                    print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                                    Target = input("")
+                                                    if Target in ["enemy1","enemy 1","1"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy1["Defense"]))
+                                                            Enemy1["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} struck themself with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+                                                    if Target in ["enemy2","enemy 2","2"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy2["Defense"]))
+                                                            Enemy2["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} struck themself with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+
+
+                                    if n == 1:
+                                        print("a burst of strong wind occurs!")
+                                        while True:
+                                            print("\nChoose the enemy who you want to try to push:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy1["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy2["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} grounds themselves")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Electrical Immunity"
+                                        Player_copy["Buff"]["Duration"]
+                                if place == "Alchemist Lab":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} spots an alchemist potion")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                Enemy1["Defense"] -= 10
+                                                break
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy2["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                Enemy2["Defense"] -= 10
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} mixes together a few nearby potions")
+                                        potion = random.choice(["Health","Attack","Defense","Speed","Magic Density","Stamina","Critical Chance","Critical Damage","Evasion","Accuracy","Mana"])
+                                        print("Do you want to drink it?")
+                                        option = input("")
+                                        option = option.lower()
+                                        if option in ["y","yes","yeah","y"]:
+                                            if potion == "Health":
+                                                Player_copy["Health"] += 10
+                                                potion_type = "Health"
+                                            if potion == "Attack":
+                                                Player_copy["Attack"] += 10
+                                                potion_type = "Attack"
+                                            if potion == "Defense":
+                                                Player_copy["Defense"] += 10
+                                                potion_type = "Defense"
+                                            if potion == "Speed":
+                                                Player_copy["Speed"] += 10
+                                                potion_type = "Speed"
+                                            if potion == "Magic Density":
+                                                Player_copy["Magic Density"] += 10
+                                                potion_type = "Magic Density"
+                                            if potion == "Stamina":
+                                                Player_copy["Stamina"] += 10
+                                                potion_type = "Stamina"
+                                            if potion == "Critical Chance":
+                                                Player_copy["Critical Chance"] += 10
+                                                potion_type = "Critical Chance"
+                                            if potion == "Critical Damage":
+                                                Player_copy["Critical Damage"] += 10
+                                                potion_type = "Critical Damage"
+                                            if potion == "Evasion":
+                                                Player_copy["Evasion"] += 10
+                                                potion_type = "Evasion"
+                                            if potion == "Accuracy":
+                                                Player_copy["Accuracy"] += 10
+                                                potion_type = "Accuracy"
+                                            if potion == "Mana":
+                                                Player_copy["Mana"] += 10
+                                                potion_type = "Mana"
+                                            print(f"{potion_type} is increased by 10")
+                                        else:
+                                            while True:
+                                                print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                                Target = input("")
+                                                if Target in ["enemy1","enemy 1","1"]:
+                                                    if potion == "Health":
+                                                        Enemy1["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy1["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy1["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy1["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy1["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy1["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy1["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy1["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy1["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy1["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy1["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+                                                    
+                                                if Target in ["enemy2","enemy 2","2"]:
+                                                    if potion == "Health":
+                                                        Enemy2["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy2["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy2["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy2["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy2["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy2["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy2["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy2["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy2["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy2["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy2["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break                                                                                             
+                                    if n == 3:
+                                        print(f"{name} spills a vial of acid on the ground")
+                                        Game["Current Effect"]["Type"] = "Poison"
+                                        Game["Current Effect"]["Duration"] = 3
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        
+                                if place == "Blood Arena":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} taunts the crowd")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Attack"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Attack"] += Player_copy["Buff"]["Value"]
+                                    if n == 2:
+                                        print(f"{name} prepares for a flashy attack")
+                                        while True:
+                                            print("\nChoose the enemy who you want to target:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")","\n")
+                                            Target = input("")
+                                            Player_copy["Critical Chance"] += 10
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                break
+
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy2["Health"] -= Damage
+                                                break
+
+                                            Player_copy["Critical Chance"] -= 10
+                                            
+
+                                    if n == 3:
+                                        print(f"{name} intimidates the enemy")
+                                        print("Attack reduced by 5")
+                                        Enemy1["Attack"] -= 5
+                                        Enemy2["Attack"] -= 5
+                                if place == "Shadow Realm Floor":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} steps into the shadows")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Evasion"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Evasion"] += Player_copy["Buff"]["Value"]
+                                        
+                                    if n == 2:
+                                        while True:
+                                            print("\nChoose the enemy who you want to pull into the shadows:\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")","\n2. ","lvl",Enemy2["Level"],Enemy2["Type"],"( Health:",Enemy2["Health"],")\n")
+                                            Target = input("")
+                                            
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Enemy1["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy1["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy1["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy1["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy1["Accuracy"] -= 5
+                                                    q = 1
+                                                elif q == 1:
+                                                    Enemy1["Accuracy"] += 5
+                                                break
+
+                                            if Target in ["enemy2","enemy 2","2"]:
+                                                if Enemy2["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy2["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy2["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy2["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy2["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy2["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                if ((Enemy2["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy2["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy2["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy2["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy2["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy2["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy2["Accuracy"] -= 5
+                                                    w = 1
+                                                elif w == 1:
+                                                    Enemy2["Accuracy"] += 5
+                                                break
+
+                                            
+                                    if player_shadows == False:
+                                        if n == 3:
+                                           print(f"{name} embraces the shadows")
+                                           player_shadows = True
+                                           Player_copy["Damage"] += 10
+                                           Player_copy["Defense"] -= 5
+                                           print("Damage increased by 10")
+                                           print("Defense decreased by 5")
+                                    else:
+                                        print(f"{name} is already in the shadows")
+                                        
+                            Breaker = True
+                            if Breaker == True:
+                                break      
+
+                        if battle_choice in ["retreat","r","6"]:
+                            if Map_Type != "No Retreat":
+                                x = random.randint(1,5)
+                            else:
+                                x = 2
+                                print("\nYou cannot escape!\n")
+                            Turn_Time -= 1
+                            if x == 1:
+                                print(" Escape successful!\n")
+                                Turn_Time -= Turn_Time
+                                Battle_End = True
+                                break
+                            else:
+                                print(" It failed...\n")
+                                break
+
+                        if battle_choice in ["wait","w","5"]:
+                            Breaker = True
+                            if Skill_Tree["General"]["Meditative Mind"]["Status"] == "(Unlocked)":
+                                Player_copy["Mana"] += (Turn_Time * 50)
+                            Turn_Time -= Turn_Time
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                        if battle_choice in ["3","potions","p"]:
+                            print("\n\n\n")
+                            if inventory["Potions"] != []:
+                                for i, potion in enumerate(inventory["Potions"], 1):
+                                    if "Power" in potion:
+                                        print(f"{i}. {potion['Type']} ( {potion['Power']} )")
+                                    else:
+                                        print(f"{i}. {potion['Type']}")
+                                while True:
+                                    try:
+                                        choice = int(input("\nChoose a potion: "))
+
+                                        if 1 <= choice <= len(inventory["Potions"]):
+                                            potion = inventory["Potions"][choice - 1]
+                                            break
+                                        else:
+                                            print("Invalid choice.")
+
+                                    except ValueError:
+                                        print("Please enter a number.")
+                                potion = inventory["Potions"][choice - 1]
+                                if potion["Type"] == "Health Potion":
+                                    Health_Gained = (round(Player_copy["Health"] * potion["Power"]))
+                                    Player_copy["Health"] += Health_Gained
+                                    if Player_copy["Max Health"] < Player_copy["Health"]:
+                                        Player_copy["Health"] = Player_copy["Max Health"]
+                                    Statistics["Health Healed"] += Health_Gained
+                                elif potion["Type"] == "Mana Potion":
+                                    Player_copy["Mana"] *= potion["Power"]
+                                    Player_copy["Mana"] = round(Player_copy["Mana"])
+                                elif potion["Type"] == "Defense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Defense M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Defense"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Defense"] = round(Player_copy["Defense"])
+                                elif potion["Type"] == "Stamina Potion":
+                                    Player_copy["Stamina"] *= potion["Power"]
+                                    Player_copy["Stamina"] = round(Player_copy["Stamina"])
+                                elif potion["Type"] == "Holy Potion":
+                                    if Player_copy["Buff"]["Type"] == "Boost Holy":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Boost Holy"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Spell Potion":
+                                    if Player_copy["Buff"]["Type"] == "Spell":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Spell"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Dense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Magic Density M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Magic Density"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Magic Density"] = round(Player_copy["Magic Density"])
+                                elif potion["Type"] == "Hasty Potion":
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Speed M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Speed"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Speed"] = round(Player_copy["Speed"])
+                                elif potion["Type"] == "Battle Potion":
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Attack M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Attack"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Attack"] = round(Player_copy["Attack"])
+                                elif potion["Type"] == "Evasion Potion":
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Evasion M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Evasion"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Evasion"] = round(Player_copy["Evasion"])
+                                elif potion["Type"] == "Focus Potion":
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Accuracy M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Accuracy"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Accuracy"] = round(Player_copy["Accuracy"])
+                                    
+                                inventory["Potions"].remove(potion)
+                            else:
+                                print("\n You have no items to use \n")
+
+                Player["Attack"] = max(round(Player["Attack"]),1)
+                Player["Defense"] = max(round(Player["Defense"]),1)
+                Player["Health"] = round(Player["Health"])
+                Player["Stamina"] = max(round(Player["Stamina"]),1)
+                Player["Speed"] = max(round(Player["Speed"]),1)
+                Player["Accuracy"] = max(round(Player["Accuracy"]),1)
+                Player["Critical Chance"] = max(round(Player["Critical Chance"]),1)
+                Player["Magic Density"] = max(round(Player["Magic Density"]),1)
+                Player["Magic Damage"] = max(round(Player["Magic Damage"]),1)
+                Player["Critical Damage"] = max(round(Player["Critical Damage"]),1)
+                Player["Evasion"] = max(round(Player["Evasion"]),1)
+                Player["Mana"] = round(Player["Mana"])
+
+                stop = input("\n\nPress enter to continue\n")
+
+                return Player,Player_copy, Enemy1, Enemy2,n, place,player_shadows,x,Enemy1_Skip,Enemy2_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
+
+            def Player1_Battle (self,Player,Player_copy,Enemy,Enemy1,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
+                global typewriter
+                typewriter = typewriters
+                Battle_End = False
+                battle_choice = ""
+                x = 0
+                n = 0
+                player_shadows = False
+                lever = False
+                Weapon_Held = False
+                Metal_Weapon = False
+                if "None" not in Gear["Type"]["Weapon"]:
+                    Weapon_Held = True
+                    Weapon_Names = Gear["Type"]["Weapon"].keys()
+                    Metal_Weapon = any(
+                        metal in Weapon_Name
+                        for Weapon_Name in Weapon_Names
+                        if Weapon_Name != "None"
+                        for metal in ("Steel", "Iron", "Copper")
+                    )
+                dead_enemy1 = ""
+                if place == "Poison Swamp Chamber":
+                    Game["Current Effect"]["Type"] = "Poison"
+                    Game["Current Effect"]["Duration"] = 100
+                if place == "Collapsing Ruins":
+                    Game["Current Effect"]["Type"] = "Falling Rubble"
+                    Game["Current Effect"]["Duration"] = 10
+                if place == "Storm Tower Top":
+                    Game["Current Effect"]["Type"] = "Thundering"
+                    Game["Current Effect"]["Duration"] = 10
+                
+
+                    
+                if Enemy1["Health"] <= 0:
+                    dead_enemy1 = "(Dead)"
+                    Enemy1["Health"] = 0
+
+                if Player_Skip == False:
+                    while True:
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
+                        tw = TW(delay=0.02, jitter=True)
+                        if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
+                            continue
+                        if battle_choice in ["fight","f","1"]:
+                            Breaker = False
+                            try:
+                                for i, item in enumerate(Move_Set, start=1):
+
+                                    if isinstance(item, tuple) and len(item) == 2:
+                                        move_name, power = item
+                                        print(f"{i}. {move_name} {power}")
+                                    else:
+
+                                        print(f"{i}. {item}")
+                            except:
+                                print("\nNo moves set\n")
+                            print("")
+                            target = Enemy1
+                            print("------------------------------------------------------------------------------------------")
+                            print("\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n")
+                            print("------------------------------------------------------------------------------------------")
+                            print("Choose what move to use.")
+                            skill_choice = input("")
+                            skill_choice = skill_choice.lower()
+                            skill_choice = "".join(skill_choice.split())
+                            
+                            if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+
+                            elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+                            elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+                            elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+
+                            elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
+                                POI = "chest"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+  
+                                
+                            elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+
+
+                            elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+
+
+                            elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+                                
+                            elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
+
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+                            elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                 
+                            elif skill_choice in ["heal"] and "Heal" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                
+                            elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                            elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+
+                            elif skill_choice in ["shock"] and "Shock" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
+                                POI= None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["purify"] and "Purify" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["domination"] and "Domination" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_enemy1,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
+                            elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                            elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                
+                            elif skill_choice in ["empower"] and "Empower" in Spell_list:
+                                POI = None
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                            elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            else:
+                                print("\nThis is not a skill you can use\n\n")
+
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                            
+
+                    
+                        if battle_choice in ["avatar","a","2"]:
+                            print("--------------\nGear\n---------------\nHead:",Gear["Type"]["Helmet"],"\nShoulder:",Gear["Type"]["Shoulderwear"],"\nArm:",Gear["Type"]["Armwear"],"\nChest:",Gear["Type"]["Chestplate"],"\nLeg:",Gear["Type"]["Legwear"],"\nFeet:",Gear["Type"]["Footwear"],"\nWeapon:",Gear["Type"]["Weapon"],"\n---------------\n")
+                            print("Statistics\n---------------","\nLevel:",Player_copy["Level"],"\nHealth:",Player_copy["Health"],"/",Player["Max Health"],"\nAttack:",Player_copy["Attack"],"\nDefense:",Player_copy["Defense"],"\nSpeed:",Player_copy["Speed"],"\nMagic Density:",Player_copy["Magic Density"],"\nStamina:",Player_copy["Stamina"],"\nCritical Chance:",Player_copy["Critical Chance"],"\nCritical Damage:",Player_copy["Critical Damage"],"\nEvasion:",Player_copy["Evasion"],"\nAccuracy:",Player_copy["Accuracy"],"\nMana:",Player_copy["Mana"],"\nTower Completion:",Player_copy["Tower Level"])
+                            print("\n\nInventory\n---------------")
+                            for key,value in inventory.items():
+                                print(key,":",value,"\n")
+                            back = input("---------------\n\nPress enter to return\n\n")
+
+                        
+                        if battle_choice in ["interact","i","4"]:
+                            Turn_Time -= 1
+                            chance = random.random()
+                            if chance > 0.7:
+                                print("Nothing happened...")
+                            if chance <= 0.3:
+                                o = random.random()
+                                if o < 0.3:
+                                    item = random.choice(treasure_list)
+                                    if item in inventory:
+                                        inventory[item] += 1
+                                    else:
+                                        inventory[item] = 1
+                                    print(f"\n{name} found {item}!\n")
+                                else:
+                                    amount_of_gold = round(random.randint(1,50) * Gold_Multiplier)
+                                    print(f"\n{name} found {amount_of_gold} Gold\n")
+                                    Player["Gold"] += amount_of_gold
+                                    Statistics["Gold Earned"] += amount_of_gold
+                            if 0.3 < chance <= 0.7:
+                                if place == "Dark Ritual Room":
+                                    n = random.randint(1,3)
+                                    if n == 1 :
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if Enemy1["Buff"]["Type"] not in ["None"]:
+                                                    Enemy1["Buff"]["Type"] = "None"
+                                                    Enemy1["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Enemy1["Buff"]["Type"] == "None":
+                                                print("Nothing to dispel")
+                                                break
+                                    if n == 2:
+                                        l = random.randint(1,2)
+                                        print(f"{name}'s surroundings are brimming with magic and you absorb 5% more mana")
+                                        if l == 1:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                        if l == 2:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                            print(f"The mana overwhelms you and you take 10 damage")
+                                            Player_copy["Health"] -= 10
+                                    if n == 3:
+                                        print("You smash a nearby crystal")
+                                        Damage = int((100 / Enemy1["Defense"]))
+                                        Enemy1["Health"] -= Damage
+                                        print(Enemy1["Type"],f" takes {Damage} damage ")
+                                if place == "Burning Armory":
+                                    n = random.randint(1,4)
+                                    if n == 1:
+                                        print(f"{name} kick over a brazier")
+                                        l = random.randint(1,1)
+                                        if l == 1:
+                                            print(Enemy1["Type"]," has been burnt")
+                                            if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                    if n == 2:
+                                        print(f"{name} ignites an oil spill")
+                                        if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Enemy1["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+
+                                    if n == 3:
+                                        print(f"{name} spots a nearby hammer")
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 4:
+                                        print("You hide behind a shield rack")
+                                        print("Temporary defense boost")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Defense"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Defense"] += Player_copy["Buff"]["Value"]
+                                if place == "Crumbling Bridge":
+                                    n = random.randint(1,2)
+                                    if n == 1:
+                                        print(f"{name} prepares for a shoulder barge")
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                print(f"You charge at the ",Enemy1["Type"])
+                                                percentage = random.random()
+                                                if percentage >= (Enemy1["Attack"] / Player_copy["Max Health"]):
+                                                    Enemy1["Health"] = 0
+                                                    print(Enemy1["Type"]," falls off the bridge")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} cuts a support rope")
+                                        percentage1 = random.random()
+                                        if percentage1 >=0.75:
+                                            Enemy1["Health"] = 0
+                                            print(Enemy1["Type"]," falls off the bridge")
+
+                                if place == "Poison Swamp Chamber":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Enemy1["Accuracy"] -= 10
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} lures the enemy into a deeper part of the swamp")
+                                        Enemy1["Speed"] -= 10
+                                        print(Enemy1["Type"]," have their speed decreased")
+                                    if n == 3:
+                                        print(f"{name} holds your breath")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        print("Poison resistance obtained")
+                                if place == "Collapsing Ruins":
+                                    if lever == False:
+                                        n = random.randint(1,3)
+                                    if lever == True:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((150/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 1:
+                                        print(f"{name} takes cover")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Under Cover"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                    if n == 2:
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                Damage = int((50/ Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                print(Enemy1["Type"],f" takes {Damage} damage ")
+                                                break
+     
+                                if place == "Frozen Cavern":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            Target = "enemy1"
+                                            percentage = random.randint(1,2)
+                                            if Target in ["enemy1","1","enemy 1"]:
+                                                if percentage == 1:
+                                                    print("They Slipped!")
+                                                    Enemy1_Skip = True
+                                                else:
+                                                    print("They remain balanced...")
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} attempts a sliding clothesline")
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Enemy1["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print("You slipped!")
+                                                    Player_Skip = True
+                                                break
+
+                                            
+                                    if n == 3:
+                                        print("An icicle fell")
+                                        Target = random.randint(1,1)
+                                        if Target == 1:
+                                            Damage = int((50/ Enemy1["Defense"]))
+                                            Enemy1["Health"] -= Damage
+                                            print(Enemy1["Type"],f" takes {Damage} damage ")
+                                if place == "Storm Tower Top":
+                                    if Weapon_Held == True:
+                                        if Metal_Weapon == True:
+                                            n= random.randint(1,3)
+                                    else:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        if Weapon_Held == True:
+                                            if Metal_Weapon == True:
+                                                print(f"{name} raises your metal weapon")
+                                                while True:
+                                                    Target = "enemy1"
+                                                    if Target in ["enemy1","enemy 1","1"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Enemy1["Defense"]))
+                                                            Enemy1["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} strikes themselves with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+                                    if n == 1:
+                                        print("a burst of strong wind occurs!")
+                                        while True:
+                                            Target = input("")
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Enemy1["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                    if n == 2:
+                                        print("You ground yourself")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Electrical Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                if place == "Alchemist Lab":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} spots an alchemist potion")
+                                        while True:
+                                            Target = "enemy1"
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Enemy1["Defense"])) 
+                                                Enemy1["Health"] -= Damage
+                                                Enemy1["Defense"] -= 10
+                                                break
+                                    if n == 2:
+                                        print(f"{name} mixes together a few nearby potions")
+                                        potion = random.choice(["Health","Attack","Defense","Speed","Magic Density","Stamina","Critical Chance","Critical Damage","Evasion","Accuracy","Mana"])
+                                        print("Do you want to drink it?")
+                                        option = input("")
+                                        option = option.lower()
+                                        if option in ["y","yes","yeah","y"]:
+                                            if potion == "Health":
+                                                Player_copy["Health"] += 10
+                                                potion_type = "Health"
+                                            if potion == "Attack":
+                                                Player_copy["Attack"] += 10
+                                                potion_type = "Attack"
+                                            if potion == "Defense":
+                                                Player_copy["Defense"] += 10
+                                                potion_type = "Defense"
+                                            if potion == "Speed":
+                                                Player_copy["Speed"] += 10
+                                                potion_type = "Speed"
+                                            if potion == "Magic Density":
+                                                Player_copy["Magic Density"] += 10
+                                                potion_type = "Magic Density"
+                                            if potion == "Stamina":
+                                                Player_copy["Stamina"] += 10
+                                                potion_type = "Stamina"
+                                            if potion == "Critical Chance":
+                                                Player_copy["Critical Chance"] += 10
+                                                potion_type = "Critical Chance"
+                                            if potion == "Critical Damage":
+                                                Player_copy["Critical Damage"] += 10
+                                                potion_type = "Critical Damage"
+                                            if potion == "Evasion":
+                                                Player_copy["Evasion"] += 10
+                                                potion_type = "Evasion"
+                                            if potion == "Accuracy":
+                                                Player_copy["Accuracy"] += 10
+                                                potion_type = "Accuracy"
+                                            if potion == "Mana":
+                                                Player_copy["Mana"] += 10
+                                                potion_type = "Mana"
+                                            print(f"{potion_type} is increased by 10")
+                                        else:
+                                            while True:
+                                                Target = "enemy1"
+                                                if Target in ["enemy1","enemy 1","1"]:
+                                                    if potion == "Health":
+                                                        Enemy1["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Enemy1["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Enemy1["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Enemy1["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Enemy1["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Enemy1["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Enemy1["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Enemy1["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Enemy1["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Enemy1["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Enemy1["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+                                                                                            
+                                    if n == 3:
+                                        print(f"{name} spills a vial of acid on the ground")
+                                        Game["Current Effect"]["Type"] = "Poison"
+                                        Game["Current Effect"]["Duration"] = 3
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        
+                                if place == "Blood Arena":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} taunt the crowd")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Attack"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Attack"] += Player_copy["Buff"]["Value"]
+                                    if n == 2:
+                                        print(f"{name} prepares for a flashy attack")
+                                        while True:
+                                            Target = "enemy1"
+                                            Player_copy["Critical Chance"] += 10
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Enemy1["Health"] -= Damage
+                                                break
+
+                                            Player_copy["Critical Chance"] -= 10
+                                            
+
+                                    if n == 3:
+                                        print(f"{name} intimidates the enemy")
+                                        print("Attack reduced by 5")
+                                        Enemy1["Attack"] -= 5
+
+                                if place == "Shadow Realm Floor":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} steps into the shadows")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Evasion"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Evasion"] += Player_copy["Buff"]["Value"]
+                                        
+                                    if n == 2:
+                                        while True:
+                                            Target = "enemy1"
+                                            
+                                            if Target in ["enemy1","enemy 1","1"]:
+                                                if Enemy1["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Enemy1["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Enemy1["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Enemy1["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Enemy1["Status Effects"]["Status 1"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 1"]["Duration"] != 0) or  (Enemy1["Status Effects"]["Status 2"]["Type"] == "Shaded" and Enemy1["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Enemy1["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Enemy1["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Enemy1["Accuracy"] -= 5
+                                                    q = 1
+                                                elif q == 1:
+                                                    Enemy1["Accuracy"] += 5
+                                                break
+
+
+                                            
+                                    if player_shadows == False:
+                                        if n == 3:
+                                           print(f"{name} embraces the shadows")
+                                           player_shadows = True
+                                           Player_copy["Damage"] += 10
+                                           Player_copy["Defense"] -= 5
+                                           print("Damage increased by 10")
+                                           print("Defense decreased by 5")
+                                    else:
+                                        print(f"{name} are already in the shadows")
+
+
+                            Breaker = True
+                            if Breaker == True:
+                                break
+                                    
+
+                        if battle_choice in ["retreat","r","6"]:
+                            Turn_Time -= 1
+                            if Map_Type != "No Retreat":
+                                x = random.randint(1,5)
+                            else:
+                                x = 2
+                                print("\nYou cannot escape!\n")
+                            if x == 1:
+                                print("Escape successful!\n")
+                                Turn_Time -= Turn_Time
+                                Battle_End = True
+                                break
+                            else:
+                                print("It failed...\n")
+                                break
+
+                        if battle_choice in ["wait","w","5"]:
+                            Breaker= True
+                            if Skill_Tree["General"]["Meditative Mind"]["Status"] == "(Unlocked)":
+                                Player_copy["Mana"] += (Turn_Time * 50)
+                            Turn_Time -= Turn_Time
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                        if battle_choice in ["3","potions","p"]:
+                            print("\n\n\n")
+                            if inventory["Potions"] != []:
+                                for i, potion in enumerate(inventory["Potions"], 1):
+                                    if "Power" in potion:
+                                        print(f"{i}. {potion['Type']} ( {potion['Power']} )")
+                                    else:
+                                        print(f"{i}. {potion['Type']}")
+                                while True:
+                                    try:
+                                        choice = int(input("\nChoose a potion: "))
+
+                                        if 1 <= choice <= len(inventory["Potions"]):
+                                            potion = inventory["Potions"][choice - 1]
+                                            break
+                                        else:
+                                            print("Invalid choice.")
+
+                                    except ValueError:
+                                        print("Please enter a number.")
+                                potion = inventory["Potions"][choice - 1]
+                                if potion["Type"] == "Health Potion":
+                                    Health_Gained = (round(Player_copy["Health"] * potion["Power"]))
+                                    Player_copy["Health"] += Health_Gained
+                                    if Player_copy["Max Health"] < Player_copy["Health"]:
+                                        Player_copy["Health"] = Player_copy["Max Health"]
+                                    Statistics["Health Healed"] += Health_Gained
+                                elif potion["Type"] == "Mana Potion":
+                                    Player_copy["Mana"] *= potion["Power"]
+                                    Player_copy["Mana"] = round(Player_copy["Mana"])
+                                elif potion["Type"] == "Defense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Defense M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Defense"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Defense"] = round(Player_copy["Defense"])
+                                elif potion["Type"] == "Stamina Potion":
+                                    Player_copy["Stamina"] *= potion["Power"]
+                                    Player_copy["Stamina"] = round(Player_copy["Stamina"])
+                                elif potion["Type"] == "Holy Potion":
+                                    if Player_copy["Buff"]["Type"] == "Boost Holy":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Boost Holy"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Spell Potion":
+                                    if Player_copy["Buff"]["Type"] == "Spell":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Spell"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Dense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Magic Density M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Magic Density"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Magic Density"] = round(Player_copy["Magic Density"])
+                                elif potion["Type"] == "Hasty Potion":
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Speed M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Speed"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Speed"] = round(Player_copy["Speed"])
+                                elif potion["Type"] == "Battle Potion":
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Attack M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Attack"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Attack"] = round(Player_copy["Attack"])
+                                elif potion["Type"] == "Evasion Potion":
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Evasion M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Evasion"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Evasion"] = round(Player_copy["Evasion"])
+                                elif potion["Type"] == "Focus Potion":
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Accuracy M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Accuracy"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Accuracy"] = round(Player_copy["Accuracy"])
+                                    
+                                inventory["Potions"].remove(potion)
+                            else:
+                                print("\n You have no items to use \n")
+
+                Player["Attack"] = max(round(Player["Attack"]),1)
+                Player["Defense"] = max(round(Player["Defense"]),1)
+                Player["Health"] = round(Player["Health"])
+                Player["Stamina"] = max(round(Player["Stamina"]),1)
+                Player["Speed"] = max(round(Player["Speed"]),1)
+                Player["Accuracy"] = max(round(Player["Accuracy"]),1)
+                Player["Critical Chance"] = max(round(Player["Critical Chance"]),1)
+                Player["Magic Density"] = max(round(Player["Magic Density"]),1)
+                Player["Magic Damage"] = max(round(Player["Magic Damage"]),1)
+                Player["Critical Damage"] = max(round(Player["Critical Damage"]),1)
+                Player["Evasion"] = max(round(Player["Evasion"]),1)
+                Player["Mana"] = round(Player["Mana"])
+
+                stop = input("\n\nPress enter to continue\n")
+
+                return Player,Player_copy, Enemy1,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
+
+            def Player_Boss_Battle (self,Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
+                global typewriter
+                typewriter = typewriters
+                Battle_End = False
+                battle_choice = ""
+                x = 0
+                n = 0
+                player_shadows = False
+                lever = False
+                Weapon_Held = False
+                Metal_Weapon = False
+                if "None" not in Gear["Type"]["Weapon"]:
+                    Weapon_Held = True
+                    Weapon_Names = Gear["Type"]["Weapon"].keys()
+                    Metal_Weapon = any(
+                        metal in Weapon_Name
+                        for Weapon_Name in Weapon_Names
+                        if Weapon_Name != "None"
+                        for metal in ("Steel", "Iron", "Copper")
+                    )
+                dead_boss = ""
+                if place == "Poison Swamp Chamber":
+                    Game["Current Effect"]["Type"] = "Poison"
+                    Game["Current Effect"]["Duration"] = 100
+                if place == "Collapsing Ruins":
+                    Game["Current Effect"]["Type"] = "Falling Rubble"
+                    Game["Current Effect"]["Duration"] = 10
+                if place == "Storm Tower Top":
+                    Game["Current Effect"]["Type"] = "Thundering"
+                    Game["Current Effect"]["Duration"] = 10
+                
+
+                    
+                if Boss["Health"] <= 0:
+                    dead_boss = "(Dead)"
+                    Boss["Health"] = 0
+
+                if Player_Skip == False:
+                    while True:
+                        menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
+                        index=0
+                        while True:
+                            print("---------------------------------------------")
+                            for i, item in enumerate(menu):
+                                if i == index:
+                                    print(f" >                {item}")
+                                else:
+                                    print(f"                  {item}")
+                                print("---------------------------------------------")
+                            print("\n\n\n")
+
+                            key = msvcrt.getch()
+
+                            if key == b'\xe0':          
+                                key2 = msvcrt.getch()
+                                if key2 == b'H':        
+                                    index = (index - 1) % len(menu)
+                                elif key2 == b'P':      
+                                    index = (index + 1) % len(menu)
+                            elif key == b'\r':
+                                battle_choice = menu[index].lower()
+                                break
+                        tw = TW(delay=0.02, jitter=True)
+                        if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","wait","w","5","potions","p"]:
+                            continue
+                        if battle_choice in ["fight","f","1"]:
+                            Breaker = False
+                            try:
+                                for i, item in enumerate(Move_Set, start=1):
+
+                                    if isinstance(item, tuple) and len(item) == 2:
+                                        move_name, power = item
+                                        print(f"{i}. {move_name} {power}")
+                                    else:
+
+                                        print(f"{i}. {item}")
+                            except:
+                                print("\nNo moves set\n")
+                            print("")
+                            target = Boss
+                            print("------------------------------------------------------------------------------------------")
+                            print("\n1. ","lvl",Boss["Level"],Boss["Type"],"( Health:",Boss["Health"],")",dead_boss,"\n")
+                            print("------------------------------------------------------------------------------------------")
+                            print("Choose what move to use.")
+                            skill_choice = input("")
+                            skill_choice = skill_choice.lower()
+                            skill_choice = "".join(skill_choice.split())
+                            
+                            if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+
+                            elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+                            elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+                            elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
+                                POI = "head"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+
+                            elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
+                                POI = "chest"
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+  
+                                
+                            elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+
+
+                            elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+
+
+                            elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                            
+                                
+                            elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
+
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+
+                            elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                 
+                            elif skill_choice in ["heal"] and "Heal" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                
+                            elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                            elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+
+                            elif skill_choice in ["shock"] and "Shock" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
+                                POI= None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["purify"] and "Purify" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["domination"] and "Domination" in Spell_list:
+                                POI = None
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_boss,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
+                            elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                            elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
+                                POI = None
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                
+                            elif skill_choice in ["empower"] and "Empower" in Spell_list:
+                                POI = None
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                            elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
+                                while True:
+                                    index = 0
+                                    menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
+                                    while True:
+
+                                        print("\n\n\n")
+
+                                        print("-" * 45)
+                                        for i, item in enumerate(menu):
+                                            
+                                            padding = (45 - len(item)) // 2
+
+                                            if i == index:
+                                                print(" > " + " " * padding + item)
+                                            else:
+                                                print("   " + " " * padding + item)
+
+                                            print("-" * 45)
+
+                                        key = msvcrt.getch()
+
+                                        if key == b'\xe0':          
+                                            key2 = msvcrt.getch()
+                                            if key2 == b'H':        
+                                                index = (index - 1) % len(menu)
+                                            elif key2 == b'P':      
+                                                index = (index + 1) % len(menu)
+                                        elif key == b'\r':
+                                            POI = menu[index].lower()
+                                            break
+                                        elif key == b'\x08':   
+                                            break
+                                    if POI == "head":
+                                        POI = "head"
+                                    if POI == "left arm":
+                                        POI = "leftarm"
+                                    if POI == "right arm":
+                                        POI = "rightarm"
+                                    if POI == "chest":
+                                        POI = "chest"
+                                    if POI == "back":
+                                        POI = "back"
+                                    if POI == "left leg":
+                                        POI = "leftleg"
+                                    if POI == "right leg":
+                                        POI = "rightleg"
+                                    if POI in["head","leftarm","rightarm","chest","leftleg","rightleg","back"]:
+                                        break
+                                    else:
+                                        print("Not an option.")
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            else:
+                                print("\nThis is not a skill you can use\n\n")
+
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                            
+
+                    
+                        if battle_choice in ["avatar","a","2"]:
+                            print("--------------\nGear\n---------------\nHead:",Gear["Type"]["Helmet"],"\nShoulder:",Gear["Type"]["Shoulderwear"],"\nArm:",Gear["Type"]["Armwear"],"\nChest:",Gear["Type"]["Chestplate"],"\nLeg:",Gear["Type"]["Legwear"],"\nFeet:",Gear["Type"]["Footwear"],"\nWeapon:",Gear["Type"]["Weapon"],"\n---------------\n")
+                            print("Statistics\n---------------","\nLevel:",Player_copy["Level"],"\nHealth:",Player_copy["Health"],"/",Player["Max Health"],"\nAttack:",Player_copy["Attack"],"\nDefense:",Player_copy["Defense"],"\nSpeed:",Player_copy["Speed"],"\nMagic Density:",Player_copy["Magic Density"],"\nStamina:",Player_copy["Stamina"],"\nCritical Chance:",Player_copy["Critical Chance"],"\nCritical Damage:",Player_copy["Critical Damage"],"\nEvasion:",Player_copy["Evasion"],"\nAccuracy:",Player_copy["Accuracy"],"\nMana:",Player_copy["Mana"],"\nTower Completion:",Player_copy["Tower Level"])
+                            print("\n\nInventory\n---------------")
+                            for key,value in inventory.items():
+                                print(key,":",value,"\n")
+                            back = input("---------------\n\nPress enter to return\n\n")
+
+                        
+                        if battle_choice in ["interact","i","4"]:
+                            Turn_Time -= 1
+                            chance = random.random()
+                            if chance > 0.7:
+                                print("Nothing happened...")
+                            if chance <= 0.3:
+                                o = random.random()
+                                if o < 0.3:
+                                    item = random.choice(treasure_list)
+                                    if item in inventory:
+                                        inventory[item] += 1
+                                    else:
+                                        inventory[item] = 1
+                                    print(f"\n{name} found {item}!\n")
+                                else:
+                                    amount_of_gold = round(random.randint(1,50) * Gold_Multiplier)
+                                    print(f"\n{name} found {amount_of_gold} Gold\n")
+                                    Player["Gold"] += amount_of_gold
+                                    Statistics["Gold Earned"] += amount_of_gold
+                            if 0.3 < chance <= 0.7:
+                                if place == "Dark Ritual Room":
+                                    n = random.randint(1,3)
+                                    if n == 1 :
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                if Boss["Buff"]["Type"] not in ["None"]:
+                                                    Boss["Buff"]["Type"] = "None"
+                                                    Boss["Buff"]["Duration"] = 0
+                                                    print(f"{name} disrupted the enemies rune circle")
+                                                    break
+                                                else:
+                                                    print("The enemy has no buff to disrupt")
+                                            if Boss["Buff"]["Type"] == "None":
+                                                print("Nothing to dispel")
+                                                break
+                                    if n == 2:
+                                        l = random.randint(1,2)
+                                        print(f"{name}'s surroundings are brimming with magic and you absorb 5% more mana")
+                                        if l == 1:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                        if l == 2:
+                                            Player_copy["Mana"] += (Player["Mana"] * 0.05)
+                                            print(f"The mana overwhelms you and you take 10 damage")
+                                            Player_copy["Health"] -= 10
+                                    if n == 3:
+                                        print("You smash a nearby crystal")
+                                        Damage = int((100 / Boss["Defense"]))
+                                        Boss["Health"] -= Damage
+                                        print(Boss["Type"],f" takes {Damage} damage ")
+                                if place == "Burning Armory":
+                                    n = random.randint(1,4)
+                                    if n == 1:
+                                        print(f"{name} kick over a brazier")
+                                        l = random.randint(1,1)
+                                        if l == 1:
+                                            print(Boss["Type"]," has been burnt")
+                                            if Boss["Status Effects"]["Status 1"]["Type"] == "None":
+                                                Boss["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                                Boss["Status Effects"]["Status 1"]["Duration"] = 3
+                                            elif Boss["Status Effects"]["Status 2"]["Type"] == "None":
+                                                Boss["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                                Boss["Status Effects"]["Status 2"]["Duration"] = 3
+                                            elif Boss["Status Effects"]["Status 3"]["Type"] == "None":
+                                                Boss["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                                Boss["Status Effects"]["Status 3"]["Duration"] = 3
+                                    if n == 2:
+                                        print(f"{name} ignites an oil spill")
+                                        if Boss["Status Effects"]["Status 1"]["Type"] == "None":
+                                            Boss["Status Effects"]["Status 1"]["Type"] = "Burn"
+                                            Boss["Status Effects"]["Status 1"]["Duration"] = 3
+                                        elif Boss["Status Effects"]["Status 2"]["Type"] == "None":
+                                            Boss["Status Effects"]["Status 2"]["Type"] = "Burn"
+                                            Boss["Status Effects"]["Status 2"]["Duration"] = 3
+                                        elif Boss["Status Effects"]["Status 3"]["Type"] == "None":
+                                            Boss["Status Effects"]["Status 3"]["Type"] = "Burn"
+                                            Boss["Status Effects"]["Status 3"]["Duration"] = 3
+
+                                    if n == 3:
+                                        print(f"{name} spots a nearby hammer")
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                Damage = int((50 / Boss["Defense"]))
+                                                Boss["Health"] -= Damage
+                                                print(Boss["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 4:
+                                        print("You hide behind a shield rack")
+                                        print("Temporary defense boost")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Defense"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Defense"] += Player_copy["Buff"]["Value"]
+                                if place == "Crumbling Bridge":
+                                    n = random.randint(1,2)
+                                    if n == 1:
+                                        print(f"{name} prepares for a shoulder barge")
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                print(f"You charge at the ",Boss["Type"])
+                                                percentage = random.random()
+                                                if percentage >= (Boss["Attack"] / Player_copy["Max Health"]):
+                                                    Boss["Health"] = 0
+                                                    print(Boss["Type"]," falls off the bridge")
+                                                break
+                                    if n == 2:
+                                        print(f"{name} cuts a support rope")
+                                        percentage1 = random.random()
+                                        if percentage1 >=0.75:
+                                            Boss["Health"] = 0
+                                            print(Boss["Type"]," falls off the bridge")
+
+                                if place == "Poison Swamp Chamber":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                Boss["Accuracy"] -= 10
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} lures the enemy into a deeper part of the swamp")
+                                        Boss["Speed"] -= 10
+                                        print(Boss["Type"]," have their speed decreased")
+                                    if n == 3:
+                                        print(f"{name} holds your breath")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        print("Poison resistance obtained")
+                                if place == "Collapsing Ruins":
+                                    if lever == False:
+                                        n = random.randint(1,3)
+                                    if lever == True:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                Damage = int((150/ Boss["Defense"]))
+                                                Boss["Health"] -= Damage
+                                                print(Boss["Type"],f" takes {Damage} damage ")
+                                                break
+                                    if n == 1:
+                                        print(f"{name} takes cover")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Under Cover"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                    if n == 2:
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","1","boss"]:
+                                                Damage = int((50/ Boss["Defense"]))
+                                                Boss["Health"] -= Damage
+                                                print(Boss["Type"],f" takes {Damage} damage ")
+                                                break
+     
+                                if place == "Frozen Cavern":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        while True:
+                                            Target = "boss"
+                                            percentage = random.randint(1,2)
+                                            if Target in ["boss","1","boss"]:
+                                                if percentage == 1:
+                                                    print("They Slipped!")
+                                                    Enemy1_Skip = True
+                                                else:
+                                                    print("They remain balanced...")
+                                                break
+
+                                    if n == 2:
+                                        print(f"{name} attempts a sliding clothesline")
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","boss","1"]:
+                                                Damage = int((Player_copy["Attack"] * 50 / Boss["Defense"]))
+                                                Boss["Health"] -= Damage
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    print("You slipped!")
+                                                    Player_Skip = True
+                                                break
+
+                                            
+                                    if n == 3:
+                                        print("An icicle fell")
+                                        Target = random.randint(1,1)
+                                        if Target == 1:
+                                            Damage = int((50/ Boss["Defense"]))
+                                            Boss["Health"] -= Damage
+                                            print(Boss["Type"],f" takes {Damage} damage ")
+                                if place == "Storm Tower Top":
+                                    if Weapon_Held == True:
+                                        if Metal_Weapon == True:
+                                            n= random.randint(1,3)
+                                    else:
+                                        n = random.randint(1,2)
+                                    if n == 3:
+                                        if Weapon_Held == True:
+                                            if Metal_Weapon == True:
+                                                print(f"{name} raises your metal weapon")
+                                                while True:
+                                                    Target = "boss"
+                                                    if Target in ["boss","boss","1"]:
+                                                        percentage = random.randint(1,2)
+                                                        if percentage == 1:
+                                                            Damage = int((Player_copy["Attack"] * 200 / Boss["Defense"]))
+                                                            Boss["Health"] -= Damage
+                                                        elif Player_copy["Buff"]["Type"] != "Electrical Immunity":
+                                                            print(f"{name} strikes themselves with lighting!")
+                                                            Damage = int((200 / Player_copy["Defense"]))
+                                                            Player_copy["Health"] -= Damage
+                                                        break
+                                    if n == 1:
+                                        print("a burst of strong wind occurs!")
+                                        while True:
+                                            Target = input("")
+                                            if Target in ["boss","boss","1"]:
+                                                percentage = random.randint(1,2)
+                                                if percentage == 1:
+                                                    Boss["Health"] = 0
+                                                else:
+                                                    print("It failed")
+                                                break
+                                    if n == 2:
+                                        print("You ground yourself")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Electrical Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                if place == "Alchemist Lab":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} spots an alchemist potion")
+                                        while True:
+                                            Target = "boss"
+                                            if Target in ["boss","boss","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / Boss["Defense"])) 
+                                                Boss["Health"] -= Damage
+                                                Boss["Defense"] -= 10
+                                                break
+                                    if n == 2:
+                                        print(f"{name} mixes together a few nearby potions")
+                                        potion = random.choice(["Health","Attack","Defense","Speed","Magic Density","Stamina","Critical Chance","Critical Damage","Evasion","Accuracy","Mana"])
+                                        print("Do you want to drink it?")
+                                        option = input("")
+                                        option = option.lower()
+                                        if option in ["y","yes","yeah","y"]:
+                                            if potion == "Health":
+                                                Player_copy["Health"] += 10
+                                                potion_type = "Health"
+                                            if potion == "Attack":
+                                                Player_copy["Attack"] += 10
+                                                potion_type = "Attack"
+                                            if potion == "Defense":
+                                                Player_copy["Defense"] += 10
+                                                potion_type = "Defense"
+                                            if potion == "Speed":
+                                                Player_copy["Speed"] += 10
+                                                potion_type = "Speed"
+                                            if potion == "Magic Density":
+                                                Player_copy["Magic Density"] += 10
+                                                potion_type = "Magic Density"
+                                            if potion == "Stamina":
+                                                Player_copy["Stamina"] += 10
+                                                potion_type = "Stamina"
+                                            if potion == "Critical Chance":
+                                                Player_copy["Critical Chance"] += 10
+                                                potion_type = "Critical Chance"
+                                            if potion == "Critical Damage":
+                                                Player_copy["Critical Damage"] += 10
+                                                potion_type = "Critical Damage"
+                                            if potion == "Evasion":
+                                                Player_copy["Evasion"] += 10
+                                                potion_type = "Evasion"
+                                            if potion == "Accuracy":
+                                                Player_copy["Accuracy"] += 10
+                                                potion_type = "Accuracy"
+                                            if potion == "Mana":
+                                                Player_copy["Mana"] += 10
+                                                potion_type = "Mana"
+                                            print(f"{potion_type} is increased by 10")
+                                        else:
+                                            while True:
+                                                Target = "boss"
+                                                if Target in ["boss","boss","1"]:
+                                                    if potion == "Health":
+                                                        Boss["Health"] -= 10
+                                                        potion_type = "Health"
+                                                    if potion == "Attack":
+                                                        Boss["Attack"] -= 10
+                                                        potion_type = "Attack"
+                                                    if potion == "Defense":
+                                                        Boss["Defense"] -= 10
+                                                        potion_type = "Defense"
+                                                    if potion == "Speed":
+                                                        Boss["Speed"] -= 10
+                                                        potion_type = "Speed"
+                                                    if potion == "Magic Density":
+                                                        Boss["Magic Density"] -= 10
+                                                        potion_type = "Magic Density"
+                                                    if potion == "Stamina":
+                                                        Boss["Stamina"] -= 10
+                                                        potion_type = "Stamina"
+                                                    if potion == "Critical Chance":
+                                                        Boss["Critical Chance"] -= 10
+                                                        potion_type = "Critical Chance"
+                                                    if potion == "Critical Damage":
+                                                        Boss["Critical Damage"] -= 10
+                                                        potion_type = "Critical Damage"
+                                                    if potion == "Evasion":
+                                                        Boss["Evasion"] -= 10
+                                                        potion_type = "Evasion"
+                                                    if potion == "Accuracy":
+                                                        Boss["Accuracy"] -= 10
+                                                        potion_type = "Accuracy"
+                                                    if potion == "Mana":
+                                                        Boss["Mana"] -= 10
+                                                        potion_type = "Mana"
+                                                    print(f"{potion_type} is decreased by 10")
+                                                    break
+                                                                                            
+                                    if n == 3:
+                                        print(f"{name} spills a vial of acid on the ground")
+                                        Game["Current Effect"]["Type"] = "Poison"
+                                        Game["Current Effect"]["Duration"] = 3
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Type"] = "Poison Immunity"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        
+                                if place == "Blood Arena":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} taunt the crowd")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Attack"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Attack"] += Player_copy["Buff"]["Value"]
+                                    if n == 2:
+                                        print(f"{name} prepares for a flashy attack")
+                                        while True:
+                                            Target = "boss"
+                                            Player_copy["Critical Chance"] += 10
+                                            if Target in ["boss","boss","1"]:
+                                                Damage = int((Player_copy["Attack"] * 25 / target["Defense"]))
+                                                Boss["Health"] -= Damage
+                                                break
+
+                                            Player_copy["Critical Chance"] -= 10
+                                            
+
+                                    if n == 3:
+                                        print(f"{name} intimidates the enemy")
+                                        print("Attack reduced by 5")
+                                        Boss["Attack"] -= 5
+
+                                if place == "Shadow Realm Floor":
+                                    n = random.randint(1,3)
+                                    if n == 1:
+                                        print(f"{name} steps into the shadows")
+                                        if Player_copy["Buff"]["Type"] == "Defense":
+                                            Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion":
+                                            Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                            Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                            Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density":
+                                            Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Defense M":
+                                            Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Evasion M":
+                                            Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Speed M":
+                                            Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                            Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Attack M":
+                                            Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                        if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                            Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                        Player_copy["Buff"]["Value"] = 5
+                                        Player_copy["Buff"]["Type"] = "Evasion"
+                                        Player_copy["Buff"]["Duration"] = 3
+                                        Player_copy["Evasion"] += Player_copy["Buff"]["Value"]
+                                        
+                                    if n == 2:
+                                        while True:
+                                            Target = "boss"
+                                            
+                                            if Target in ["boss","boss","1"]:
+                                                if Boss["Status Effects"]["Status 1"]["Type"] == "None":
+                                                    Boss["Status Effects"]["Status 1"]["Type"] = "Shaded"
+                                                    Boss["Status Effects"]["Status 1"]["Duration"] = 3
+                                                elif Boss["Status Effects"]["Status 2"]["Type"] == "None":
+                                                    Boss["Status Effects"]["Status 2"]["Type"] = "Shaded"
+                                                    Boss["Status Effects"]["Status 2"]["Duration"] = 3
+                                                elif Boss["Status Effects"]["Status 3"]["Type"] == "None":
+                                                    Boss["Status Effects"]["Status 3"]["Type"] = "Shaded"
+                                                    Boss["Status Effects"]["Status 3"]["Duration"] = 3
+                                                if ((Boss["Status Effects"]["Status 1"]["Type"] == "Shaded" and Boss["Status Effects"]["Status 1"]["Duration"] != 0) or  (Boss["Status Effects"]["Status 2"]["Type"] == "Shaded" and Boss["Status Effects"]["Status 2"]["Duration"] != 0 ) or (Boss["Status Effects"]["Status 3"]["Type"] == "Shaded"   and Boss["Status Effects"]["Status 3"]["Duration"] != 0)):
+                                                    Boss["Accuracy"] -= 5
+                                                    q = 1
+                                                elif q == 1:
+                                                    Boss["Accuracy"] += 5
+                                                break
+
+
+                                            
+                                    if player_shadows == False:
+                                        if n == 3:
+                                           print(f"{name} embraces the shadows")
+                                           player_shadows = True
+                                           Player_copy["Damage"] += 10
+                                           Player_copy["Defense"] -= 5
+                                           print("Damage increased by 10")
+                                           print("Defense decreased by 5")
+                                    else:
+                                        print(f"{name} are already in the shadows")
+
+
+                            Breaker = True
+                            if Breaker == True:
+                                break
+                                    
+
+
+                        if battle_choice in ["wait","w","5"]:
+                            Breaker= True
+                            if Skill_Tree["General"]["Meditative Mind"]["Status"] == "(Unlocked)":
+                                Player_copy["Mana"] += (Turn_Time * 50)
+                            Turn_Time -= Turn_Time
+                            if Breaker == True:
+                                Breaker = False
+                                break
+                        if battle_choice in ["3","potions","p"]:
+                            print("\n\n\n")
+                            if inventory["Potions"] != []:
+                                for i, potion in enumerate(inventory["Potions"], 1):
+                                    if "Power" in potion:
+                                        print(f"{i}. {potion['Type']} ( {potion['Power']} )")
+                                    else:
+                                        print(f"{i}. {potion['Type']}")
+                                while True:
+                                    try:
+                                        choice = int(input("\nChoose a potion: "))
+
+                                        if 1 <= choice <= len(inventory["Potions"]):
+                                            potion = inventory["Potions"][choice - 1]
+                                            break
+                                        else:
+                                            print("Invalid choice.")
+
+                                    except ValueError:
+                                        print("Please enter a number.")
+                                potion = inventory["Potions"][choice - 1]
+                                if potion["Type"] == "Health Potion":
+                                    Health_Gained = (round(Player_copy["Health"] * potion["Power"]))
+                                    Player_copy["Health"] += Health_Gained
+                                    if Player_copy["Max Health"] < Player_copy["Health"]:
+                                        Player_copy["Health"] = Player_copy["Max Health"]
+                                    Statistics["Health Healed"] += Health_Gained
+                                elif potion["Type"] == "Mana Potion":
+                                    Player_copy["Mana"] *= potion["Power"]
+                                    Player_copy["Mana"] = round(Player_copy["Mana"])
+                                elif potion["Type"] == "Defense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Defense M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Defense"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Defense"] = round(Player_copy["Defense"])
+                                elif potion["Type"] == "Stamina Potion":
+                                    Player_copy["Stamina"] *= potion["Power"]
+                                    Player_copy["Stamina"] = round(Player_copy["Stamina"])
+                                elif potion["Type"] == "Holy Potion":
+                                    if Player_copy["Buff"]["Type"] == "Boost Holy":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Boost Holy"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Spell Potion":
+                                    if Player_copy["Buff"]["Type"] == "Spell":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Spell"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                elif potion["Type"] == "Dense Potion":
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Magic Density M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Magic Density"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Magic Density"] = round(Player_copy["Magic Density"])
+                                elif potion["Type"] == "Hasty Potion":
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Speed M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Speed"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Speed"] = round(Player_copy["Speed"])
+                                elif potion["Type"] == "Battle Potion":
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Attack M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Attack"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Attack"] = round(Player_copy["Attack"])
+                                elif potion["Type"] == "Evasion Potion":
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        Player_copy["Accuracy"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Evasion M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Evasion"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Evasion"] = round(Player_copy["Evasion"])
+                                elif potion["Type"] == "Focus Potion":
+                                    if Player_copy["Buff"]["Type"] == "Accuracy M":
+                                        pass
+                                    else:     
+                                        Player_copy["Buff"]["Duration"] = 0
+                                    
+                                    if Player_copy["Buff"]["Type"] == "Defense":
+                                        Player_copy["Defense"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion":
+                                        Player_copy["Evasion"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack And Magic Attack":
+                                        Player_copy["Attack"] -= Player_copy["Buff"]["Value"]
+                                        Player_copy["Magic Damage"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density":
+                                        Player_copy["Magic Density"] -= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Defense M":
+                                        Player_copy["Defense"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Attack M":
+                                        Player_copy["Attack"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Evasion M":
+                                        Player_copy["Evasion"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Magic Density M":
+                                        Player_copy["Magic Density"] /= Player_copy["Buff"]["Value"]
+                                    if Player_copy["Buff"]["Type"] == "Speed M":
+                                        Player_copy["Speed"] /= Player_copy["Buff"]["Value"]
+                                    Player_copy["Buff"]["Value"] = potion["Power"]
+                                    Player_copy["Buff"]["Type"] = "Accuracy M"
+                                    Player_copy["Buff"]["Duration"] += 3
+                                    Player_copy["Accuracy"] *= Player_copy["Buff"]["Value"]
+                                    Player_copy["Accuracy"] = round(Player_copy["Accuracy"])
+                                    
+                                inventory["Potions"].remove(potion)
+                            else:
+                                print("\n You have no items to use \n")
+
+                Player["Attack"] = max(round(Player["Attack"]),1)
+                Player["Defense"] = max(round(Player["Defense"]),1)
+                Player["Health"] = round(Player["Health"])
+                Player["Stamina"] = max(round(Player["Stamina"]),1)
+                Player["Speed"] = max(round(Player["Speed"]),1)
+                Player["Accuracy"] = max(round(Player["Accuracy"]),1)
+                Player["Critical Chance"] = max(round(Player["Critical Chance"]),1)
+                Player["Magic Density"] = max(round(Player["Magic Density"]),1)
+                Player["Magic Damage"] = max(round(Player["Magic Damage"]),1)
+                Player["Critical Damage"] = max(round(Player["Critical Damage"]),1)
+                Player["Evasion"] = max(round(Player["Evasion"]),1)
+                Player["Mana"] = round(Player["Mana"])
+
+                stop = input("\n\nPress enter to continue\n")
+
+                return Player,Player_copy, Boss,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
