@@ -9,6 +9,7 @@ import copy
 import builtins
 import os
 import msvcrt
+from gamalgo import gamalgo  
 tw = TW(delay=0.02, jitter=True)
 leave = False
 skill_points = 100
@@ -395,6 +396,7 @@ while leave == False:
 
     menu = ["Adventure", "Character", "Facilities", "System"]
     while True:
+        gamalgo.Clear()
         print("\n\n\n---------------------------------------------")
         print()
         print("Menu".center(45))
@@ -777,7 +779,7 @@ while leave == False:
         index = 0
         menu = ["Climb The Tower", "Arena", "Quests"]
         while True:
-
+            gamalgo.Clear()
             print("\n\n\n")
 
             print("-" * 45)
@@ -874,6 +876,7 @@ while leave == False:
     
             menu = ["Choose Specific Quest Category", "Show All"]
             while True:
+                gamalgo.Clear()
                 print("\n\n\n")
                 print("-" * 45)
 
@@ -973,6 +976,7 @@ while leave == False:
                 index = 0
                 menu = ["Enemies Killed", "Training","Battles Fought","Battles Won","Battles Lost","Damageless battles Won","Bosses Killed","Gold Earned","Gold Spent","Health Healed"]
                 while True:
+                    gamalgo.Clear()
                     print("\n\n\n")
                     print("---------------------------------------------")
                     for i, item in enumerate(menu):
@@ -1295,6 +1299,7 @@ while leave == False:
         index = 0
         menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
         while True:
+            gamalgo.Clear()
             print("\n\n\n")
             print("---------------------------------------------")
             for i, item in enumerate(menu):
@@ -2255,7 +2260,7 @@ while leave == False:
             index = 0
 
             while True:
-
+                gamalgo.Clear()
                 skills = [
                     ("lightweight", "Training", "Lightweight"),
                     ("apprenticeship", "Smithing", "Apprenticeship"),
@@ -2289,7 +2294,7 @@ while leave == False:
                 index = min(index, len(skills) - 1)
 
                 while True:
-
+                    gamalgo.Clear()
                     selected_skill = skills[index]
 
                     print("\nSkill Points:", skill_points)
@@ -2492,6 +2497,7 @@ while leave == False:
     
             menu = ["Search For A Specific Move", "Show All"]
             while True:
+                gamalgo.Clear()
                 print("\n\n\n")
                 print("-" * 45)
 
@@ -2649,6 +2655,7 @@ while leave == False:
                 Selected = 0
 
                 while True:
+                    gamalgo.Clear()
                     print("\nChoose one of the following:\n")
 
                     for i, skill in enumerate(Available_Skills):
@@ -2789,6 +2796,7 @@ while leave == False:
                 index = 0
 
                 while True:
+                    gamalgo.Clear()
                     print("\n\n")
                     print("-" * 45)
 
@@ -2835,7 +2843,7 @@ while leave == False:
     elif Choice in ["system","s","4"]:
         menu = ["Save", "Load", "Exit", "Set Name","Statistics","Text Speed"]
         while True:
-
+            gamalgo.Clear()
             for i, item in enumerate(menu):
                 if i == index:
                     print(f" >                {item}")
@@ -2918,6 +2926,7 @@ while leave == False:
         ]
 
         while True:
+            gamalgo.Clear()
             print("\n\n\n")
             print("---------------------------------------------------------------")
 
@@ -2953,7 +2962,7 @@ while leave == False:
             index = 0
             menu = ["Melee Moves", "Magic Spells"]
             while True:
-
+                gamalgo.Clear()
                 print("\n\n\n")
 
                 print("-" * 45)
@@ -2985,7 +2994,7 @@ while leave == False:
                 index = 0
                 menu = ["Head","Arms","Legs"]
                 while True:
-
+                    gamalgo.Clear()
                     print("\n\n\n")
 
                     print("-" * 45)
@@ -3030,6 +3039,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3082,6 +3092,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3132,6 +3143,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3171,7 +3183,7 @@ while leave == False:
                 index = 0
                 menu = ["Fire","Water","Lightning","Ground","Nature","Mind","Ice","Wind","Dark","Light","Arcane","Support","Detection"]
                 while True:
-
+                    gamalgo.Clear()
                     print("\n\n\n")
 
                     print("-" * 45)
@@ -3215,6 +3227,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3260,6 +3273,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3305,6 +3319,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3349,6 +3364,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3393,6 +3409,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3437,6 +3454,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3481,6 +3499,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3526,6 +3545,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3575,6 +3595,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3621,6 +3642,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3665,6 +3687,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3709,6 +3732,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -3754,6 +3778,7 @@ while leave == False:
 
                     if menu:
                         while True:
+                            gamalgo.Clear()
                             print("\n\n\n")
                             print("-" * 45)
 
@@ -5023,6 +5048,7 @@ while leave == False:
             print("\n\n Welcome to the market! \n\n Which merchant would you like to visit?\n\n")
             menu = ["Book Merchant", "Gear Merchant"]
             while True:
+                gamalgo.Clear()
                 print("---------------------------------------------")
                 for i, item in enumerate(menu):
                     if i == index:
@@ -5107,6 +5133,7 @@ while leave == False:
                 print("\nWhat type of gear do you want to buy?\n\n1. Helmet\n2. Shoulderwear\n3. Chestplate\n4. Armwear\n5. Legwear\n6. Footwear\n7. Weapon\n8. Offhand\n")
                 menu = ["Helmet", "Shoulderwear","Chestplate","Armwear","Legwear","Footwear","Weapon","Offhand"]
                 while True:
+                    gamalgo.Clear()
                     print("---------------------------------------------")
                     for i, item in enumerate(menu):
                         if i == index:
@@ -5605,6 +5632,7 @@ while leave == False:
             training = ""
 
             while True:
+                gamalgo.Clear()
                 print("\n\n\n")
                 print("---------------------------------------------------------------")
 
@@ -6491,15 +6519,36 @@ while leave == False:
                 print("\n\nThis is Locked\n\n\n\n\n")
         elif Choice in ["thoc","the hall of classes","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
+                index = 0
+                menu = ["Roll a class"]
+                if Player["Class"] != "None":
+                    menu.extend(("Class Quests","Advance Class","Buy Class Information"))
                 while True:
-                    print("\n What do you want to do?\n\n Press enter to cancel\n\n 1. Roll a Class (Cost: 5 Skill points)\n")
-                    if Player["Class"] != "None":
-                        print(" 2. Class Quests\n\n 3. Advance Class\n\n 4. Buy Class Information (Cost: 100 Gold)\n")
-                    print("\n  * Press enter to return to menu\n")
-                    Option = input("")
-                    Option = Option.lower()
-                    Option = "".join(Option.split())
-                    if Option in ["1","rollaclass","r","rac","roll"] and skill_points >= 5:
+                    gamalgo.Clear()
+                    print("\n\n\n")
+                    print("---------------------------------------------")
+                    for i, item in enumerate(menu):
+                        if i == index:
+                            print(f" >                {item}")
+                        else:
+                            print(f"                  {item}")
+                        print("---------------------------------------------")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        Option = menu[index].lower()
+                        break
+                    elif key == b'\x08':   
+                        break
+                while True:
+                    if Option in ["1","roll a class","r","rac","roll"] and skill_points >= 5:
                         rarity = "Common"
                         print("Common...\n\n")
                         time.sleep(2)
@@ -6537,11 +6586,11 @@ while leave == False:
                         print(f"\n\nYou are now the class of {lottery} \n")
                         time.sleep(1)
                         break
-                    elif Option in ["2","classquests","c","cq","quest","quests"]:
+                    elif Option in ["2","class quests","c","cq","quest","quests"]:
                         break
-                    elif Option in ["3","advanceclass","a","ac","advance","advances"]:
+                    elif Option in ["3","advance class","a","ac","advance","advances"]:
                         break
-                    elif Option in ["4","buyclassinformation","b","bci","buy","buyinformation"] and Player["Gold"] >= 100:
+                    elif Option in ["4","buy class information","b","bci","buy","buyinformation"] and Player["Gold"] >= 100:
                         break
                     elif Option in [""]:
                         break
