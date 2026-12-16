@@ -42,6 +42,7 @@ class Player_Battle:
                         if Weapon_Name != "None"
                         for metal in ("Steel", "Iron", "Copper")
                     )
+                choose_move = ""
                 dead_enemy1 = ""
                 dead_enemy2 = ""
                 dead_enemy3 = ""
@@ -91,6 +92,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
                                 break
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
                             continue
@@ -154,11 +157,16 @@ class Player_Battle:
                                     elif key == b'\r':
                                         target = enemy_menu[index]["obj"]
                                         break
-
-                            print("Choose what move to use.")
-                            skill_choice = input("")
-                            skill_choice = skill_choice.lower()
-                            skill_choice = "".join(skill_choice.split())
+                                    elif key == b'\x08':   
+                                        choose_move = "NO"
+                                        break
+                            if choose_move != "NO":
+                                print("Choose what move to use.")
+                                skill_choice = input("")
+                                skill_choice = skill_choice.lower()
+                                skill_choice = "".join(skill_choice.split())
+                            else:
+                                skill_choice = ""
                             
                             if (skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list):
                                 while True:
@@ -2259,6 +2267,7 @@ class Player_Battle:
                         if Weapon_Name != "None"
                         for metal in ("Steel", "Iron", "Copper")
                     )
+                choose_move = ""
                 dead_enemy1 = ""
                 dead_enemy2 = ""
                 if place == "Poison Swamp Chamber":
@@ -2303,6 +2312,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                break
+                            elif key == b'\x08':   
                                 break
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","p","potions"]:
                             continue
@@ -2363,10 +2374,16 @@ class Player_Battle:
                                     elif key == b'\r':
                                         target = enemy_menu[index]["obj"]
                                         break
-                            print("Choose what move to use.")
-                            skill_choice = input("")
-                            skill_choice = skill_choice.lower()
-                            skill_choice = "".join(skill_choice.split())
+                                    elif key == b'\x08':  
+                                        choose_move = "NO" 
+                                        break
+                            if choose_move != "NO":
+                                print("Choose what move to use.")
+                                skill_choice = input("")
+                                skill_choice = skill_choice.lower()
+                                skill_choice = "".join(skill_choice.split())
+                            else:
+                                skill_choice = ""
                             
                             if skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
@@ -4313,6 +4330,7 @@ class Player_Battle:
                         if Weapon_Name != "None"
                         for metal in ("Steel", "Iron", "Copper")
                     )
+                choose_move = ""
                 dead_enemy1 = ""
                 if place == "Poison Swamp Chamber":
                     Game["Current Effect"]["Type"] = "Poison"
@@ -6151,6 +6169,7 @@ class Player_Battle:
                         if Weapon_Name != "None"
                         for metal in ("Steel", "Iron", "Copper")
                     )
+                choose_move = ""
                 dead_boss = ""
                 if place == "Poison Swamp Chamber":
                     Game["Current Effect"]["Type"] = "Poison"
