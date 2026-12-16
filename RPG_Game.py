@@ -2841,9 +2841,12 @@ while leave == False:
                 
         
     elif Choice in ["system","s","4"]:
+        index = 0
         menu = ["Save", "Load", "Exit", "Set Name","Statistics","Text Speed"]
         while True:
             gamalgo.Clear()
+            print("\n\n\n")
+            print("---------------------------------------------")
             for i, item in enumerate(menu):
                 if i == index:
                     print(f" >                {item}")
@@ -2862,10 +2865,9 @@ while leave == False:
             elif key == b'\r':
                 Choice = menu[index].lower()
                 break
-        print("\n---------------------------------------------\n""                  Save\n""---------------------------------------------\n""                  Load\n---------------------------------------------\n                  Exit\n---------------------------------------------\n                  Set Name\n---------------------------------------------\n                  Statistics\n---------------------------------------------\n                  Text Speed\n---------------------------------------------\n\n")
-        Choice = input("")
-        Choice = Choice.lower()
-        Choice = "".join(Choice.split())
+            elif key == b'\x08':   
+                break
+
                 
         if Choice in ["save","s","1"]:
 
