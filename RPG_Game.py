@@ -2884,7 +2884,7 @@ while leave == False:
         elif Choice in ["exit","e","3"]:
             save_game(Say)
             exit()
-        elif Choice in ["setname","sn","4"]:
+        elif Choice in ["set name","sn","4"]:
             print("\n\nChoose your name.\n")
             name = input("")
             print(f"{name} is entered\n\n")
@@ -2902,11 +2902,34 @@ while leave == False:
             print(f"Potions Brewed",Statistics["Potions Brewed"])
             stop = input("\n\nPress enter to continue\n")
 
-        elif Choice in ["textspeed","6","ts","text","speed","t"]:
-            print("\nChoose what speed you want the text to move at:\n\n1. Instantaneous\n\n2. Typewriting")
-            Choice = input("")
-            Choice = Choice.lower()
-            Choice = "".join(Choice.split())
+        elif Choice in ["text speed","6","ts","text","speed","t"]:
+            index = 0
+            menu = ["Instantaneous", "Typewriting"]
+            while True:
+                gamalgo.Clear()
+                print("\n\n\n")
+                print("---------------------------------------------")
+                for i, item in enumerate(menu):
+                    if i == index:
+                        print(f" >                {item}")
+                    else:
+                        print(f"                  {item}")
+                    print("---------------------------------------------")
+
+                key = msvcrt.getch()
+
+                if key == b'\xe0':          
+                    key2 = msvcrt.getch()
+                    if key2 == b'H':        
+                        index = (index - 1) % len(menu)
+                    elif key2 == b'P':      
+                        index = (index + 1) % len(menu)
+                elif key == b'\r':
+                    Choice = menu[index].lower()
+                    break
+                elif key == b'\x08':   
+                    break
+
             if Choice in ["instantaneous","i","1"]:
                 typewriter = False
             if Choice in ["typewriting","t","2"]:
