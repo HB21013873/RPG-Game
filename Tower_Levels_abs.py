@@ -26,7 +26,7 @@ def print(*args, sep=" ", end="\n"):
     else:
         builtins.print(*args, sep=sep, end=end)
 class Tower:
-    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses):
+    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses,Typewriting_Style):
         global typewriter
         typewriter = typewriters
         b = random.randint(1,3)

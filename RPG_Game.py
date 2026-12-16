@@ -63,6 +63,7 @@ Quests = {"Novice Slayer":"(Incomplete)","Veteran Slayer":"(Incomplete)","Legend
 Titles = []
 index = 0
 Choice = "None"
+Typewriting_Style = False
 
 
 def save_game(Say):
@@ -393,7 +394,7 @@ while leave == False:
             "Wizard":{"XP":20,"Max Health":random.randint(75,90),"Health":80,"Attack":random.randint(11,15),"Defense":random.randint(8,10),"Speed":random.randint(8,10),"Magic Density":random.randint(10,11),"Magic Damage":random.randint(8,10),"Level":1,"Stamina":random.randint(400,500),"Critical Chance":random.randint(4,5),"Critical Damage":random.randint(120,130),"Evasion":random.randint(3,5),"Accuracy":random.randint(80,85),"Mana":random.randint(10,25),"Buff":{"Type":"None","Value":0,"Duration":0},"Drop":["Bones"],"Category":"Undead","Behaviour":"Defender","Spell Caster":False,"Status Effects":{"Status 1":{"Type":"None","Value":0,"Duration":0} ,"Status 2":{"Type":"None","Value":0,"Duration":0},"Status 3":{"Type":"None","Value":0,"Duration":0}},"Type":"Wizard","Ability":"Superior Mind","Attribute":"None","Phase":"Awakening"}
 
     }}
-
+    typewriter = False
     menu = ["Adventure", "Character", "Facilities", "System"]
     while True:
         gamalgo.Clear()
@@ -420,6 +421,8 @@ while leave == False:
                 index = (index + 1) % len(menu)
         elif key == b'\r':
             Choice = menu[index].lower()
+            if Typewriting_Style == True:
+                typewriter = True
             break
 
     if Player["XP Needed"] <= Player["XP"]:
@@ -777,6 +780,7 @@ while leave == False:
 
     if Choice in ["adventure","a","1"]:
         index = 0
+        typewriter = False
         menu = ["Climb The Tower", "Arena", "Quests"]
         while True:
             gamalgo.Clear()
@@ -804,6 +808,8 @@ while leave == False:
                     index = (index + 1) % len(menu)
             elif key == b'\r':
                 Choice = menu[index].lower()
+                if Typewriting_Style == True:
+                    typewriter = True
                 break
             elif key == b'\x08':   
                 break
@@ -828,7 +834,7 @@ while leave == False:
                     print("Not a Number between 1 and 100")
             if Tower_Level_Choice != "":
                 Player_copy = copy.deepcopy(Player)
-                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses)
+                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses,Typewriting_Style)
                 Outcome = result[0]
                 Player["XP"] = result[1]
                 Statistics = result[2]
@@ -873,7 +879,7 @@ while leave == False:
         elif Choice in ["quests","quest","q","3"]:
 
             index = 0
-    
+            typewriter = False
             menu = ["Choose Specific Quest Category", "Show All"]
             while True:
                 gamalgo.Clear()
@@ -901,6 +907,8 @@ while leave == False:
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
                     decide = menu[index].lower()
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
                 elif key == b'\x08':   
                     break
@@ -974,6 +982,7 @@ while leave == False:
                 
             if decide in ["2","choose specific quest category","csqc","c"]:
                 index = 0
+                typewriter = False
                 menu = ["Enemies Killed", "Training","Battles Fought","Battles Won","Battles Lost","Damageless battles Won","Bosses Killed","Gold Earned","Gold Spent","Health Healed"]
                 while True:
                     gamalgo.Clear()
@@ -996,6 +1005,8 @@ while leave == False:
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
                         decide = menu[index].lower()
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
                     elif key == b'\x08':   
                         break
@@ -1297,6 +1308,7 @@ while leave == False:
         
     elif Choice in ["character","2","c"]:
         index = 0
+        typewriter = False
         menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
         while True:
             gamalgo.Clear()
@@ -1319,6 +1331,8 @@ while leave == False:
                     index = (index + 1) % len(menu)
             elif key == b'\r':
                 Choice = menu[index].lower()
+                if Typewriting_Style == True:
+                    typewriter = True
                 break
             elif key == b'\x08':   
                 break
@@ -2258,7 +2272,7 @@ while leave == False:
         elif Choice in ["skill tree","st","skill","tree","2"]:
 
             index = 0
-
+            typewriter = False
             while True:
                 gamalgo.Clear()
                 skills = [
@@ -2368,6 +2382,8 @@ while leave == False:
 
                     elif key == b'\r':
                         Target = selected_skill[0]
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
 
                     elif key == b'\x1b':
@@ -2494,7 +2510,7 @@ while leave == False:
 
         elif Choice in ["combatives","c","3"]:
             index = 0
-    
+            typewriter = False
             menu = ["Search For A Specific Move", "Show All"]
             while True:
                 gamalgo.Clear()
@@ -2522,6 +2538,8 @@ while leave == False:
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
                     method = menu[index].lower()
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
                 elif key == b'\x08':   
                     break
@@ -2621,6 +2639,7 @@ while leave == False:
 
 
         elif Choice in ["5","use skill books","useskillbook","usb","u"]:
+            typewriter = False
             Skill_Names = [
                 "Fireball",
                 "Headbutt",
@@ -2677,6 +2696,8 @@ while leave == False:
 
                     elif Key == b'\r':
                         chosen_normal = Available_Skills[Selected]
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
 
                     elif Key == b'\x1b':
@@ -2786,6 +2807,7 @@ while leave == False:
 
 
         elif Choice in ["6","titles","title","t"]:
+            typewriter = False
             print("\nCurrent Title: ",Player["Title"],"\n\n---------------------------------------------")
 
             if Titles == []:
@@ -2826,6 +2848,8 @@ while leave == False:
 
                     elif key == b'\r':
                         Player["Title"] = menu[index]
+                        if Typewriting_Style == True:
+                            typewriter = True
                         print(f"\n{menu[index]} Equipped\n")
                         break
 
@@ -2842,6 +2866,7 @@ while leave == False:
         
     elif Choice in ["system","s","4"]:
         index = 0
+        typewriter = False
         menu = ["Save", "Load", "Exit", "Set Name","Statistics","Text Speed"]
         while True:
             gamalgo.Clear()
@@ -2864,6 +2889,8 @@ while leave == False:
                     index = (index + 1) % len(menu)
             elif key == b'\r':
                 Choice = menu[index].lower()
+                if Typewriting_Style == True:
+                    typewriter = True
                 break
             elif key == b'\x08':   
                 break
@@ -2904,6 +2931,7 @@ while leave == False:
 
         elif Choice in ["text speed","6","ts","text","speed","t"]:
             index = 0
+            typewriter = False
             menu = ["Instantaneous", "Typewriting"]
             while True:
                 gamalgo.Clear()
@@ -2926,18 +2954,22 @@ while leave == False:
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
                     Choice = menu[index].lower()
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
                 elif key == b'\x08':   
                     break
 
             if Choice in ["instantaneous","i","1"]:
                 typewriter = False
+                Typewriting_Style = True
             if Choice in ["typewriting","t","2"]:
+                Typewriting_Style = True
                 typewriter = True
 
             
     elif Choice in ["facilities","f","fc","3"]:
-
+        typewriter = False
         index = 0
         menu = [
             "Simulation",
@@ -2978,6 +3010,8 @@ while leave == False:
 
             elif key == b'\r':
                 Choice = menu[index].lower()
+                if Typewriting_Style == True:
+                    typewriter = True
                 break
             elif key == b'\x08':   
                 break
@@ -2985,6 +3019,7 @@ while leave == False:
         if Choice in ["simulation","sim","1"]:
             chance = 0
             index = 0
+            typewriter = False
             menu = ["Melee Moves", "Magic Spells"]
             while True:
                 gamalgo.Clear()
@@ -3012,11 +3047,14 @@ while leave == False:
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
                     Choice = menu[index].lower()
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
                 elif key == b'\x08':   
                     break
             if Choice in ["1","melee moves","mm","melee","meleemove"]:
                 index = 0
+                typewriter = False
                 menu = ["Head","Arms","Legs"]
                 while True:
                     gamalgo.Clear()
@@ -3044,6 +3082,8 @@ while leave == False:
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
                         Melee_Choice = menu[index].lower()
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
                     elif key == b'\x08':   
                         break
@@ -3051,6 +3091,7 @@ while leave == False:
 
 
                 if Melee_Choice in ["1","head","heads"]:
+                    typewriter = False
                     Head_Moves = [
                         "Headbutt",
                         "Bite"
@@ -3091,6 +3132,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3099,6 +3142,7 @@ while leave == False:
                         print("You have not learnt any Head Melee Moves.")
 
                 elif Melee_Choice in ["2","arms","arm"]:
+                    typewriter = False
                     Arm_Moves = [
                         "Impulsive Swing",
                         "Jab",
@@ -3144,6 +3188,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3153,6 +3199,7 @@ while leave == False:
 
 
                 elif Melee_Choice in ["3","legs","leg"]:
+                    typewriter = False
                     Leg_Moves = [
                         "Spinning Back Kick",
                         "Axe Kick",
@@ -3195,6 +3242,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                   typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3206,6 +3255,7 @@ while leave == False:
 
             if Choice in ["2","magic spells","ms","magic","spells"]:
                 index = 0
+                typewriter = False
                 menu = ["Fire","Water","Lightning","Ground","Nature","Mind","Ice","Wind","Dark","Light","Arcane","Support","Detection"]
                 while True:
                     gamalgo.Clear()
@@ -3233,6 +3283,8 @@ while leave == False:
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
                         Spell_Choice = menu[index].lower()
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
                     elif key == b'\x08':   
                         break
@@ -3240,6 +3292,7 @@ while leave == False:
 
                 
                 if Spell_Choice in ["1", "fire"]:
+                    typewriter = False
                     Fire_Spells = [
                         "Fireball"
                     ]
@@ -3279,6 +3332,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3286,6 +3341,7 @@ while leave == False:
                     else:
                         print("You have not learnt any Fire spells.")
                 elif Spell_Choice in ["12","support"]:
+                    typewriter = False
                     Support_Spells = [
                         "Heal"
                     ]
@@ -3325,6 +3381,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3332,6 +3390,7 @@ while leave == False:
                     else:
                         print("You have not learnt any Support spells.")
                 elif Spell_Choice in ["13","detection"]:
+                    typewriter = False
                     Detection_Spells = [
                         "Analyse"
                     ]
@@ -3371,12 +3430,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Detection spells.")
                 elif Spell_Choice in ["7","ice"]:
+                    typewriter = False
                     Ice_Spells = [
                         "Ice Shard"
                     ]
@@ -3416,12 +3478,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Ice spells.")
                 elif Spell_Choice in ["3","lightning"]:
+                    typewriter = False
                     Lightning_Spells = [
                         "Shock"
                     ]
@@ -3461,12 +3526,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Lightning spells.")
                 elif Spell_Choice in ["10","light"]:
+                    typewriter = False
                     Light_Spells = [
                         "Purify"
                     ]
@@ -3506,12 +3574,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Light spells.")
                 elif Spell_Choice in ["water","2"]:
+                    typewriter = False
                     Water_Spells = [
                         "River Fist"
                     ]
@@ -3551,12 +3622,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Water spells.")
                 elif Spell_Choice in ["4","ground"]:
+                    typewriter = False
                     Ground_Spells = [
                         "Mud Shot",
                         "Tremor"
@@ -3597,6 +3671,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3605,6 +3681,7 @@ while leave == False:
 
 
                 elif Spell_Choice in ["9","dark"]:
+                    typewriter = False
                     Dark_Spells = [
                         "Life Drain",
                         "Corrupting Touch",
@@ -3647,6 +3724,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3655,6 +3734,7 @@ while leave == False:
 
 
                 elif Spell_Choice in ["6","mind"]:
+                    typewriter = False
                     Mind_Spells = [
                         "Domination"
                     ]
@@ -3694,12 +3774,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Mind spells.")
                 elif Spell_Choice in ["8","wind"]:
+                    typewriter = False
                     Wind_Spells = [
                         "Stone Slipstream"
                     ]
@@ -3739,12 +3822,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Wind spells.")
                 elif Spell_Choice in ["5","nature"]:
+                    typewriter = False
                     Nature_Spells = [
                         "Grappling Vines"
                     ]
@@ -3784,12 +3870,15 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Nature spells.")
                 elif Spell_Choice in ["11","arcane"]:
+                    typewriter = False
                     Arcane_Spells = [
                         "Mana Blast",
                         "Empower"
@@ -3830,6 +3919,8 @@ while leave == False:
 
                             elif key == b'\r':
                                 Choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -5072,6 +5163,7 @@ while leave == False:
         elif Choice in ["market","m","2"]:
             print("\n\n Welcome to the market! \n\n Which merchant would you like to visit?\n\n")
             menu = ["Book Merchant", "Gear Merchant"]
+            typewriter = False
             while True:
                 gamalgo.Clear()
                 print("---------------------------------------------")
@@ -5093,6 +5185,8 @@ while leave == False:
                         index = (index + 1) % len(menu)
                 elif key == b'\r':
                     option = menu[index].lower()
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
                 elif key == b'\x08':   
                     break
@@ -5153,498 +5247,193 @@ while leave == False:
                 else:
                     print("\n\nOk\n")
 
-            if option in ["gear merchant","2","gm","g"]:
+
+
+        if option in ["gear merchant","2","gm","g"]:
+            typewriter = False
+            index = 0
+
+            menu = ["Helmet", "Shoulderwear", "Chestplate", "Armwear", "Legwear", "Footwear", "Weapon", "Offhand"]
+
+            while True:
+                gamalgo.Clear()
+                print("---------------------------------------------")
+
+                for i, item in enumerate(menu):
+                    if i == index:
+                        print(f" >                {item}")
+                    else:
+                        print(f"                  {item}")
+
+                    print("---------------------------------------------")
+
+                print("\n\n\n")
+
+                key = msvcrt.getch()
+
+                if key == b'\xe0':
+                    key2 = msvcrt.getch()
+
+                    if key2 == b'H':
+                        index = (index - 1) % len(menu)
+
+                    elif key2 == b'P':
+                        index = (index + 1) % len(menu)
+
+                elif key == b'\r':
+                    selected_category = menu[index].lower()
+
+                    if Typewriting_Style == True:
+                        typewriter = True
+
+                    break
+
+                elif key == b'\x08':
+                    selected_category = ""
+                    break
+
+            if selected_category != "":
+
+                gear_options = {
+                    "helmet": [
+                        ("Copper Helmet", 50),
+                        ("Bronze Helmet", 100),
+                        ("Iron Helmet", 175)
+                    ],
+
+                    "shoulderwear": [
+                        ("Copper Shoulder Guards", 50),
+                        ("Bronze Shoulder Guards", 100),
+                        ("Iron Shoulder Guards", 175)
+                    ],
+
+                    "chestplate": [
+                        ("Copper Chestplate", 50),
+                        ("Bronze Chestplate", 100),
+                        ("Iron Chestplate", 175)
+                    ],
+
+                    "armwear": [
+                        ("Copper Gardbrace", 50),
+                        ("Bronze Gardbrace", 100),
+                        ("Iron Gardbrace", 175)
+                    ],
+
+                    "legwear": [
+                        ("Copper Greaves", 50),
+                        ("Bronze Greaves", 100),
+                        ("Iron Greaves", 175)
+                    ],
+
+                    "footwear": [
+                        ("Copper Boots", 50),
+                        ("Bronze Boots", 100),
+                        ("Iron Boots", 175)
+                    ],
+
+                    "weapon": [
+                        ("Copper Dagger", 50),
+                        ("Copper Sword", 50),
+                        ("Copper Greatsword", 50),
+                        ("Copper Spear", 50),
+                        ("Copper Mace", 50),
+                        ("Copper Bow", 50),
+                        ("Copper Axe", 50),
+                        ("Crude Staff", 50),
+                        ("Twig Wand", 50),
+
+                        ("Bronze Dagger", 100),
+                        ("Bronze Sword", 100),
+                        ("Bronze Greatsword", 100),
+                        ("Bronze Spear", 100),
+                        ("Bronze Mace", 100),
+                        ("Bronze Bow", 100),
+                        ("Bronze Axe", 100),
+                        ("Carved Staff", 100),
+                        ("Carved Wand", 100),
+
+                        ("Iron Dagger", 175),
+                        ("Iron Sword", 175),
+                        ("Iron Greatsword", 175),
+                        ("Iron Spear", 175),
+                        ("Iron Mace", 175),
+                        ("Iron Bow", 175),
+                        ("Iron Axe", 175),
+                        ("Runed Staff", 175),
+                        ("Crystal Wand", 175)
+                    ],
+
+                    "offhand": [
+                        ("Copper Shield", 50),
+                        ("Bronze Shield", 100),
+                        ("Iron Shield", 175)
+                    ]
+                }
+
                 found = False
-                print("\nWhat type of gear do you want to buy?\n\n1. Helmet\n2. Shoulderwear\n3. Chestplate\n4. Armwear\n5. Legwear\n6. Footwear\n7. Weapon\n8. Offhand\n")
-                menu = ["Helmet", "Shoulderwear","Chestplate","Armwear","Legwear","Footwear","Weapon","Offhand"]
+                available_gear = []
+
+                for gear, price in gear_options[selected_category]:
+                    if gear not in inventory["Gear"] and Player["Gold"] >= price:
+                        available_gear.append((gear, price))
+                        found = True
+
+                if not found:
+                    print(f"No {selected_category} you can afford")
+                    continue
+
+                gear_index = 0
+                gear_choice = ""
+
                 while True:
                     gamalgo.Clear()
+
                     print("---------------------------------------------")
-                    for i, item in enumerate(menu):
-                        if i == index:
-                            print(f" >                {item}")
+
+                    for i, item in enumerate(available_gear):
+                        display = f"{item[0]} ({item[1]} Gold)"
+
+                        if i == gear_index:
+                            print(f" >                {display}")
                         else:
-                            print(f"                  {item}")
+                            print(f"                  {display}")
+
                         print("---------------------------------------------")
+
                     print("\n\n\n")
 
                     key = msvcrt.getch()
 
-                    if key == b'\xe0':          
+                    if key == b'\xe0':
                         key2 = msvcrt.getch()
-                        if key2 == b'H':        
-                            index = (index - 1) % len(menu)
-                        elif key2 == b'P':      
-                            index = (index + 1) % len(menu)
-                    elif key == b'\r':
-                        the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = menu[index].lower()
-                        break
-                    elif key == b'\x08':   
-                        break
-                        the_choice_made_by_the_user_in_response_to_being_asked_a_prompt = ""
 
-                
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["1","helmet","h"]:
-                    print("What helmet would you like to buy?\n\n")
-                    if "Copper Helmet" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Helmet (50 Gold)")
-                        found = True
-                    if "Bronze Helmet" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Helmet (100 Gold)")
-                        found = True
-                    if "Iron Helmet" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Helmet (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No helmet you can afford")
-                        continue
-                    helmet_choice = input("")
-                    helmet_choice = helmet_choice.lower()
-                    helmet_choice = "".join(helmet_choice.split())
-                    if (helmet_choice in ["copperhelmet","copper"] and "Copper Helmet" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Helmet")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if (helmet_choice in ["bronzehelmet","bronze"] and "Bronze Helmet" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Helmet")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (helmet_choice in ["ironhelmet","iron"] and "Iron Helmet" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Helmet")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["2","shoulderwear","s"]:
-                    print("What Shoulderwear would you like to buy?\n\n")
-                    if "Copper Shoulder Guards" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Shoulder Guards (50 Gold)")
-                        found = True
-                    if "Bronze Shoulder Guards" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Shoulder Guards (100 Gold)")
-                        found = True
-                    if "Iron Shoulder Guards" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Shoulder Guards (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No shoulderwear you can afford")
-                        continue
-                    shoulderwear_choice = input("")
-                    shoulderwear_choice = shoulderwear_choice.lower()
-                    shoulderwear_choice = "".join(shoulderwear_choice.split())
-                    if (shoulderwear_choice in ["coppershoulderguards","copper"] and "Copper Shoulder Guards" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Shoulder Guards")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if (shoulderwear_choice in ["bronzeshoulderguards","copper"] and "Bronze Shoulder Guards" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Shoulder Guards")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (shoulderwear_choice in ["ironshoulderguards","iron"] and "Iron Shoulder Guards" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Shoulder Guards")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["3","chestplate","c"]:
-                    print("What Chestplate would you like to buy?\n\n")
-                    if "Copper Chestplate" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Chestplate (50 Gold)")
-                        found = True
-                    if "Bronze Chestplate" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Chestplate (100 Gold)")
-                        found = True
-                    if "Iron Chestplate" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Chestplate (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No chestplate you can afford")
-                        continue
-                    chestplate_choice = input("")
-                    chestplate_choice = chestplate_choice.lower()
-                    chestplate_choice = "".join(chestplate_choice.split())
-                    if (chestplate_choice in ["copperchestplate","copper"] and "Copper Chestplate" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Chestplate")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if (chestplate_choice in ["bronzechestplate","copper"] and "Bronze Chestplate" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Chestplate")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (chestplate_choice in ["ironchestplate","iron"] and "Iron Chestplate" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Chestplate")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["4","armwear","a"]:
-                    print("What Armwear would you like to buy?\n\n")
-                    if "Copper Gardbrace" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Gardbrace (50 Gold)")
-                        found = True
-                    if "Bronze Gardbrace" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Gardbrace (100 Gold)")
-                        found = True
-                    if "Iron Gardbrace" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Gardbrace (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No armwear you can afford")
-                        continue
-                    armwear_choice = input("")
-                    armwear_choice = armwear_choice.lower()
-                    armwear_choice = "".join(armwear_choice.split())
-                    if armwear_choice in (["coppergardbrace","copper"] and "Copper Gardbrace" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Gardbrace")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if armwear_choice in (["bronzegardbrace","bronze"] and "Bronze Gardbrace" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Gardbrace")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (armwear_choice in ["irongardbrace","iron"] and "Iron Gardbrace" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Gardbrace")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["5","legwear","l"]:
-                    print("What Legwear would you like to buy?\n\n")
-                    if "Copper Greaves" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Greaves (50 Gold)")
-                        found = True
-                    if "Bronze Greaves" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Greaves (100 Gold)")
-                        found = True
-                    if "Iron Greaves" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Greaves (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No legwear you can afford")
-                        continue
-                    legwear_choice = input("")
-                    legwear_choice = legwear_choice.lower()
-                    legwear_choice = "".join(legwear_choice.split())
-                    if legwear_choice in (["coppergreaves","copper"] and "Copper Greaves" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Greaves")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if legwear_choice in (["bronzegreaves","bronze"] and "Bronze Greaves" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Greaves")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (legwear_choice in ["irongreaves","iron"] and "Iron Greaves" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Greaves")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["6","footwear","b"]:
-                    print("What Footwear would you like to buy?\n\n")
-                    if "Copper Boots" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Boots (50 Gold)")
-                        found = True
-                    if "Bronze Boots" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Boots (100 Gold)")
-                        found = True
-                    if "Iron Boots" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Boots (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No footwear you can afford")
-                        continue
-                    footwear_choice = input("")
-                    footwear_choice = footwear_choice.lower()
-                    footwear_choice = "".join(footwear_choice.split())
-                    if footwear_choice in (["copperboots","copper"] and "Copper Boots" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Boots")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if footwear_choice in (["bronzeboots","bronze"] and "Bronze Boots" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Boots")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (footwear_choice in ["ironboots","iron"] and "Iron Boots" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Boots")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["7","weapon","w"]:
-                    print("What weapon would you like to buy?\n\n")
-                    if "Copper Dagger" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Dagger (50 Gold)")
-                        found = True
-                    if "Copper Sword" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Sword (50 Gold)")
-                        found = True
-                    if "Copper Greatsword" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Greatsword (50 Gold)")
-                        found = True
-                    if "Copper Spear" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Spear (50 Gold)")
-                        found = True
-                    if "Copper Mace" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Mace (50 Gold)")
-                        found = True
-                    if "Copper Bow" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Bow (50 Gold)")
-                        found = True
-                    if "Copper Axe" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Axe (50 Gold)")
-                        found = True
-                    if "Crude Staff" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Crude Staff (100 Gold)")
-                        found = True
-                    if "Twig Wand" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Twig Wand (100 Gold)")
-                        found = True
-                    if "Bronze Dagger" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Bronze Dagger (100 Gold)")
-                        found = True
-                    if "Bronze Sword" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Sword")
-                        found = True
-                    if "Bronze Greatsword" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Greatsword (100 Gold)")
-                        found = True
-                    if "Bronze Spear" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Spear (100 Gold)")
-                        found = True
-                    if "Bronze Mace" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Mace (100 Gold)")
-                        found = True
-                    if "Bronze Bow" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Bow (100 Gold)")
-                        found = True
-                    if "Bronze Axe" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Axe (100 Gold)")
-                        found = True
-                    if "Carved Staff" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Carved Staff (100 Gold)")
-                        found = True
-                    if "Carved Wand" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Carved Wand (100 Gold)")
-                        found = True
-                    if "Iron Dagger" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Iron Dagger (100 Gold)")
-                        found = True
-                    if "Iron Sword" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Sword")
-                        found = True
-                    if "Iron Greatsword" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Greatsword (100 Gold)")
-                        found = True
-                    if "Iron Spear" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Spear (100 Gold)")
-                        found = True
-                    if "Iron Mace" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Mace (100 Gold)")
-                        found = True
-                    if "Iron Bow" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Bow (100 Gold)")
-                        found = True
-                    if "Iron Axe" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Iron Axe (100 Gold)")
-                        found = True
-                    if "Runed Staff" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Runed Staff (100 Gold)")
-                        found = True
-                    if "Crystal Wand" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Crystal Wand (100 Gold)")
-                        found = True
-                    if not found:
-                        print("\n\n No weapon you can afford")
-                        continue
-                    weapon_choice = input("")
-                    weapon_choice = weapon_choice.lower()
-                    weapon_choice = "".join(weapon_choice.split())
-                    if (weapon_choice in ["copperdagger"] and "Copper Dagger" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Dagger")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["coppersword"] and "Copper Sword" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Sword")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["coppergreatsword"] and "Copper Greatsword" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Greatsword")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["copperspear"] and "Copper Spear" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Spear")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["coppermace"] and "Copper Mace" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Mace")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["copperbow"] and "Copper Bow" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Bow")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["copperaxe"] and "Copper Axe" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Axe")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["crudestaff"] and "Crude Staff" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Crude Staff")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["twigwand"] and "Twig Wand" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Twig Wand")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzedagger"] and "Bronze Dagger" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Dagger")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzesword"] and "Bronze Sword" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Sword")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzegreatsword"] and "Bronze Greatsword" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Greatsword")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzespear"] and "Bronze Spear" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Spear")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzemace"] and "Bronze Mace" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Mace")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzebow"] and "Bronze Bow" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Bow")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["bronzeaxe"] and "Bronze Axe" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Axe")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["carvedstaff"] and "Carved Staff" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Carved Staff")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["carvedwand"] and "Carved Wand" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Carved Wand")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["irondagger"] and "Iron Dagger" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Dagger")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["ironsword"] and "Iron Sword" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Sword")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["irongreatsword"] and "Iron Greatsword" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Greatsword")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["ironspear"] and "Iron Spear" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Spear")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["ironmace"] and "Iron Mace" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Mace")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["ironbow"] and "Iron Bow" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Bow")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["ironaxe"] and "Iron Axe" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Axe")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["runedstaff"] and "Runed Staff" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Runed Staff")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    elif (weapon_choice in ["crystalwand"] and "Crystal Wand" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Crystal Wand")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
-                    else:
-                        print("Cannot Purchase")
-                        
-                if the_choice_made_by_the_user_in_response_to_being_asked_a_prompt in ["8","offhand","o"]:
-                    print("What Offhand item would you like to buy?\n\n")
-                    if "Copper Dagger" not in inventory["Gear"] and Player["Gold"] >= 50:
-                        print(" Copper Shield (50 Gold)")
-                        found = True
-                    if "Bronze Dagger" not in inventory["Gear"] and Player["Gold"] >= 100:
-                        print(" Bronze Shield (100 Gold)")
-                        found = True
-                    if "Iron Dagger" not in inventory["Gear"] and Player["Gold"] >= 175:
-                        print(" Iron Shield (175 Gold)")
-                        found = True
-                    if not found:
-                        print("No offhand item you can afford")
-                        continue
-                    offhand_choice = input("")
-                    offhand_choice = offhand_choice.lower()
-                    offhand_choice = "".join(offhand_choice.split())
-                    if (offhand_choice in ["coppershield","copper"] and "Copper Shield" not in inventory["Gear"]) and Player["Gold"] >= 50:
-                        inventory["Gear"].append("Copper Shield")
-                        Player["Gold"] -= 50
-                        Statistics["Gold Spent"] += 50
-                        print("Gear Purchased")
-                    if (offhand_choice in ["bronzeshield","bronze"] and "Bronze Shield" not in inventory["Gear"]) and Player["Gold"] >= 100:
-                        inventory["Gear"].append("Bronze Shield")
-                        Player["Gold"] -= 100
-                        Statistics["Gold Spent"] += 100
-                        print("Gear Purchased")
-                    if (offhand_choice in ["ironshield","iron"] and "Iron Shield" not in inventory["Gear"]) and Player["Gold"] >= 175:
-                        inventory["Gear"].append("Iron Shield")
-                        Player["Gold"] -= 175
-                        Statistics["Gold Spent"] += 175
-                        print("Gear Purchased")
+                        if key2 == b'H':
+                            gear_index = (gear_index - 1) % len(available_gear)
+
+                        elif key2 == b'P':
+                            gear_index = (gear_index + 1) % len(available_gear)
+
+                    elif key == b'\r':
+                        gear_choice = available_gear[gear_index][0]
+                        break
+
+                    elif key == b'\x08':
+                        break
+
+                if gear_choice != "":
+                    for gear, price in available_gear:
+                        if gear == gear_choice:
+                            inventory["Gear"].append(gear)
+                            Player["Gold"] -= price
+                            Statistics["Gold Spent"] += price
+                            print("Gear Purchased")
+                            break
+
+
 
         elif Choice in ["training","t","5"]:
             index = 0
-
+            typewriter = False
             menu = [
                 ("Sword Swing", "Sword Swing", "swordswing"),
                 ("Run", "Running", "run"),
@@ -5684,6 +5473,8 @@ while leave == False:
 
                 elif key == b'\r':
                     training = menu[index][2]
+                    if Typewriting_Style == True:
+                        typewriter = True
                     break
 
                 elif key == b'\x08':
@@ -6545,6 +6336,7 @@ while leave == False:
         elif Choice in ["thoc","the hall of classes","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
                 index = 0
+                typewriter = False
                 menu = ["Roll a class"]
                 if Player["Class"] != "None":
                     menu.extend(("Class Quests","Advance Class","Buy Class Information"))
@@ -6569,6 +6361,8 @@ while leave == False:
                             index = (index + 1) % len(menu)
                     elif key == b'\r':
                         Option = menu[index].lower()
+                        if Typewriting_Style == True:
+                            typewriter = True
                         break
                     elif key == b'\x08':   
                         break
