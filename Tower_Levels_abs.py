@@ -15,20 +15,33 @@ from gamalgo import gamalgo
 from Bosses import Bosses as B
 import shutil
 import textwrap
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+fade = False
+tw = TW(delay=Text_Speed, jitter=True)
 Player_Battle = PB.Overall_Player_Battle()
 typewriter = True
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
 class Tower:
-    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses,Typewriting_Style):
-        global typewriter
+    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade):
+        global typewriter,tw
         typewriter = typewriters
+        tw = TW(delay=Text_Speed, jitter=True)
         b = random.randint(1,3)
         Battle_End = False
         battle_choice = ""
@@ -381,7 +394,7 @@ class Tower:
                 Player_copy["Buff"]["Type"] = "None"
                 
             return Player_copy,n,Game
-        def Enemy1_Battle(Enemy,Enemy1,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Enemy1_Skip,Player_Skip,b,typewriters,**kwargs):
+        def Enemy1_Battle(Enemy,Enemy1,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Enemy1_Skip,Player_Skip,b,typewriters,Text_Speed,fade,**kwargs):
 
             Enemy2 = kwargs.get("Enemy2",None)
             Enemy3 = kwargs.get("Enemy3",None)
@@ -396,7 +409,7 @@ class Tower:
                           
 
             if Enemy1_Skip == False and (Enemy1["Status Effects"]["Status 1"]["Type"] != "Freeze" and Enemy1["Status Effects"]["Status 2"]["Type"] != "Freeze" and Enemy1["Status Effects"]["Status 3"]["Type"] != "Freeze"):
-                Enemy1,Enemy2,Enemy3,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy1_Battle(Enemy,Enemy1,b,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Enemy2=Enemy2,Enemy3=Enemy3)
+                Enemy1,Enemy2,Enemy3,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy1_Battle(Enemy,Enemy1,b,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Text_Speed,fade,Enemy2=Enemy2,Enemy3=Enemy3)
                 if Move == "Blood Frenzy":
                     Enemy1["Health"] = 0
                 
@@ -409,7 +422,7 @@ class Tower:
              stop = input("\n\nPress enter to continue\n")
 
             return  Enemy1,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Enemy1_Skip,Player_Skip,b,Enemy2,Enemy3
-        def Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,**kwargs):
+        def Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,Text_Speed,fade,**kwargs):
 
             Enemy1 = kwargs.get("Enemy1",None)
             Enemy3 = kwargs.get("Enemy3",None)
@@ -422,7 +435,7 @@ class Tower:
                 Defense2_Stopper = False
 
             if Enemy2_Skip == False and (Enemy2["Status Effects"]["Status 1"]["Type"] != "Freeze" and Enemy2["Status Effects"]["Status 2"]["Type"] != "Freeze" and Enemy2["Status Effects"]["Status 3"]["Type"] != "Freeze"):
-                Enemy1,Enemy2,Enemy3,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy2_Battle(Enemy,Enemy2,b,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Enemy1=Enemy1,Enemy3=Enemy3)
+                Enemy1,Enemy2,Enemy3,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy2_Battle(Enemy,Enemy2,b,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Text_Speed,fade,Enemy1=Enemy1,Enemy3=Enemy3)
                 if Move == "Blood Frenzy":
                     Enemy2["Health"] = 0
             else:
@@ -434,7 +447,7 @@ class Tower:
                 stop = input("\n\nPress enter to continue\n")
 
             return  Enemy2,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Enemy2_Skip,Player_Skip,b,Enemy1,Enemy3
-        def Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,**kwargs):
+        def Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,Text_Speed,fade,**kwargs):
 
             Enemy1 = kwargs.get("Enemy1",None)
             Enemy2 = kwargs.get("Enemy2",None)
@@ -448,7 +461,7 @@ class Tower:
                 Defense3_Stopper = False
 
             if Enemy3_Skip == False and (Enemy3["Status Effects"]["Status 1"]["Type"] != "Freeze" and Enemy3["Status Effects"]["Status 2"]["Type"] != "Freeze" and Enemy3["Status Effects"]["Status 3"]["Type"] != "Freeze"):
-                Enemy1,Enemy2,Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy3_Battle(Enemy,Enemy3,b,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Enemy1=Enemy1,Enemy2=Enemy2)
+                Enemy1,Enemy2,Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Player_Skip,Move,b = E_Battle.Enemy3_Battle(Enemy,Enemy3,b,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Player_Skip,typewriter,Text_Speed,fade,Enemy1=Enemy1,Enemy2=Enemy2)
                 if Move == "Blood Frenzy":
                     Enemy3["Health"] = 0
             else:
@@ -461,10 +474,10 @@ class Tower:
 
             return  Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2
 
-        def The_Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,b,typewriter):
+        def The_Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,b,typewriter,Text_Speed,fade):
 
             if Player_Skip == False and (Boss["Status Effects"]["Status 1"]["Type"] != "Freeze" and Boss["Status Effects"]["Status 2"]["Type"] != "Freeze" and Boss["Status Effects"]["Status 3"]["Type"] != "Freeze"):
-                Boss,Player_copy,Turn_Time,Player_Skip = E_Battle.Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,typewriter)
+                Boss,Player_copy,Turn_Time,Player_Skip = E_Battle.Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,typewriter,Text_Speed,fade)
 
             else:
                 print(Boss["Type"]," is incapacitated!")
@@ -1198,11 +1211,11 @@ class Tower:
                                 Turn_Time = round(Turn_Time,2)
                                 print(f"\n{Turn_Time}s remaining\n")
                                 if b >= 3:
-                                    Player,Player_copy, Enemy1, Enemy2, Enemy3,n, place, player_shadows,x,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player3_Battle(Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type)
+                                    Player,Player_copy, Enemy1, Enemy2, Enemy3,n, place, player_shadows,x,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player3_Battle(Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                                 elif b >= 2:
-                                    Player,Player_copy, Enemy1, Enemy2,n, place,player_shadows,x,Enemy1_Skip,Enemy2_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player2_Battle(Player,Player_copy,Enemy,Enemy1,Enemy2,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type)
+                                    Player,Player_copy, Enemy1, Enemy2,n, place,player_shadows,x,Enemy1_Skip,Enemy2_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player2_Battle(Player,Player_copy,Enemy,Enemy1,Enemy2,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                                 elif b >= 1:
-                                    Player,Player_copy, Enemy1,n, place,player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player1_Battle(Player,Player_copy,Enemy,Enemy1,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type)
+                                    Player,Player_copy, Enemy1,n, place,player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player1_Battle(Player,Player_copy,Enemy,Enemy1,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                             if Skill_Tree["General"]["Fast Recovery"]["Status"] != "(Unlocked)":
                                 Player_copy["Stamina"] += (Player["Stamina"] * 0.1)
                             else:
@@ -1219,7 +1232,7 @@ class Tower:
                             Turn_Time = round(Turn_Time,2)
                             print(f"\n{Turn_Time}s remaining\n")
                             if Enemy3["Health"] > 0:
-                                Enemy3, Player_copy, Evasion3_Stopper, Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2 = Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,Enemy1=Enemy1,Enemy2=Enemy2)
+                                Enemy3, Player_copy, Evasion3_Stopper, Defense3_Stopper,Turn_Time,Enemy3_Skip,Player_Skip,b,Enemy1,Enemy2 = Enemy3_Battle(Enemy,Enemy3,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Enemy3_Skip,Player_Skip,b,typewriter,Text_Speed,fade,Enemy1=Enemy1,Enemy2=Enemy2)
                             else:
                                 Turn_Time = 0
 
@@ -1240,7 +1253,7 @@ class Tower:
                             Turn_Time = round(Turn_Time,2)
                             print(f"\n{Turn_Time}s remaining\n")
                             if Enemy2["Health"] > 0:
-                                Enemy2, Player_copy, Evasion2_Stopper, Defense2_Stopper,Turn_Time,Enemy2_Skip,Player_Skip,b,Enemy1,Enemy3 = Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,Enemy1=Enemy1,Enemy3=Enemy3)
+                                Enemy2, Player_copy, Evasion2_Stopper, Defense2_Stopper,Turn_Time,Enemy2_Skip,Player_Skip,b,Enemy1,Enemy3 = Enemy2_Battle(Enemy,Enemy2,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,Text_Speed,fade,Enemy1=Enemy1,Enemy3=Enemy3)
                             else:
                                 Turn_Time = 0
                         if "Traveler" in Enemy2["Type"]:
@@ -1258,7 +1271,7 @@ class Tower:
                             Turn_Time = round(Turn_Time,2)
                             print(f"\n{Turn_Time}s remaining\n")
                             if Enemy1["Health"] > 0:
-                                Enemy1, Player_copy, Evasion1_Stopper, Defense1_Stopper,Turn_Time,Enemy1_Skip,Player_Skip,b,Enemy2,Enemy3 = Enemy1_Battle(Enemy,Enemy1,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,Enemy2=Enemy2,Enemy3=Enemy3)
+                                Enemy1, Player_copy, Evasion1_Stopper, Defense1_Stopper,Turn_Time,Enemy1_Skip,Player_Skip,b,Enemy2,Enemy3 = Enemy1_Battle(Enemy,Enemy1,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Enemy2_Skip,Player_Skip,b,typewriter,Text_Speed,fade,Enemy2=Enemy2,Enemy3=Enemy3)
                             else:
                                 Turn_Time = 0
                         if "Traveler" in Enemy1["Type"]:
@@ -1545,7 +1558,7 @@ class Tower:
                             while Turn_Time > 0:
                                 Turn_Time = round(Turn_Time,2)
                                 print(f"\n{Turn_Time}s remaining\n")
-                                Player,Player_copy, Boss,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player_Boss_Battle(Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type)
+                                Player,Player_copy, Boss,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player_Boss_Battle(Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                             if Skill_Tree["General"]["Fast Recovery"]["Status"] != "(Unlocked)":
                                 Player_copy["Stamina"] += (Player["Stamina"] * 0.1)
                             else:
@@ -1563,7 +1576,7 @@ class Tower:
                             Turn_Time = round(Turn_Time,2)
                             print(f"\n{Turn_Time}s remaining\n")
                             if Boss["Health"] > 0:
-                                Boss,Player_copy,Turn_Time,Player_Skip,b = The_Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,b,typewriter)
+                                Boss,Player_copy,Turn_Time,Player_Skip,b = The_Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,b,typewriter,Text_Speed,fade)
                             else:
                                 Turn_Time = 0
                         if "Traveler" in Boss["Type"]:
@@ -1757,10 +1770,13 @@ class Tower:
         index = "Placeholder"
         while Main_Objective != True:
             gamalgo.Clear()
+            typewriter = False
             print("                                                   ",Area)
             print(Format_Map(Map, Hidden_Map))
             print("Moving:", choice,"\n\nMana ",Player_copy["Mana"],"    ","Health ",Player_copy["Max Health"],"/",Player_copy["Health"])
             print("\nUse Arrow Keys to Navigate")
+            if Typewriting_Style == True:
+                typewriter = True
             if Map[index].removeprefix("You-") == "Battle":
                 Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type)
                 if Map_Type != "Endless Enemies":

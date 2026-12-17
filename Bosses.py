@@ -7,7 +7,6 @@ from datetime import datetime
 from Enemy_Level_Up_abs import Level_Up_Enemy as L
 class Bosses:
     def Tier_1(Player_copy,Bosses,place,Tower_Level_Choice):
-        print(place)
         if Tower_Level_Choice == 1:
             Lower_Level = 1
             Upper_Level = 4
@@ -61,5 +60,4 @@ class Bosses:
             Boss = copy.deepcopy(Bosses["Tier 1"]["Wendigo"])
             Boss["Level"] = random.randint(Lower_Level,Upper_Level)
             Boss,Boss_Starting_Mana = L.Level_Up_Boss(Boss,Player_copy)
-        print(Boss)
         return Boss,Boss_Starting_Mana

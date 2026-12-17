@@ -4,21 +4,34 @@ import sys
 from Text_Writing_Style import TypeWriter as TW
 import builtins
 import copy
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+fade = False
+tw = TW(delay=Text_Speed, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
 class Enemy_Move:
     class Melee_Moves:
         class Body:
-            def Hardened_Scales(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Hardened_Scales(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 Power = random.randint(target["Defense"]//100,target["Defense"]//20)
@@ -27,9 +40,10 @@ class Enemy_Move:
                 print(f"{Power} Defense has been gained")
                 Turn_Time -= 0.5
                 return target,Turn_Time
-            def Hardened_Hide(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Hardened_Hide(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 Power = random.randint(target["Defense"]//100,target["Defense"]//20)
@@ -38,9 +52,10 @@ class Enemy_Move:
                 print(f"{Power} Defense has been gained")
                 Turn_Time -= 0.5
                 return target,Turn_Time
-            def Wing_Guard(target,typewriters,Turn_Time):
-                global typewriter
+            def Wing_Guard(target,typewriters,Text_Speed,fade,Turn_Time):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Power_Amount = ()
                 target["Buff"]["Value"] = random.randint(target["Defense"]//20,target["Defense"]//10)
                 target["Buff"]["Type"] = "Defense"
@@ -51,9 +66,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
 
                 return target,Turn_Time
-            def Hardened_Skin(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Hardened_Skin(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 Power = random.randint(target["Defense"]//100,target["Defense"]//20)
@@ -62,9 +78,10 @@ class Enemy_Move:
                 print(f"{Power} Defense has been gained")
                 Turn_Time -= 0.5
                 return target,Turn_Time
-            def Aerial_Impact(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Aerial_Impact(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -98,9 +115,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time
         
-            def Collosal_Impact(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Collosal_Impact(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -134,9 +152,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time
 
-            def Thrash(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Thrash(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -170,9 +189,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time
         class Head:
-            def Headbutt(Player_Skip,Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Headbutt(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -215,9 +235,10 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time,Player_Skip
             
-            def Consumption(Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Consumption(Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
 
@@ -241,9 +262,10 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time
 
-            def Glacial_Gnash(Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Glacial_Gnash(Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -297,9 +319,10 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time
 
-            def Poisonous_Fangs(Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Poisonous_Fangs(Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -422,9 +445,10 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time
 
-            def Crunch(Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Crunch(Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -532,9 +556,10 @@ class Enemy_Move:
                     print("Not enough time")
                 return Player_copy,target,Turn_Time
 
-            def Bite(Player_copy,typewriters,**kwargs ):
-                global typewriter
+            def Bite(Player_copy,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -643,9 +668,10 @@ class Enemy_Move:
                 return Player_copy,target,Turn_Time
 
         class Legs:
-            def Stomp(Player_copy,Enemy,typewriters,**kwargs):
-                global typewriter
+            def Stomp(Player_copy,Enemy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target", None)
                 POI = kwargs.get("POI",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
@@ -688,9 +714,10 @@ class Enemy_Move:
                 else:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Turn_Time,Player_Skip
-            def Pound(Player_copy,Enemy,typewriters,**kwargs):
-                global typewriter
+            def Pound(Player_copy,Enemy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target", None)
                 POI = kwargs.get("POI",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
@@ -733,9 +760,10 @@ class Enemy_Move:
                 else:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Turn_Time,Player_Skip
-            def Front_Kick(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Front_Kick(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -769,9 +797,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
             
-            def Axe_Kick(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Axe_Kick(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -813,9 +842,10 @@ class Enemy_Move:
                 return Player_copy,target,Turn_Time,Player_Skip
 
 
-            def Spinning_Back_Kick(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Spinning_Back_Kick(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -854,9 +884,10 @@ class Enemy_Move:
                     print("Not enough Stamina\n")
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
-            def Groundbreaker(Player_copy,Enemy,typewriters,**kwargs):
-                    global typewriter
+            def Groundbreaker(Player_copy,Enemy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target", None)
                     POI = kwargs.get("POI",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
@@ -900,9 +931,10 @@ class Enemy_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Turn_Time,Player_Skip
 
-            def Tail_Sweep(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Tail_Sweep(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -943,9 +975,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
 
-            def Tail_Slam(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Tail_Slam(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -987,9 +1020,10 @@ class Enemy_Move:
                 return Player_copy,target,Turn_Time,Player_Skip
 
         class Arms:
-            def Crashing_Fist(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Crashing_Fist(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1029,9 +1063,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
 
-            def Soul_Rend(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Soul_Rend(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1071,9 +1106,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
             
-            def Crude_Swing(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Crude_Swing(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1112,9 +1148,10 @@ class Enemy_Move:
                     print("Not enough Stamina\n")
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
-            def Aimed_Shot(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Aimed_Shot(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1148,9 +1185,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
             
-            def Straight_Punch(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Straight_Punch(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1184,9 +1222,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
-            def Tackle(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Tackle(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1220,9 +1259,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
-            def Slash(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Slash(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1324,9 +1364,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
-            def Demonic_Claw(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Demonic_Claw(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1429,9 +1470,10 @@ class Enemy_Move:
                 return Player_copy,target,Turn_Time
 
 
-            def Severance(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Severance(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1533,9 +1575,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
-            def Quick_Stab(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Quick_Stab(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1637,9 +1680,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return Player_copy,target,Turn_Time
 
-            def Impulsive_Swing(Player_Skip,Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Impulsive_Swing(Player_Skip,Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1678,9 +1722,10 @@ class Enemy_Move:
                     print("Not enough Stamina\n")
                 Turn_Time -= 1
                 return Player_copy,target,Turn_Time,Player_Skip
-            def Jab(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Jab(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 Enemy1 = kwargs.get("Enemy1",None)
@@ -1718,9 +1763,10 @@ class Enemy_Move:
         class Elemental:
 
             class Fire:
-                def Fireball(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Fireball(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -1787,9 +1833,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
                 
-                def Flame_Breath(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Flame_Breath(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -1855,9 +1902,10 @@ class Enemy_Move:
                         print("It failed because there is not enough mana\n")
                     Turn_Time -= 1
                     return Player_copy,target,Turn_Time
-                def Flame_Wall(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Flame_Wall(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -1919,9 +1967,10 @@ class Enemy_Move:
                         print("It failed because there is not enough mana\n")
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
-                def Molten_Volley(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Molten_Volley(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -1987,9 +2036,10 @@ class Enemy_Move:
                         print("It failed because there is not enough mana\n")
                     Turn_Time -= 1
                     return Player_copy,target,Turn_Time
-                def Incinerate(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Incinerate(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2056,9 +2106,10 @@ class Enemy_Move:
                     Turn_Time -= 1.5
                     return Player_copy,target,Turn_Time
 
-                def Hellfire(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Hellfire(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2125,9 +2176,10 @@ class Enemy_Move:
                     Turn_Time -= 1
                     return Player_copy,target,Turn_Time
 
-                def Fire_Hex(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Fire_Hex(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2165,9 +2217,10 @@ class Enemy_Move:
                     return Player_copy,target,Turn_Time
 
             class Ice:
-                def Hailstorm(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Hailstorm(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2231,9 +2284,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
 
-                def Ice_Shard(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Ice_Shard(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2297,9 +2351,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
 
-                def Frost_Nova(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Frost_Nova(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2364,9 +2419,10 @@ class Enemy_Move:
                     return Player_copy,target,Turn_Time
 
 
-                def Frost_Breath(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Frost_Breath(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2431,9 +2487,10 @@ class Enemy_Move:
                     return Player_copy,target,Turn_Time
 
             class Lightning:
-                def Shock(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Shock(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2483,9 +2540,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
             class Water:
-                def River_Fist(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def River_Fist(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2538,9 +2596,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
             class Earth:
-                def Mud_Shot(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Mud_Shot(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2592,9 +2651,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
                 
-                def Tremor(Player_copy,Enemy,typewriters,**kwargs):
-                    global typewriter
+                def Tremor(Player_copy,Enemy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target", None)
                     POI = kwargs.get("POI",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
@@ -2651,9 +2711,10 @@ class Enemy_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Turn_Time,Player_Skip
             class Wind:
-                def Stone_Slipstream(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Stone_Slipstream(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2717,9 +2778,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
             class Dark:
-                def Life_Drain(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Life_Drain(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2776,9 +2838,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
 
-                def Pharoahs_Curse(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Pharoahs_Curse(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2815,9 +2878,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
 
-                def Devour_Essence(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Devour_Essence(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2894,9 +2958,10 @@ class Enemy_Move:
                     
                     return Player_copy,target,Turn_Time
             class Poison:
-                def Corrupting_Touch(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Corrupting_Touch(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -2968,9 +3033,10 @@ class Enemy_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Turn_Time
 
-                def Toxin_Spray(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Toxin_Spray(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3042,9 +3108,10 @@ class Enemy_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Turn_Time
                 
-                def Noxious_Breath(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Noxious_Breath(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3112,9 +3179,10 @@ class Enemy_Move:
                     return Player_copy,target,Turn_Time
 
             class Light:
-                def Purify(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Purify(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3164,9 +3232,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time 
         class Mind:
-            def Dominate(Player_copy,typewriters,**kwargs):
-                    global typewriter
+            def Dominate(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3205,9 +3274,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
         class Nature:
-                def Grappling_Vines(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Grappling_Vines(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3234,9 +3304,10 @@ class Enemy_Move:
                         print("\nIt failed because there is not enough mana\n")
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time,Player_Skip 
-                def Petrification(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Petrification(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3264,9 +3335,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time,Player_Skip 
 
-                def Scarab_Swarm(Player_copy,typewriters,**kwargs):
-                    global typewriter
+                def Scarab_Swarm(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3330,9 +3402,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
         class Arcane:
-            def Mana_Blast(Player_copy,typewriters,**kwargs):
-                    global typewriter
+            def Mana_Blast(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
                     Enemy1 = kwargs.get("Enemy1",None)
@@ -3377,9 +3450,10 @@ class Enemy_Move:
                     Turn_Time -= 0.5
                     return Player_copy,target,Turn_Time
 
-            def Empower(target,typewriters,Turn_Time):
-                global typewriter
+            def Empower(target,typewriters,Text_Speed,fade,Turn_Time):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 while True:
                             try:   
                                     Mana_Amount = random.randint(1,target["Mana"])
@@ -3401,9 +3475,10 @@ class Enemy_Move:
 
                 return target,Turn_Time
 
-            def Divine_Ascension(target,typewriters,Turn_Time):
-                global typewriter
+            def Divine_Ascension(target,typewriters,Text_Speed,fade,Turn_Time):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 while True:
                             try:   
                                     Mana_Amount = random.randint(1,target["Mana"])
@@ -3425,9 +3500,10 @@ class Enemy_Move:
 
                 return target,Turn_Time
         class Support:
-            def Heal(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Heal(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 while True:
@@ -3450,9 +3526,10 @@ class Enemy_Move:
                     print("Not Enough Mana")
                 Turn_Time -= 0.5
                 return target,Turn_Time
-            def Regenerate(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Regenerate(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 while True:
@@ -3476,9 +3553,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return target,Turn_Time
 
-            def Mass_Regenerate(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Mass_Regenerate(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 while True:
@@ -3502,9 +3580,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return target,Turn_Time
 
-            def Royal_Regenerate(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Royal_Regenerate(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 target = kwargs.get("target",None)
                 while True:
@@ -3528,9 +3607,10 @@ class Enemy_Move:
                 Turn_Time -= 0.5
                 return target,Turn_Time
 
-            def Summon(target,typewriters,Enemy,Turn_Time):
-                global typewriter
+            def Summon(target,typewriters,Text_Speed,fade,Enemy,Turn_Time):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 T = random.randint(1,3)
 
                 if T == 1:
@@ -3553,9 +3633,10 @@ class Enemy_Move:
                 Turn_Time -= 1
                 return {"Returning":[target,Ally,Turn_Time]}
         class Detection:
-            def Analyse(Player_copy,typewriters,**kwargs):
-                global typewriter
+            def Analyse(Player_copy,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
                 choice = "Analyse"
@@ -3577,9 +3658,10 @@ class Enemy_Move:
 
     class Methods:
         
-        def Blood_Offering(target,typewriters):
-            global typewriter
+        def Blood_Offering(target,typewriters,Text_Speed,fade):
+            global typewriter,tw
             typewriter = typewriters
+            tw = TW(delay=Text_Speed, jitter=True)
             health_lost =  random.choice([0.05,0.1,0.15,0.2])
 
             if health_lost == 0.05:
@@ -3609,9 +3691,10 @@ class Enemy_Move:
             
             return target
         
-        def Blood_Frenzy(target,typewriters):
-            global typewriter
+        def Blood_Frenzy(target,typewriters,Text_Speed,fade):
+            global typewriter,tw
             typewriter = typewriters
+            tw = TW(delay=Text_Speed, jitter=True)
             target["Attack"] += (target["Attack"] * 0.5)
             target["Accuracy"] -= (target["Accuracy"] * 0.5)
             print("\n\nThe berserker starts breathing heavily eminating a dangerous presence\n")

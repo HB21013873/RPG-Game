@@ -6,13 +6,25 @@ import builtins
 from Text_Writing_Style import TypeWriter as TW
 from Enemy_Moves import Enemy_Move as EM
 from gamalgo import gamalgo  
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+fade = False
+tw = TW(delay=Text_Speed, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
 
@@ -22,10 +34,11 @@ class Enemy_Battle:
 
     
     
-    def Enemy1_Battle(Enemy,Enemy1,b,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,**kwargs):
+    def Enemy1_Battle(Enemy,Enemy1,b,Player,Player_copy,Evasion1_Stopper,Defense1_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,Text_Speed,fade,**kwargs):
 
-        global typewriter
+        global typewriter,tw
         typewriter = typewriters
+        tw = TW(delay=Text_Speed, jitter=True)
         Enemy2 = kwargs.get("Enemy2",None)
         Enemy3 = kwargs.get("Enemy3",None)
 
@@ -680,25 +693,25 @@ class Enemy_Battle:
             if ratio <= Attack_Chance:
                     if Enemy1["Mana"] > 0:
                         if Move_Selected in ["Mana Blast"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         if Move_Selected in ["Tremor"] and Turn_Time >= 1:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)            
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)            
                             break
                         elif Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Ice Shard"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Shock"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Life Drain"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Summon"] and Turn_Time >= 1:
-                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Enemy,Turn_Time)
+                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Text_Speed,fade,Enemy,Turn_Time)
                                             target = Result["Returning"][0]
                                             if Enemy2 == None:
                                                 Enemy2 = Result["Returning"][1]
@@ -709,79 +722,79 @@ class Enemy_Battle:
                                             target = Result["Returning"][2]
                                             break
                         elif Move_Selected in ["Empower"] and Turn_Time >= 0.5:
-                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Turn_Time)
+                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Text_Speed,fade,Turn_Time)
                             break
                         elif Move_Selected in ["Devour Essence"] and Turn_Time >= 0.25:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Corrupting Touch"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Purify"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Grappling Vines"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["River Fist"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Mud Shot"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Stone Slipstream"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Dominate"] and Turn_Time >= 0.5:
                             Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Mind.Dominate(Player_copy,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Heal"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy1,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                             break
                     if Move_Selected in ["Straight Punch"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Impulsive Swing"] and Turn_Time >= 1:
-                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Front Kick"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Headbutt"] and Turn_Time >= 1:
-                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Slash"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Quick Stab"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Tackle"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Spinning Back Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Axe Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Blood Offering"]:
-                        target = EM.Methods.Blood_Offering(target,typewriter)
+                        target = EM.Methods.Blood_Offering(target,typewriter,Text_Speed,fade)
                         break
                     elif Move_Selected in ["Blood Frenzy"]:
-                        target = EM.Methods.Blood_Frenzy(target,typewriter)
+                        target = EM.Methods.Blood_Frenzy(target,typewriter,Text_Speed,fade)
                         break                    
                     elif Move_Selected in ["Aimed Shot"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Groundbreaker"] and Turn_Time >= 1:
-                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy1,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy1=Enemy1,Turn_Time=Turn_Time,target=target)
                         break
                     else:
                         Turn_Time -= Turn_Time
@@ -822,10 +835,11 @@ class Enemy_Battle:
 
         return  Enemy1,Enemy2,Enemy3,Player_copy,Evasion1_Stopper,Defense1_Stopper,Turn_Time,Player_Skip,Move,b
 
-    def Enemy2_Battle(Enemy,Enemy2,b,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,**kwargs):
+    def Enemy2_Battle(Enemy,Enemy2,b,Player,Player_copy,Evasion2_Stopper,Defense2_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,Text_Speed,fade,**kwargs):
 
-        global typewriter
+        global typewriter,tw
         typewriter = typewriters
+        tw = TW(delay=Text_Speed, jitter=True)
         Enemy1 = kwargs.get("Enemy1",None)
         Enemy3 = kwargs.get("Enemy3",None)
 
@@ -1479,25 +1493,25 @@ class Enemy_Battle:
             if ratio <= Attack_Chance:
                     if Enemy2["Mana"] > 0:
                         if Move_Selected in ["Mana Blast"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         if Move_Selected in ["Tremor"] and Turn_Time >= 1:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)            
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)            
                             break
                         elif Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Ice Shard"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Shock"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Life Drain"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Summon"] and Turn_Time >= 1:
-                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Enemy,Turn_Time)
+                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Text_Speed,fade,Enemy,Turn_Time)
                                             target = Result["Returning"][0]
                                             if Enemy2 == None:
                                                 Enemy2 = Result["Returning"][1]
@@ -1508,79 +1522,79 @@ class Enemy_Battle:
                                             target = Result["Returning"][2]
                                             break
                         elif Move_Selected in ["Empower"] and Turn_Time >= 0.5:
-                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Turn_Time)
+                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Text_Speed,fade,Turn_Time)
                             break
                         elif Move_Selected in ["Devour Essence"] and Turn_Time >= 0.25:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Corrupting Touch"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Purify"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Grappling Vines"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["River Fist"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Mud Shot"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Stone Slipstream"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Dominate"] and Turn_Time >= 0.5:
                             Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Mind.Dominate(Player_copy,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Heal"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy2,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                             break
                     if Move_Selected in ["Straight Punch"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Impulsive Swing"] and Turn_Time >= 1:
-                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Front Kick"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Headbutt"] and Turn_Time >= 1:
-                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Slash"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Quick Stab"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Tackle"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Spinning Back Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Axe Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Blood Offering"]:
-                        target = EM.Methods.Blood_Offering(target,typewriter)
+                        target = EM.Methods.Blood_Offering(target,typewriter,Text_Speed,fade)
                         break
                     elif Move_Selected in ["Blood Frenzy"]:
-                        target = EM.Methods.Blood_Frenzy(target,typewriter)
+                        target = EM.Methods.Blood_Frenzy(target,typewriter,Text_Speed,fade)
                         break                    
                     elif Move_Selected in ["Aimed Shot"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Groundbreaker"] and Turn_Time >= 1:
-                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy2,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy2=Enemy2,Turn_Time=Turn_Time,target=target)
                         break
                     else:
                         Turn_Time -= Turn_Time
@@ -1621,10 +1635,11 @@ class Enemy_Battle:
 
         return  Enemy1,Enemy2,Enemy3,Player_copy,Evasion2_Stopper,Defense2_Stopper,Turn_Time,Player_Skip,Move,b
     
-    def Enemy3_Battle(Enemy,Enemy3,b,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,**kwargs):
+    def Enemy3_Battle(Enemy,Enemy3,b,Player,Player_copy,Evasion3_Stopper,Defense3_Stopper,name,Game,Turn_Time,Player_Skip,typewriters,Text_Speed,fade,**kwargs):
 
-        global typewriter
+        global typewriter,tw
         typewriter = typewriters
+        tw = TW(delay=Text_Speed, jitter=True)
         Enemy2 = kwargs.get("Enemy2",None)
         Enemy1 = kwargs.get("Enemy1",None)
 
@@ -2278,25 +2293,25 @@ class Enemy_Battle:
             if ratio <= Attack_Chance:
                     if Enemy3["Mana"] > 0:
                         if Move_Selected in ["Mana Blast"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Arcane.Mana_Blast(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         if Move_Selected in ["Tremor"] and Turn_Time >= 1:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)            
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Ground.Tremor(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)            
                             break
                         elif Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Ice Shard"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Shock"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Life Drain"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Summon"] and Turn_Time >= 1:
-                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Enemy,Turn_Time)
+                                            Result = EM.Spell_Moves.Arcane.Summon(target,typewriter,Text_Speed,fade,Enemy,Turn_Time)
                                             target = Result["Returning"][0]
                                             if Enemy2 == None:
                                                 Enemy2 = Result["Returning"][1]
@@ -2307,79 +2322,79 @@ class Enemy_Battle:
                                             target = Result["Returning"][2]
                                             break
                         elif Move_Selected in ["Empower"] and Turn_Time >= 0.5:
-                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Turn_Time)
+                            target,Turn_Time = EM.Spell_Moves.Arcane.Empower(target,typewriter,Text_Speed,fade,Turn_Time)
                             break
                         elif Move_Selected in ["Devour Essence"] and Turn_Time >= 0.25:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Dark.Devour_Essence(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Corrupting Touch"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Purify"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Light.Purify(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Grappling Vines"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Nature.Grappling_Vines(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["River Fist"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Mud Shot"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Stone Slipstream"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Dominate"] and Turn_Time >= 0.5:
                             Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Mind.Dominate(Player_copy,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Heal"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Support.Heal(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                         elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
-                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                            Player_copy,Enemy3,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                             break
                     if Move_Selected in ["Straight Punch"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Straight_Punch(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Impulsive Swing"] and Turn_Time >= 1:
-                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Impulsive_Swing(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Front Kick"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Legs.Front_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Headbutt"] and Turn_Time >= 1:
-                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Head.Headbutt(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Bite"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Head.Bite(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Head.Bite(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Slash"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Slash(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Quick Stab"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Quick_Stab(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Tackle"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Tackle(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Spinning Back Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Spinning_Back_Kick(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Axe Kick"] and Turn_Time >= 1:
-                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Axe_Kick(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Blood Offering"]:
-                        target = EM.Methods.Blood_Offering(target,typewriter)
+                        target = EM.Methods.Blood_Offering(target,typewriter,Text_Speed,fade)
                         break
                     elif Move_Selected in ["Blood Frenzy"]:
-                        target = EM.Methods.Blood_Frenzy(target,typewriter)
+                        target = EM.Methods.Blood_Frenzy(target,typewriter,Text_Speed,fade)
                         break                    
                     elif Move_Selected in ["Aimed Shot"] and Turn_Time >= 0.5:
-                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time = EM.Melee_Moves.Arms.Aimed_Shot(Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     elif Move_Selected in ["Groundbreaker"] and Turn_Time >= 1:
-                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
+                        Player_copy,Enemy3,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Groundbreaker(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Enemy3=Enemy3,Turn_Time=Turn_Time,target=target)
                         break
                     else:
                         Turn_Time -= Turn_Time
@@ -2419,9 +2434,10 @@ class Enemy_Battle:
 
 
         return  Enemy1,Enemy2,Enemy3,Player_copy,Evasion3_Stopper,Defense3_Stopper,Turn_Time,Player_Skip,Move,b
-    def Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,typewriters):
-        global typewriter
+    def Boss_Battle(Enemy,Boss,Player,Player_copy,name,Game,Turn_Time,Player_Skip,typewriters,Text_Speed,fade):
+        global typewriter,tw
         typewriter = typewriters
+        tw = TW(delay=Text_Speed, jitter=True)
         Spell_Caster = False
         target = Boss
 
@@ -2867,121 +2883,121 @@ class Enemy_Battle:
             Move_Selected = Move
             if Boss["Mana"] > 0:
                 if Move_Selected in ["Fireball"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Flame Breath"] and Turn_Time >= 1:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Breath(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Flame Wall"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Wall(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Flame_Wall(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Molten Volley"] and Turn_Time >= 1:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Molten_Volley(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Molten_Volley(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Regenerate"] and Turn_Time >= 0.5:
-                    Boss,Turn_Time = EM.Spell_Moves.Support.Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Regenerate(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Royal Regenerate"] and Turn_Time >= 0.5:
-                    Boss,Turn_Time = EM.Spell_Moves.Support.Royal_Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Royal_Regenerate(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Mass Regenerate"] and Turn_Time >= 0.5:
-                    Boss,Turn_Time = EM.Spell_Moves.Support.Mass_Regenerate(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                    Boss,Turn_Time = EM.Spell_Moves.Support.Mass_Regenerate(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Incinerate"] and Turn_Time >= 1.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Incinerate(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Hellfire"] and Turn_Time >= 1.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Hellfire(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Hellfire(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Fire Hex"] and Turn_Time >= 1.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fire_Hex(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Fire.Fire_Hex(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Toxin Spray"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Noxious Breath"] and Turn_Time >= 1:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Noxious_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Poison.Noxious_Breath(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Grappling Vines"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Petrification(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Petrification(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Scarab Swarm"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Scarab_Swarm(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Nature.Scarab_Swarm(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Hailstorm"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Hailstorm(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Hailstorm(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Pharoahs Curse"] and Turn_Time >= 1.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Dark.Pharoahs_Curse(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Dark.Pharoahs_Curse(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Ice Shard"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Frost Nova"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Nova(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Nova(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
                 elif Move_Selected in ["Frost Breath"] and Turn_Time >= 0.5:
-                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Breath(Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                    Player_copy,Boss,Turn_Time = EM.Spell_Moves.Elemental.Ice.Frost_Breath(Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                     break
             if Move_Selected in ["Tail Sweep"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Sweep(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Tail Slam"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Slam(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Tail_Slam(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Aerial Impact"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Aerial_Impact(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Collosal Impact"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Collosal_Impact(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Collosal_Impact(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Hardened Scales"] and Turn_Time >= 0.5:
-                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Scales(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Wing Guard"] and Turn_Time >= 0.5:
-                Boss,Turn_Time = EM.Melee_Moves.Body.Wing_Guard(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Boss,Turn_Time = EM.Melee_Moves.Body.Wing_Guard(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Crunch"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Crunch(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Crunch(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Glacial Gnash"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Glacial_Gnash(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Glacial_Gnash(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Poisonous Fangs"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Poisonous_Fangs(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Poisonous_Fangs(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Crude Swing"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crude_Swing(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crude_Swing(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Hardened Skin"] and Turn_Time >= 0.5:
-                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Skin(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Skin(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Hardened Hide"] and Turn_Time >= 0.5:
-                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Hide(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Boss,Turn_Time = EM.Melee_Moves.Body.Hardened_Hide(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Stomp"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Stomp(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Stomp(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Crashing Fist"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crashing_Fist(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Arms.Crashing_Fist(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Pound"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Pound(Player_Skip,Player_copy,typewriter,Boss=Boss,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Legs.Pound(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Boss=Boss,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Thrash"] and Turn_Time >= 1:
-                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Thrash(Player_Skip,Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time,Player_Skip = EM.Melee_Moves.Body.Thrash(Player_Skip,Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Consumption"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Consumption(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Head.Consumption(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Soul Rend"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Soul_Rend(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Soul_Rend(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Demonic Claw"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Demonic_Claw(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Demonic_Claw(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             elif Move_Selected in ["Severance"] and Turn_Time >= 0.5:
-                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Severance(Player_copy,typewriter,Turn_Time=Turn_Time,target=target)
+                Player_copy,Boss,Turn_Time = EM.Melee_Moves.Arms.Severance(Player_copy,typewriter,Text_Speed,fade,Turn_Time=Turn_Time,target=target)
                 break
             else:
                 Turn_Time -= Turn_Time

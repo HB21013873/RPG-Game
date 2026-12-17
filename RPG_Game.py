@@ -10,22 +10,34 @@ import builtins
 import os
 import msvcrt
 from gamalgo import gamalgo  
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+tw = TW(delay=Text_Speed, jitter=True)
 leave = False
+fade = False
 skill_points = 100
 typewriter = False
 
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
         
 
 Player = {"XP":0,"XP Needed":100,"Max Health":100,"Health":100,"Attack":10,"Defense":10,"Speed":10,"Magic Density":10,"Magic Damage":10,"Level":1,"Stamina":500,"Critical Chance":5,"Critical Damage":125,"Evasion":2,"Accuracy":75,"Mana":0,"Tower Level":1,"Buff":{"Type":"None","Value":5,"Duration":3},"Title":"None","Status Effects":{"Status 1":{"Type":"None","Value":0,"Duration":0} ,"Status 2":{"Type":"None","Value":0,"Duration":0},"Status 3":{"Type":"None","Value":0,"Duration":0} },"Gold":100000,"Title":"None","Class":"None"}
-    
+speed = ""
 method = ""
 Game = {"Current Effect":{"Type":"None","Value":5,"Duration":3}}
 Method_list = {} 
@@ -66,6 +78,7 @@ Choice = "None"
 Typewriting_Style = False
 
 
+
 def save_game(Say):
 
     data = {
@@ -101,7 +114,8 @@ def save_game(Say):
     "Typewriter": typewriter,
     "Floor Type": Floor_Type,
     "Class Progression": Class_Progression,
-    "Method List": Method_list
+    "Method List": Method_list,
+    "Text Speed": Text_Speed
     
     
 }
@@ -155,6 +169,7 @@ def load_game():
         Floor_Type = data["Floor Type"]
         Class_Progression = data["Class Progression"]
         Method_list = data["Method List"]
+        Text_Speed = data["Text Speed"]
         
         print("\nGame loaded.\n")
 
@@ -834,7 +849,7 @@ while leave == False:
                     print("Not a Number between 1 and 100")
             if Tower_Level_Choice != "":
                 Player_copy = copy.deepcopy(Player)
-                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses,Typewriting_Style)
+                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade)
                 Outcome = result[0]
                 Player["XP"] = result[1]
                 Statistics = result[2]
@@ -2964,6 +2979,44 @@ while leave == False:
                 typewriter = False
                 Typewriting_Style = True
             if Choice in ["typewriting","t","2"]:
+                index = 0
+                typewriter = False
+                menu = ["Slow", "Medium","Fast"]
+                while True:
+                    gamalgo.Clear()
+                    print("\n\n\n")
+                    print("---------------------------------------------")
+                    for i, item in enumerate(menu):
+                        if i == index:
+                            print(f" >                {item}")
+                        else:
+                            print(f"                  {item}")
+                        print("---------------------------------------------")
+
+                    key = msvcrt.getch()
+
+                    if key == b'\xe0':          
+                        key2 = msvcrt.getch()
+                        if key2 == b'H':        
+                            index = (index - 1) % len(menu)
+                        elif key2 == b'P':      
+                            index = (index + 1) % len(menu)
+                    elif key == b'\r':
+                        speed = menu[index].lower()
+                        if Typewriting_Style == True:
+                            typewriter = True
+                        break
+                    elif key == b'\x08':   
+                        break
+                if speed in ["slow"]:
+                    Text_Speed = 0.1
+                    tw = TW(delay=Text_Speed, jitter=True)
+                if speed in ["medium"]:
+                    Text_Speed = 0.02
+                    tw = TW(delay=Text_Speed, jitter=True)
+                if speed in ["fast"]:
+                    Text_Speed = 0.005
+                    tw = TW(delay=Text_Speed, jitter=True)
                 Typewriting_Style = True
                 typewriter = True
 

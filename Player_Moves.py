@@ -3,21 +3,34 @@ import time
 import sys
 import builtins
 from Text_Writing_Style import TypeWriter as TW
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+fade = False
+tw = TW(delay=Text_Speed, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
 class Player_Move:
     class Melee_Moves:
         class Head:
-            def Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
-                global typewriter
+            def Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -51,7 +64,7 @@ class Player_Move:
                             if all(Type not in target["Type"] for Type in ["Spirit", "Elemental", "Wraith", "Phantom", "Sprite"]):
                                 if (POI == Enemy1_Weakpoint) and target == Enemy1:
                                     print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
+                                    if Enemy1["Category"] == "Construct":
                                         Damage = round(Damage * 5)
                                     else:
                                         Damage = round(Damage* 1.5)
@@ -63,7 +76,7 @@ class Player_Move:
                                         Damage = round(Damage* 1.5)
                                 if (POI == Enemy3_Weakpoint) and target == Enemy3:
                                     print("You hit a weakpoint!\n")
-                                    if Enemy2["Category"] == "Construct":
+                                    if Enemy3["Category"] == "Construct":
                                         Damage = round(Damage * 5)
                                     else:
                                         Damage = round(Damage* 1.5)
@@ -99,9 +112,10 @@ class Player_Move:
                     print("Not enough time")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
-            def Bite(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
-                global typewriter
+            def Bite(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -238,9 +252,10 @@ class Player_Move:
 
         class Legs:
 
-            def Front_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Front_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -305,9 +320,10 @@ class Player_Move:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
             
-            def Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -390,9 +406,10 @@ class Player_Move:
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
 
-            def Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -472,9 +489,10 @@ class Player_Move:
                 else:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
-            def Groundbreaker(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                    global typewriter
+            def Groundbreaker(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -562,9 +580,10 @@ class Player_Move:
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
         class Arms:
-            def Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -629,9 +648,10 @@ class Player_Move:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
-            def Aimed_Shot(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs ):
-                global typewriter
+            def Aimed_Shot(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs ):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -766,9 +786,10 @@ class Player_Move:
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
 
 
-            def Tackle(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Tackle(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -833,9 +854,10 @@ class Player_Move:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
 
-            def Slash(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Slash(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -970,9 +992,10 @@ class Player_Move:
 
 
 
-            def Quick_Stab(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Quick_Stab(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1105,9 +1128,10 @@ class Player_Move:
                     print("\nNot enough Time\n")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
-            def Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1189,9 +1213,10 @@ class Player_Move:
                     print("Not enough Time")
                 return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
-            def Jab(Player_copy,Enemy,Combat_Skill_list,typewriters,**kwargs):
-                global typewriter
+            def Jab(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = False
                 target = kwargs.get("target", None)
                 Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1261,9 +1286,10 @@ class Player_Move:
         class Elemental:
 
             class Fire:
-                def Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1392,9 +1418,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
             class Ice:
-                def Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1524,9 +1551,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
             class Lightning:
-                def Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1668,9 +1696,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
             class Water:
-                def River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1775,9 +1804,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
             class Earth:
-                def Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -1896,9 +1926,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
                 
-                def Tremor(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Tremor(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2038,9 +2069,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
             class Wind:
-                def Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2161,9 +2193,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
             class Dark:
-                def Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2283,9 +2316,10 @@ class Player_Move:
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
 
-                def Devour_Essence(Player_copy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Devour_Essence(Player_copy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target",None)
                     Turn_Time = kwargs.get("Turn_Time",None)
@@ -2415,9 +2449,10 @@ class Player_Move:
                     
                     return Player_copy,target,Turn_Time,Breaker
             class Poison:
-                def Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2555,9 +2590,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
-                def Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2695,9 +2731,10 @@ class Player_Move:
                 
                     
             class Light:
-                def Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2809,9 +2846,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
         class Mind:
-            def Dominate(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+            def Dominate(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     dead_enemy1 = kwargs.get("dead_enemy1","")
@@ -2888,9 +2926,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 
         class Nature:
-                def Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+                def Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -2965,9 +3004,10 @@ class Player_Move:
                         print("\nNot enough Time\n")
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip 
         class Arcane:
-            def Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                    global typewriter
+            def Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                    global typewriter,tw
                     typewriter = typewriters
+                    tw = TW(delay=Text_Speed, jitter=True)
                     Breaker = False
                     target = kwargs.get("target", None)
                     Enemy1_Weakpoint = kwargs.get("Enemy1_Weakpoint", None)
@@ -3059,9 +3099,10 @@ class Player_Move:
                     return Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip
 
 
-            def Empower(Player_copy,Spell_list,Skill_Tree,typewriters,**kwargs):
-                global typewriter
+            def Empower(Player_copy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = True
                 Turn_Time = kwargs.get("Turn_Time",None)
                 if Turn_Time >= Spell_list["Empower"]["Time"]:
@@ -3121,9 +3162,10 @@ class Player_Move:
 
                 
         class Support:
-            def Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Statistics,**kwargs):
-                global typewriter
+            def Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriters,Text_Speed,fade,Statistics,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = True
                 Turn_Time = kwargs.get("Turn_Time",None)
                 if Turn_Time >= Spell_list["Heal"]["Time"]:
@@ -3176,9 +3218,10 @@ class Player_Move:
                     print("\nNot enough Time\n")
                 return Player_copy,Breaker,Turn_Time,Statistics
         class Detection:
-            def Analyse(Player_copy,Enemy,Spell_list,typewriters,**kwargs):
-                global typewriter
+            def Analyse(Player_copy,Enemy,Spell_list,typewriters,Text_Speed,fade,**kwargs):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Breaker = True
                 target = kwargs.get("target",None)
                 Turn_Time = kwargs.get("Turn_Time",None)
@@ -3212,9 +3255,10 @@ class Player_Move:
 
 
     class Methods:
-        def Blood_Offering(Player_copy,typewriters):
-            global typewriter
+        def Blood_Offering(Player_copy,typewriters,Text_Speed,fade):
+            global typewriter,tw
             typewriter = typewriters
+            tw = TW(delay=Text_Speed, jitter=True)
             health_lost =  random.choice([0.05,0.1,0.15,0.2])
 
             if health_lost == 0.05:
@@ -3243,9 +3287,10 @@ class Player_Move:
                 print("You offer thier blood to the Gods \n\n gain 60% more attack and magic attack\n\nLose 20% of max health")
             Breaker = True
             return Player_copy,Breaker
-        def Blood_Frenzy(Player_copy,typewriters):
-            global typewriter
+        def Blood_Frenzy(Player_copy,typewriters,Text_Speed,fade):
+            global typewriter,tw
             typewriter = typewriters
+            tw = TW(delay=Text_Speed, jitter=True)
             Player_copy["Attack"] += (Player_copy["Attack"] * 0.5)
             Player_copy["Accuracy"] -= (Player_copy["Accuracy"] * 0.5)
             print("\n\nYou start breathing heavily eminating a dangerous presence\n")

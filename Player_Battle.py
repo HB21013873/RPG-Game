@@ -9,21 +9,34 @@ from datetime import datetime
 from Player_Moves import Player_Move as PM
 import msvcrt
 import os
-tw = TW(delay=0.02, jitter=True)
+Text_Speed = 0.02
+fade = False
+tw = TW(delay=Text_Speed, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
-    if typewriter:
-        text = sep.join(str(arg) for arg in args)
+    text = sep.join(str(arg) for arg in args)
+
+    if fade:
+        for i in range(0, 256, 5):
+            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+            sys.stdout.flush()
+            time.sleep(0.01)
+        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
+        sys.stdout.write(end)
+
+    elif typewriter:
         tw.write(text, newline=False)
         sys.stdout.write(end)
+
     else:
         builtins.print(*args, sep=sep, end=end)
 Moves = PM()
 class Player_Battle:
     class Overall_Player_Battle:
-            def Player3_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
-                global typewriter
+            def Player3_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Battle_End = False
                 battle_choice = ""
                 x = 0
@@ -72,6 +85,7 @@ class Player_Battle:
                     while True:
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
+                        typewriter = False
                         while True:
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
@@ -92,6 +106,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                   typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -111,6 +127,7 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
+                            typewriter = False
                             enemy_menu = []
 
                             if Enemy1["Health"] > 0:
@@ -132,6 +149,7 @@ class Player_Battle:
                                 index = 0
 
                                 while True:
+                                    typewriter = False
                                     print("\n\n\n------------------------------------------------------------------------------------------")
                                     print()
                                     print("Choose Enemy".center(90))
@@ -156,6 +174,8 @@ class Player_Battle:
 
                                     elif key == b'\r':
                                         target = enemy_menu[index]["obj"]
+                                        if Typewriting_Style == True:
+                                            typewriter = True
                                         break
                                     elif key == b'\x08':   
                                         choose_move = "NO"
@@ -165,12 +185,14 @@ class Player_Battle:
                                 skill_choice = input("")
                                 skill_choice = skill_choice.lower()
                                 skill_choice = "".join(skill_choice.split())
+                                typewriter = False
                             else:
                                 skill_choice = ""
                             
                             if (skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list):
                                 while True:
                                     index = 0
+                                    typewriter = False
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
 
@@ -198,6 +220,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -219,7 +243,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
 
                             elif (skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list):
                                 while True:
@@ -251,6 +275,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -272,7 +298,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,typewriters,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriters,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
 
                             elif (skill_choice in ["slash"] and "Slash" in Combat_Skill_list):
                                 while True:
@@ -304,6 +330,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -325,7 +353,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
 
                         
                             elif (skill_choice in ["jab"] and "Jab" in Combat_Skill_list):
@@ -358,6 +386,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -379,21 +409,21 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                         
                                 
                             
                             elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
                                 POI= "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                                 
                             elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
                                 POI= "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
 
                             elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
                                 POI = "chest"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
                                 while True:
@@ -425,6 +455,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -446,7 +478,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Enemy3=Enemy3,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                                 
                             elif skill_choice in ["manablast"] and "Mana Blast" in Spell_list:
                                 while True:
@@ -478,6 +510,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -499,7 +533,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
  
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
@@ -531,6 +565,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -552,11 +588,11 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["heal"] and "Heal" in Spell_list:
-                                Player_copy,Breaker,Turn_Time,Statistics = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,Breaker,Turn_Time,Statistics = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
                                     index = 0
@@ -587,6 +623,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -608,7 +646,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
                                     index = 0
@@ -639,6 +677,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -660,7 +700,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
                                     index = 0
@@ -691,6 +731,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -712,7 +754,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
                                     index = 0
@@ -743,6 +785,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -764,19 +808,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["purify"] and "Purify" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["domination"] and "Domination" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2,dead_enemy3=dead_enemy3)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2,dead_enemy3=dead_enemy3)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
                                     index = 0
@@ -807,6 +851,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -828,7 +874,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
                                     index = 0
@@ -859,6 +905,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -880,7 +928,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
                                     index = 0
@@ -911,6 +959,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -932,16 +982,16 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip) 
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip) 
                             elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters,Text_Speed,fade)
                             elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters,Text_Speed,fade)
                             elif skill_choice in ["empower"] and "Empower" in Spell_list:
                                 POI = None
-                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Text_Speed,fade,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
                                     index = 0
@@ -972,6 +1022,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -993,7 +1045,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,Enemy3_Weakpoint=Enemy3_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2, Enemy3 = Enemy3,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,Enemy3_Skip=Enemy3_Skip)  
                             else:
                                 print("\n\nThis is not a skill you can use\n\n")
                                 
@@ -2247,9 +2299,10 @@ class Player_Battle:
 
 
 
-            def Player2_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
-                global typewriter
+            def Player2_Battle (self,Player,Player_copy,Enemy,Enemy1,Enemy2,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 battle_choice = ""
                 x = 0
                 n = 0
@@ -2290,6 +2343,7 @@ class Player_Battle:
                     Enemy1["Health"] = 0
                 if Player_Skip == False:
                     while True:
+                        typewriter = False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -2312,6 +2366,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -2331,6 +2387,7 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
+                            typewriter = False
                             enemy_menu = []
 
                             if Enemy1["Health"] > 0:
@@ -2373,6 +2430,8 @@ class Player_Battle:
 
                                     elif key == b'\r':
                                         target = enemy_menu[index]["obj"]
+                                        if Typewriting_Style == True:
+                                            typewriter = True
                                         break
                                     elif key == b'\x08':  
                                         choose_move = "NO" 
@@ -2382,9 +2441,9 @@ class Player_Battle:
                                 skill_choice = input("")
                                 skill_choice = skill_choice.lower()
                                 skill_choice = "".join(skill_choice.split())
+                                typewriter = False
                             else:
                                 skill_choice = ""
-                            
                             if skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
                                     index = 0
@@ -2415,6 +2474,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2436,7 +2497,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
 
                             
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
@@ -2469,6 +2530,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2490,20 +2553,20 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
              
                             
                             elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
 
                             elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
 
                             elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
                                 POI = "chest"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
   
                         
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
@@ -2536,6 +2599,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2557,7 +2622,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
 
 
                             elif skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list:
@@ -2590,6 +2655,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2611,7 +2678,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             
 
                             elif skill_choice in ["jab"] and "Jab" in Combat_Skill_list:
@@ -2644,6 +2711,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2665,7 +2734,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Enemy2 = Enemy2,Turn_Time=Turn_Time,Body_Condition=Body_Condition,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             
 
                                 
@@ -2699,6 +2768,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2720,7 +2791,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1=Enemy1,Enemy2=Enemy2,name=name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1=Enemy1,Enemy2=Enemy2,name=name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
@@ -2752,6 +2823,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2773,11 +2846,11 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             elif skill_choice in ["heal"] and "Heal" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
                                     index = 0
@@ -2808,6 +2881,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2829,7 +2904,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
                                     index = 0
@@ -2860,6 +2935,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2881,7 +2958,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
                                     index = 0
@@ -2912,6 +2989,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2933,7 +3012,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
                                     index = 0
@@ -2964,6 +3043,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2985,19 +3066,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["purify"] and "Purify" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["domination"] and "Domination" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip,dead_enemy1=dead_enemy1,dead_enemy2=dead_enemy2)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
                                     index = 0
@@ -3028,6 +3109,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3049,7 +3132,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
                                     index = 0
@@ -3080,6 +3163,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3102,7 +3187,7 @@ class Player_Battle:
                                     else:
                                         print("Not an option.")
                             
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
                                     index = 0
@@ -3133,6 +3218,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3154,17 +3241,17 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip) 
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip) 
                             elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
                                 POI = None
                                 Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy)
                             elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriter,Text_Speed,fades)
                                 
                             elif skill_choice in ["empower"] and "Empower" in Spell_list:
                                 POI = None
-                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Text_Speed,fade,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
                                     index = 0
@@ -3195,6 +3282,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3216,7 +3305,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip)  
                             else:
                                 print("\nThis is not a skill you can use\n\n")
         
@@ -4310,9 +4399,10 @@ class Player_Battle:
 
                 return Player,Player_copy, Enemy1, Enemy2,n, place,player_shadows,x,Enemy1_Skip,Enemy2_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
 
-            def Player1_Battle (self,Player,Player_copy,Enemy,Enemy1,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
-                global typewriter
+            def Player1_Battle (self,Player,Player_copy,Enemy,Enemy1,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Battle_End = False
                 battle_choice = ""
                 x = 0
@@ -4350,6 +4440,7 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
+                        typewriter = False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -4372,6 +4463,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                         tw = TW(delay=0.02, jitter=True)
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
@@ -4391,6 +4484,7 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Enemy1
+                            typewriter = False
                             print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n")
                             print("------------------------------------------------------------------------------------------")
@@ -4398,7 +4492,7 @@ class Player_Battle:
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
                             skill_choice = "".join(skill_choice.split())
-                            
+                            typewriter = False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
                                     index = 0
@@ -4429,6 +4523,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4450,7 +4546,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
 
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
                                 while True:
@@ -4482,6 +4578,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4503,19 +4601,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
                             elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
                             elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
 
                             elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
                                 POI = "chest"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
   
                                 
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
@@ -4548,6 +4646,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4569,7 +4669,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
 
 
@@ -4603,6 +4703,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4624,7 +4726,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
 
 
@@ -4658,6 +4760,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4679,7 +4783,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,name = name,POI=POI,Enemy1 = Enemy1,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
                                 
                             elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
@@ -4713,6 +4817,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4734,7 +4840,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
@@ -4766,6 +4872,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4787,13 +4895,13 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                                  
                             elif skill_choice in ["heal"] and "Heal" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Statistics,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                                 
                             elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
                                     index = 0
@@ -4824,6 +4932,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4845,7 +4955,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
 
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
@@ -4877,6 +4987,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4898,7 +5010,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
                                     index = 0
@@ -4929,6 +5041,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4950,7 +5064,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
                                     index = 0
@@ -4981,6 +5095,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5002,19 +5118,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
                                 POI= None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["purify"] and "Purify" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["domination"] and "Domination" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_enemy1,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_enemy1,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
                                     index = 0
@@ -5045,6 +5161,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5066,7 +5184,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
                                     index = 0
@@ -5097,6 +5215,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5118,7 +5238,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
                                     index = 0
@@ -5149,6 +5269,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5170,17 +5292,17 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
                             elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters,Text_Speed,fade)
                             elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters,Text_Speed,fade)
                                 
                             elif skill_choice in ["empower"] and "Empower" in Spell_list:
                                 POI = None
-                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Text_Speed,fade,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
                                     index = 0
@@ -5211,6 +5333,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5232,10 +5356,11 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,target=target,Enemy1 = Enemy1,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             else:
                                 print("\nThis is not a skill you can use\n\n")
-
+                            if Typewriting_Style == True:
+                                typewriter = True
                             if Breaker == True:
                                 Breaker = False
                                 break
@@ -6149,9 +6274,10 @@ class Player_Battle:
 
                 return Player,Player_copy, Enemy1,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End
 
-            def Player_Boss_Battle (self,Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type):
-                global typewriter
+            def Player_Boss_Battle (self,Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade):
+                global typewriter,tw
                 typewriter = typewriters
+                tw = TW(delay=Text_Speed, jitter=True)
                 Battle_End = False
                 battle_choice = ""
                 x = 0
@@ -6189,6 +6315,7 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
+                        typewriter = False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -6211,6 +6338,8 @@ class Player_Battle:
                                     index = (index + 1) % len(menu)
                             elif key == b'\r':
                                 battle_choice = menu[index].lower()
+                                if Typewriting_Style == True:
+                                    typewriter = True
                                 break
                         tw = TW(delay=0.02, jitter=True)
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","wait","w","5","potions","p"]:
@@ -6230,6 +6359,7 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Boss
+                            typewriter = False
                             print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Boss["Level"],Boss["Type"],"( Health:",Boss["Health"],")",dead_boss,"\n")
                             print("------------------------------------------------------------------------------------------")
@@ -6237,7 +6367,7 @@ class Player_Battle:
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
                             skill_choice = "".join(skill_choice.split())
-                            
+                            typewriter = False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
                                     index = 0
@@ -6268,6 +6398,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6289,7 +6421,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Straight_Punch(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
 
                             elif skill_choice in ["slash"] and "Slash" in Combat_Skill_list:
                                 while True:
@@ -6321,6 +6453,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6342,19 +6476,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Slash(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
                             elif skill_choice in ["headbutt"] and "Headbutt" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Head.Headbutt(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
                             elif skill_choice in ["bite"] and "Bite" in Combat_Skill_list:
                                 POI = "head"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Head.Bite(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
 
                             elif skill_choice in ["spinningbackkick"] and "Spinning Back Kick" in Combat_Skill_list:
                                 POI = "chest"
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Spinning_Back_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
   
                                 
                             elif skill_choice in ["axekick","axe kick"] and "Axe Kick" in Combat_Skill_list:
@@ -6387,6 +6521,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6408,7 +6544,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Melee_Moves.Legs.Axe_Kick(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
 
 
@@ -6442,6 +6578,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6463,7 +6601,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Impulsive_Swing(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
 
 
@@ -6497,6 +6635,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6518,7 +6658,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Jab(Player_copy,Enemy,Combat_Skill_list,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,name = name,POI=POI,Enemy1 = Boss,Body_Condition=Body_Condition,Turn_Time=Turn_Time)
                             
                                 
                             elif skill_choice in ["mana blast","manablast"] and "Mana Blast" in Spell_list:
@@ -6552,6 +6692,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6573,7 +6715,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Arcane.Mana_Blast(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
 
                             elif skill_choice in ["fireball"] and "Fireball" in Spell_list:
                                 while True:
@@ -6605,6 +6747,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6626,13 +6770,13 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Fire.Fireball(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,POI=POI,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                                  
                             elif skill_choice in ["heal"] and "Heal" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Statistics,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Support.Heal(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Statistics,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                                 
                             elif skill_choice in ["analyse"] and "Analyse" in Spell_list:
-                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
+                                Player_copy,Breaker,Turn_Time = PM.Spell_Moves.Detection.Analyse(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)
                             elif skill_choice in ["iceshard"] and "Ice Shard" in Spell_list:
                                 while True:
                                     index = 0
@@ -6663,6 +6807,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6684,7 +6830,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Ice.Ice_Shard(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
 
                             elif skill_choice in ["shock"] and "Shock" in Spell_list:
                                 while True:
@@ -6716,6 +6862,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6737,7 +6885,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Lightning.Shock(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["riverfist"] and "River Fist" in Spell_list:
                                 while True:
                                     index = 0
@@ -6768,6 +6916,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6789,7 +6939,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Water.River_Fist(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["mudshot"] and "Mud Shot" in Spell_list:
                                 while True:
                                     index = 0
@@ -6820,6 +6970,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6841,19 +6993,19 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Earth.Mud_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["lifedrain"] and "Life Drain" in Spell_list:
                                 POI= None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Dark.Life_Drain(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["purify"] and "Purify" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Light.Purify(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["grapplingvines"] and "Grappling Vines" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Nature.Grappling_Vines(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["domination"] and "Domination" in Spell_list:
                                 POI = None
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_boss,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,target2 = PM.Spell_Moves.Mind.Domination(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,dead_enemy1=dead_boss,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["stoneslipstream"] and "Stone Slipstream" in Spell_list:
                                 while True:
                                     index = 0
@@ -6884,6 +7036,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6905,7 +7059,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Wind.Stone_Slipstream(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["corruptingtouch"] and "Corrupting Touch" in Spell_list:
                                 while True:
                                     index = 0
@@ -6936,6 +7090,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6957,7 +7113,7 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Corrupting_Touch(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
                             elif skill_choice in ["toxinspray"] and "Toxin Spray" in Spell_list:
                                 while True:
                                     index = 0
@@ -6988,6 +7144,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7009,17 +7167,17 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip) 
                             elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriters,Text_Speed,fade)
                             elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters)
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriters,Text_Speed,fade)
                                 
                             elif skill_choice in ["empower"] and "Empower" in Spell_list:
                                 POI = None
-                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Turn_Time=Turn_Time)
+                                Player_copy,Turn_Time,Breaker = PM.Spell_Moves.Arcane.Empower(Player_copy,Spell_list,typewriter,Text_Speed,fade,Turn_Time=Turn_Time)
                             elif (skill_choice in ["aimedshot"] and "Aimed Shot" in Combat_Skill_list) and "Bow" in Gear["Type"]["Weapon"]:
                                 while True:
                                     index = 0
@@ -7050,6 +7208,8 @@ class Player_Battle:
                                                 index = (index + 1) % len(menu)
                                         elif key == b'\r':
                                             POI = menu[index].lower()
+                                            if Typewriting_Style == True:
+                                                typewriter = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7071,9 +7231,12 @@ class Player_Battle:
                                         break
                                     else:
                                         print("Not an option.")
-                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                                Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip  = PM.Melee_Moves.Arms.Aimed_Shot(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint="",target=target,Enemy1 = Boss,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip)  
+                            
                             else:
                                 print("\nThis is not a skill you can use\n\n")
+                            if Typewriting_Style == True:
+                                typewriter = True
 
                             if Breaker == True:
                                 Breaker = False
