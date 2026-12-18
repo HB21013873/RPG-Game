@@ -9,8 +9,10 @@ from datetime import datetime
 from Player_Moves import Player_Move as PM
 import msvcrt
 import os
+from gamalgo import gamalgo  
 Text_Speed = 0.02
 fade = False
+Fade_In_Style = False
 tw = TW(delay=Text_Speed, jitter=True)
 typewriter = True
 def print(*args, sep=" ", end="\n"):
@@ -85,8 +87,9 @@ class Player_Battle:
                     while True:
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
-                        typewriter = False
+                        typewriter,fade = False,False
                         while True:
+                            gamalgo.Clear()
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
                                 if i == index:
@@ -108,6 +111,8 @@ class Player_Battle:
                                 battle_choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                    typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -127,7 +132,7 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
-                            typewriter = False
+                            typewriter,fade = False,False
                             enemy_menu = []
 
                             if Enemy1["Health"] > 0:
@@ -149,7 +154,8 @@ class Player_Battle:
                                 index = 0
 
                                 while True:
-                                    typewriter = False
+                                    gamalgo.Clear()
+                                    typewriter,fade = False,False
                                     print("\n\n\n------------------------------------------------------------------------------------------")
                                     print()
                                     print("Choose Enemy".center(90))
@@ -176,6 +182,8 @@ class Player_Battle:
                                         target = enemy_menu[index]["obj"]
                                         if Typewriting_Style == True:
                                             typewriter = True
+                                        if Fade_In_Style == True:
+                                            fade = True
                                         break
                                     elif key == b'\x08':   
                                         choose_move = "NO"
@@ -185,14 +193,15 @@ class Player_Battle:
                                 skill_choice = input("")
                                 skill_choice = skill_choice.lower()
                                 skill_choice = "".join(skill_choice.split())
-                                typewriter = False
+                                typewriter,fade = False,False
                             else:
                                 skill_choice = ""
                             
                             if (skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list):
                                 while True:
+                                    gamalgo.Clear()
                                     index = 0
-                                    typewriter = False
+                                    typewriter,fade = False,False
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
 
@@ -222,6 +231,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -247,6 +258,7 @@ class Player_Battle:
 
                             elif (skill_choice in ["impulsiveswing"] and "Impulsive Swing" in Combat_Skill_list):
                                 while True:
+                                    gamalgo.Clear()
                                     index = 0
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
@@ -277,6 +289,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -332,6 +346,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -388,6 +404,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -457,6 +475,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -512,6 +532,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -567,6 +589,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -625,6 +649,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -679,6 +705,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -733,6 +761,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -787,6 +817,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -853,6 +885,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -907,6 +941,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -961,6 +997,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -1024,6 +1062,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2343,7 +2383,8 @@ class Player_Battle:
                     Enemy1["Health"] = 0
                 if Player_Skip == False:
                     while True:
-                        typewriter = False
+                        gamalgo.Clear()
+                        typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -2368,6 +2409,8 @@ class Player_Battle:
                                 battle_choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -2387,7 +2430,7 @@ class Player_Battle:
                                         print(f"{i}. {item}")
                             except:
                                 print("\nNo moves set\n")
-                            typewriter = False
+                            typewriter,fade = False,False
                             enemy_menu = []
 
                             if Enemy1["Health"] > 0:
@@ -2406,6 +2449,7 @@ class Player_Battle:
                                 index = 0
 
                                 while True:
+                                    gamalgo.Clear()
                                     print("\n\n\n------------------------------------------------------------------------------------------")
                                     print()
                                     print("Choose Enemy".center(90))
@@ -2432,6 +2476,8 @@ class Player_Battle:
                                         target = enemy_menu[index]["obj"]
                                         if Typewriting_Style == True:
                                             typewriter = True
+                                        if Fade_In_Style == True:
+                                            fade = True
                                         break
                                     elif key == b'\x08':  
                                         choose_move = "NO" 
@@ -2441,7 +2487,7 @@ class Player_Battle:
                                 skill_choice = input("")
                                 skill_choice = skill_choice.lower()
                                 skill_choice = "".join(skill_choice.split())
-                                typewriter = False
+                                typewriter,fade = False,False
                             else:
                                 skill_choice = ""
                             if skill_choice in ["straightpunch"] and "Straight Punch" in Combat_Skill_list:
@@ -2476,6 +2522,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2532,6 +2580,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2601,6 +2651,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2657,6 +2709,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2713,6 +2767,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2770,6 +2826,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2825,6 +2883,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2883,6 +2943,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2937,6 +2999,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -2991,6 +3055,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3045,6 +3111,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3111,6 +3179,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3165,6 +3235,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3220,6 +3292,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -3284,6 +3358,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4440,7 +4516,8 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        typewriter = False
+                        gamalgo.Clear()
+                        typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -4465,6 +4542,8 @@ class Player_Battle:
                                 battle_choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                         tw = TW(delay=0.02, jitter=True)
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","r","retreat","wait","w","5","6","potions","p"]:
@@ -4484,7 +4563,7 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Enemy1
-                            typewriter = False
+                            typewriter,fade = False,False
                             print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Enemy1["Level"],Enemy1["Type"],"( Health:",Enemy1["Health"],")",dead_enemy1,"\n")
                             print("------------------------------------------------------------------------------------------")
@@ -4492,9 +4571,10 @@ class Player_Battle:
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
                             skill_choice = "".join(skill_choice.split())
-                            typewriter = False
+                            typewriter,fade = False,False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
+                                    gamalgo.Clear()
                                     index = 0
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
@@ -4525,6 +4605,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4580,6 +4662,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4648,6 +4732,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4705,6 +4791,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4762,6 +4850,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4819,6 +4909,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4874,6 +4966,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4934,6 +5028,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -4989,6 +5085,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5043,6 +5141,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5097,6 +5197,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5163,6 +5265,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5217,6 +5321,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5271,6 +5377,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5335,6 +5443,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -5361,6 +5471,8 @@ class Player_Battle:
                                 print("\nThis is not a skill you can use\n\n")
                             if Typewriting_Style == True:
                                 typewriter = True
+                            if Fade_In_Style == True:
+                                fade = True
                             if Breaker == True:
                                 Breaker = False
                                 break
@@ -6315,7 +6427,8 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        typewriter = False
+                        gamalgo.Clear()
+                        typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
@@ -6340,6 +6453,8 @@ class Player_Battle:
                                 battle_choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                         tw = TW(delay=0.02, jitter=True)
                         if battle_choice not in ["fight","f","1","avatar","a","2","i","interact","3","4","wait","w","5","potions","p"]:
@@ -6359,7 +6474,7 @@ class Player_Battle:
                                 print("\nNo moves set\n")
                             print("")
                             target = Boss
-                            typewriter = False
+                            typewriter,fade = False,False
                             print("------------------------------------------------------------------------------------------")
                             print("\n1. ","lvl",Boss["Level"],Boss["Type"],"( Health:",Boss["Health"],")",dead_boss,"\n")
                             print("------------------------------------------------------------------------------------------")
@@ -6367,9 +6482,10 @@ class Player_Battle:
                             skill_choice = input("")
                             skill_choice = skill_choice.lower()
                             skill_choice = "".join(skill_choice.split())
-                            typewriter = False
+                            typewriter,fade = False,False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
+                                    gamalgo.Clear()
                                     index = 0
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
@@ -6400,6 +6516,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6455,6 +6573,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6523,6 +6643,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6580,6 +6702,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6637,6 +6761,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6694,6 +6820,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6749,6 +6877,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6809,6 +6939,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6864,6 +6996,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6918,6 +7052,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -6972,6 +7108,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7038,6 +7176,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7092,6 +7232,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7146,6 +7288,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7210,6 +7354,8 @@ class Player_Battle:
                                             POI = menu[index].lower()
                                             if Typewriting_Style == True:
                                                 typewriter = True
+                                            if Fade_In_Style == True:
+                                                fade = True
                                             break
                                         elif key == b'\x08':   
                                             break
@@ -7237,6 +7383,8 @@ class Player_Battle:
                                 print("\nThis is not a skill you can use\n\n")
                             if Typewriting_Style == True:
                                 typewriter = True
+                            if Fade_In_Style == True:
+                                fade = True
 
                             if Breaker == True:
                                 Breaker = False
