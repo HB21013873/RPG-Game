@@ -17,6 +17,7 @@ import shutil
 import textwrap
 Text_Speed = 0.02
 fade = False
+Fade_In_Style = False
 tw = TW(delay=Text_Speed, jitter=True)
 Player_Battle = PB.Overall_Player_Battle()
 typewriter = True
@@ -629,7 +630,7 @@ class Tower:
 
             return Result
 
-        def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type):
+        def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type,check1,check2,check3):
 
 
             if Tower_Level_Choice == 1:
@@ -1770,15 +1771,17 @@ class Tower:
         index = "Placeholder"
         while Main_Objective != True:
             gamalgo.Clear()
-            typewriter = False
+            typewriter,fade = False,False
             print("                                                   ",Area)
             print(Format_Map(Map, Hidden_Map))
             print("Moving:", choice,"\n\nMana ",Player_copy["Mana"],"    ","Health ",Player_copy["Max Health"],"/",Player_copy["Health"])
             print("\nUse Arrow Keys to Navigate")
             if Typewriting_Style == True:
                 typewriter = True
+            if Fade_In_Style == True:
+                fade = True
             if Map[index].removeprefix("You-") == "Battle":
-                Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type)
+                Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used = Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type,check1,check2,check3)
                 if Map_Type != "Endless Enemies":
                     Map[str(New_Position)] =  Map[str(New_Position)] + "-Completed"
             if Map[index].removeprefix("You-") == "Boss Battle":
