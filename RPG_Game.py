@@ -11,6 +11,7 @@ import os
 import msvcrt
 from gamalgo import gamalgo  
 Text_Speed = 0.02
+Fade_In_Style = False
 tw = TW(delay=Text_Speed, jitter=True)
 leave = False
 fade = False
@@ -24,7 +25,7 @@ def print(*args, sep=" ", end="\n"):
         for i in range(0, 256, 5):
             sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
             sys.stdout.flush()
-            time.sleep(0.01)
+            time.sleep(0.001)
         sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
         sys.stdout.write(end)
 
@@ -409,7 +410,7 @@ while leave == False:
             "Wizard":{"XP":20,"Max Health":random.randint(75,90),"Health":80,"Attack":random.randint(11,15),"Defense":random.randint(8,10),"Speed":random.randint(8,10),"Magic Density":random.randint(10,11),"Magic Damage":random.randint(8,10),"Level":1,"Stamina":random.randint(400,500),"Critical Chance":random.randint(4,5),"Critical Damage":random.randint(120,130),"Evasion":random.randint(3,5),"Accuracy":random.randint(80,85),"Mana":random.randint(10,25),"Buff":{"Type":"None","Value":0,"Duration":0},"Drop":["Bones"],"Category":"Undead","Behaviour":"Defender","Spell Caster":False,"Status Effects":{"Status 1":{"Type":"None","Value":0,"Duration":0} ,"Status 2":{"Type":"None","Value":0,"Duration":0},"Status 3":{"Type":"None","Value":0,"Duration":0}},"Type":"Wizard","Ability":"Superior Mind","Attribute":"None","Phase":"Awakening"}
 
     }}
-    typewriter = False
+    typewriter,fade = False,False
     menu = ["Adventure", "Character", "Facilities", "System"]
     while True:
         gamalgo.Clear()
@@ -438,6 +439,8 @@ while leave == False:
             Choice = menu[index].lower()
             if Typewriting_Style == True:
                 typewriter = True
+            if Fade_In_Style == True:
+                fade = True
             break
 
     if Player["XP Needed"] <= Player["XP"]:
@@ -795,7 +798,7 @@ while leave == False:
 
     if Choice in ["adventure","a","1"]:
         index = 0
-        typewriter = False
+        typewriter,fade = False,False
         menu = ["Climb The Tower", "Arena", "Quests"]
         while True:
             gamalgo.Clear()
@@ -825,6 +828,8 @@ while leave == False:
                 Choice = menu[index].lower()
                 if Typewriting_Style == True:
                     typewriter = True
+                if Fade_In_Style == True:
+                    fade = True
                 break
             elif key == b'\x08':   
                 break
@@ -894,7 +899,7 @@ while leave == False:
         elif Choice in ["quests","quest","q","3"]:
 
             index = 0
-            typewriter = False
+            typewriter,fade = False,False
             menu = ["Choose Specific Quest Category", "Show All"]
             while True:
                 gamalgo.Clear()
@@ -924,6 +929,8 @@ while leave == False:
                     decide = menu[index].lower()
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
                     break
                 elif key == b'\x08':   
                     break
@@ -997,7 +1004,7 @@ while leave == False:
                 
             if decide in ["2","choose specific quest category","csqc","c"]:
                 index = 0
-                typewriter = False
+                typewriter,fade = False,False
                 menu = ["Enemies Killed", "Training","Battles Fought","Battles Won","Battles Lost","Damageless battles Won","Bosses Killed","Gold Earned","Gold Spent","Health Healed"]
                 while True:
                     gamalgo.Clear()
@@ -1022,6 +1029,8 @@ while leave == False:
                         decide = menu[index].lower()
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
                     elif key == b'\x08':   
                         break
@@ -1323,7 +1332,7 @@ while leave == False:
         
     elif Choice in ["character","2","c"]:
         index = 0
-        typewriter = False
+        typewriter,fade = False,False
         menu = ["Avatar", "Skill Tree", "Combatives","Move Memory","Use Skill Books","Titles"]
         while True:
             gamalgo.Clear()
@@ -1348,6 +1357,8 @@ while leave == False:
                 Choice = menu[index].lower()
                 if Typewriting_Style == True:
                     typewriter = True
+                if Fade_In_Style == True:
+                        fade = True
                 break
             elif key == b'\x08':   
                 break
@@ -2287,7 +2298,7 @@ while leave == False:
         elif Choice in ["skill tree","st","skill","tree","2"]:
 
             index = 0
-            typewriter = False
+            typewriter,fade = False,False
             while True:
                 gamalgo.Clear()
                 skills = [
@@ -2399,6 +2410,8 @@ while leave == False:
                         Target = selected_skill[0]
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
 
                     elif key == b'\x1b':
@@ -2525,7 +2538,7 @@ while leave == False:
 
         elif Choice in ["combatives","c","3"]:
             index = 0
-            typewriter = False
+            typewriter,fade = False,False
             menu = ["Search For A Specific Move", "Show All"]
             while True:
                 gamalgo.Clear()
@@ -2555,6 +2568,8 @@ while leave == False:
                     method = menu[index].lower()
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
                     break
                 elif key == b'\x08':   
                     break
@@ -2654,7 +2669,7 @@ while leave == False:
 
 
         elif Choice in ["5","use skill books","useskillbook","usb","u"]:
-            typewriter = False
+            typewriter,fade = False,False
             Skill_Names = [
                 "Fireball",
                 "Headbutt",
@@ -2713,6 +2728,8 @@ while leave == False:
                         chosen_normal = Available_Skills[Selected]
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
 
                     elif Key == b'\x1b':
@@ -2822,7 +2839,7 @@ while leave == False:
 
 
         elif Choice in ["6","titles","title","t"]:
-            typewriter = False
+            typewriter,fade = False,False
             print("\nCurrent Title: ",Player["Title"],"\n\n---------------------------------------------")
 
             if Titles == []:
@@ -2865,6 +2882,8 @@ while leave == False:
                         Player["Title"] = menu[index]
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         print(f"\n{menu[index]} Equipped\n")
                         break
 
@@ -2881,7 +2900,7 @@ while leave == False:
         
     elif Choice in ["system","s","4"]:
         index = 0
-        typewriter = False
+        typewriter,fade = False,False
         menu = ["Save", "Load", "Exit", "Set Name","Statistics","Text Speed"]
         while True:
             gamalgo.Clear()
@@ -2906,6 +2925,8 @@ while leave == False:
                 Choice = menu[index].lower()
                 if Typewriting_Style == True:
                     typewriter = True
+                if Fade_In_Style == True:
+                    fade = True
                 break
             elif key == b'\x08':   
                 break
@@ -2946,8 +2967,8 @@ while leave == False:
 
         elif Choice in ["text speed","6","ts","text","speed","t"]:
             index = 0
-            typewriter = False
-            menu = ["Instantaneous", "Typewriting"]
+            typewriter,fade = False,False
+            menu = ["Instantaneous", "Typewriting","Fade In"]
             while True:
                 gamalgo.Clear()
                 print("\n\n\n")
@@ -2976,11 +2997,11 @@ while leave == False:
                     break
 
             if Choice in ["instantaneous","i","1"]:
-                typewriter = False
+                typewriter,fade = False,False
                 Typewriting_Style = True
             if Choice in ["typewriting","t","2"]:
                 index = 0
-                typewriter = False
+                typewriter,fade = False,False
                 menu = ["Slow", "Medium","Fast"]
                 while True:
                     gamalgo.Clear()
@@ -3005,6 +3026,8 @@ while leave == False:
                         speed = menu[index].lower()
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
                     elif key == b'\x08':   
                         break
@@ -3019,10 +3042,14 @@ while leave == False:
                     tw = TW(delay=Text_Speed, jitter=True)
                 Typewriting_Style = True
                 typewriter = True
+            if Choice in ["fade in","f","fi","3"]:
+                fade = True
+                Fade_In_Style = True
+                tw = TW(delay=Text_Speed, jitter=True)
 
             
     elif Choice in ["facilities","f","fc","3"]:
-        typewriter = False
+        typewriter,fade = False,False
         index = 0
         menu = [
             "Simulation",
@@ -3065,6 +3092,8 @@ while leave == False:
                 Choice = menu[index].lower()
                 if Typewriting_Style == True:
                     typewriter = True
+                if Fade_In_Style == True:
+                    fade = True
                 break
             elif key == b'\x08':   
                 break
@@ -3072,7 +3101,7 @@ while leave == False:
         if Choice in ["simulation","sim","1"]:
             chance = 0
             index = 0
-            typewriter = False
+            typewriter,fade = False,False
             menu = ["Melee Moves", "Magic Spells"]
             while True:
                 gamalgo.Clear()
@@ -3102,12 +3131,14 @@ while leave == False:
                     Choice = menu[index].lower()
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
                     break
                 elif key == b'\x08':   
                     break
             if Choice in ["1","melee moves","mm","melee","meleemove"]:
                 index = 0
-                typewriter = False
+                typewriter,fade = False,False
                 menu = ["Head","Arms","Legs"]
                 while True:
                     gamalgo.Clear()
@@ -3137,6 +3168,8 @@ while leave == False:
                         Melee_Choice = menu[index].lower()
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
                     elif key == b'\x08':   
                         break
@@ -3144,7 +3177,7 @@ while leave == False:
 
 
                 if Melee_Choice in ["1","head","heads"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Head_Moves = [
                         "Headbutt",
                         "Bite"
@@ -3187,6 +3220,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3195,7 +3230,7 @@ while leave == False:
                         print("You have not learnt any Head Melee Moves.")
 
                 elif Melee_Choice in ["2","arms","arm"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Arm_Moves = [
                         "Impulsive Swing",
                         "Jab",
@@ -3243,6 +3278,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3252,7 +3289,7 @@ while leave == False:
 
 
                 elif Melee_Choice in ["3","legs","leg"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Leg_Moves = [
                         "Spinning Back Kick",
                         "Axe Kick",
@@ -3297,6 +3334,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                    typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3308,7 +3347,7 @@ while leave == False:
 
             if Choice in ["2","magic spells","ms","magic","spells"]:
                 index = 0
-                typewriter = False
+                typewriter,fade = False,False
                 menu = ["Fire","Water","Lightning","Ground","Nature","Mind","Ice","Wind","Dark","Light","Arcane","Support","Detection"]
                 while True:
                     gamalgo.Clear()
@@ -3338,6 +3377,8 @@ while leave == False:
                         Spell_Choice = menu[index].lower()
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
                     elif key == b'\x08':   
                         break
@@ -3345,7 +3386,7 @@ while leave == False:
 
                 
                 if Spell_Choice in ["1", "fire"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Fire_Spells = [
                         "Fireball"
                     ]
@@ -3387,6 +3428,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3394,7 +3437,7 @@ while leave == False:
                     else:
                         print("You have not learnt any Fire spells.")
                 elif Spell_Choice in ["12","support"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Support_Spells = [
                         "Heal"
                     ]
@@ -3436,6 +3479,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3443,7 +3488,7 @@ while leave == False:
                     else:
                         print("You have not learnt any Support spells.")
                 elif Spell_Choice in ["13","detection"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Detection_Spells = [
                         "Analyse"
                     ]
@@ -3485,13 +3530,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Detection spells.")
                 elif Spell_Choice in ["7","ice"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Ice_Spells = [
                         "Ice Shard"
                     ]
@@ -3533,13 +3580,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Ice spells.")
                 elif Spell_Choice in ["3","lightning"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Lightning_Spells = [
                         "Shock"
                     ]
@@ -3581,13 +3630,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Lightning spells.")
                 elif Spell_Choice in ["10","light"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Light_Spells = [
                         "Purify"
                     ]
@@ -3629,13 +3680,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Light spells.")
                 elif Spell_Choice in ["water","2"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Water_Spells = [
                         "River Fist"
                     ]
@@ -3677,13 +3730,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Water spells.")
                 elif Spell_Choice in ["4","ground"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Ground_Spells = [
                         "Mud Shot",
                         "Tremor"
@@ -3726,6 +3781,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3734,7 +3791,7 @@ while leave == False:
 
 
                 elif Spell_Choice in ["9","dark"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Dark_Spells = [
                         "Life Drain",
                         "Corrupting Touch",
@@ -3779,6 +3836,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -3787,7 +3846,7 @@ while leave == False:
 
 
                 elif Spell_Choice in ["6","mind"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Mind_Spells = [
                         "Domination"
                     ]
@@ -3829,13 +3888,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Mind spells.")
                 elif Spell_Choice in ["8","wind"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Wind_Spells = [
                         "Stone Slipstream"
                     ]
@@ -3877,13 +3938,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Wind spells.")
                 elif Spell_Choice in ["5","nature"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Nature_Spells = [
                         "Grappling Vines"
                     ]
@@ -3925,13 +3988,15 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
                     else:
                         print("You have not learnt any Nature spells.")
                 elif Spell_Choice in ["11","arcane"]:
-                    typewriter = False
+                    typewriter,fade = False,False
                     Arcane_Spells = [
                         "Mana Blast",
                         "Empower"
@@ -3974,6 +4039,8 @@ while leave == False:
                                 Choice = menu[index].lower()
                                 if Typewriting_Style == True:
                                     typewriter = True
+                                if Fade_In_Style == True:
+                                    fade = True
                                 break
                             elif key == b'\x08':   
                                 break
@@ -5216,7 +5283,7 @@ while leave == False:
         elif Choice in ["market","m","2"]:
             print("\n\n Welcome to the market! \n\n Which merchant would you like to visit?\n\n")
             menu = ["Book Merchant", "Gear Merchant"]
-            typewriter = False
+            typewriter,fade = False,False
             while True:
                 gamalgo.Clear()
                 print("---------------------------------------------")
@@ -5240,6 +5307,8 @@ while leave == False:
                     option = menu[index].lower()
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
                     break
                 elif key == b'\x08':   
                     break
@@ -5303,7 +5372,7 @@ while leave == False:
 
 
         if option in ["gear merchant","2","gm","g"]:
-            typewriter = False
+            typewriter,fade = False,False
             index = 0
 
             menu = ["Helmet", "Shoulderwear", "Chestplate", "Armwear", "Legwear", "Footwear", "Weapon", "Offhand"]
@@ -5338,6 +5407,8 @@ while leave == False:
 
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
 
                     break
 
@@ -5486,7 +5557,7 @@ while leave == False:
 
         elif Choice in ["training","t","5"]:
             index = 0
-            typewriter = False
+            typewriter,fade = False,False
             menu = [
                 ("Sword Swing", "Sword Swing", "swordswing"),
                 ("Run", "Running", "run"),
@@ -5528,6 +5599,8 @@ while leave == False:
                     training = menu[index][2]
                     if Typewriting_Style == True:
                         typewriter = True
+                    if Fade_In_Style == True:
+                        fade = True
                     break
 
                 elif key == b'\x08':
@@ -6389,7 +6462,7 @@ while leave == False:
         elif Choice in ["thoc","the hall of classes","t","class","classes","the","hall","8"]:
             if Unlocked_Functions['The Hall of Classes']['Status'] == "(Unlocked)":
                 index = 0
-                typewriter = False
+                typewriter,fade = False,False
                 menu = ["Roll a class"]
                 if Player["Class"] != "None":
                     menu.extend(("Class Quests","Advance Class","Buy Class Information"))
@@ -6416,6 +6489,8 @@ while leave == False:
                         Option = menu[index].lower()
                         if Typewriting_Style == True:
                             typewriter = True
+                        if Fade_In_Style == True:
+                            fade = True
                         break
                     elif key == b'\x08':   
                         break
