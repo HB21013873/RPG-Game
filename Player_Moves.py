@@ -11,12 +11,46 @@ def print(*args, sep=" ", end="\n"):
     text = sep.join(str(arg) for arg in args)
 
     if fade:
-        for i in range(0, 256, 5):
-            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+        characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*?"
+        trail = 8
+
+        sys.stdout.write("\033[?25l")
+        sys.stdout.flush()
+
+        try:
+            lines = text.split("\n")
+
+            for line_index, line in enumerate(lines):
+                final_text = ""
+
+                for char in line:
+                    final_text += char
+
+                    split = max(0, len(final_text) - trail)
+                    output = final_text[:split]
+
+                    for original in final_text[split:]:
+                        if original == " ":
+                            output += " "
+                        else:
+                            output += random.choice(characters)
+
+                    sys.stdout.write("\r\033[2K" + output)
+                    sys.stdout.flush()
+
+                    time.sleep(0.015)
+
+                sys.stdout.write("\r\033[2K" + final_text)
+
+                if line_index < len(lines) - 1:
+                    sys.stdout.write("\n")
+
+            sys.stdout.write(end)
             sys.stdout.flush()
-            time.sleep(0.01)
-        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
-        sys.stdout.write(end)
+
+        finally:
+            sys.stdout.write("\033[?25h")
+            sys.stdout.flush()
 
     elif typewriter:
         tw.write(text, newline=False)

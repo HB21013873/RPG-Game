@@ -19,12 +19,46 @@ def print(*args, sep=" ", end="\n"):
     text = sep.join(str(arg) for arg in args)
 
     if fade:
-        for i in range(0, 256, 5):
-            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+        characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*?"
+        trail = 8
+
+        sys.stdout.write("\033[?25l")
+        sys.stdout.flush()
+
+        try:
+            lines = text.split("\n")
+
+            for line_index, line in enumerate(lines):
+                final_text = ""
+
+                for char in line:
+                    final_text += char
+
+                    split = max(0, len(final_text) - trail)
+                    output = final_text[:split]
+
+                    for original in final_text[split:]:
+                        if original == " ":
+                            output += " "
+                        else:
+                            output += random.choice(characters)
+
+                    sys.stdout.write("\r\033[2K" + output)
+                    sys.stdout.flush()
+
+                    time.sleep(0.015)
+
+                sys.stdout.write("\r\033[2K" + final_text)
+
+                if line_index < len(lines) - 1:
+                    sys.stdout.write("\n")
+
+            sys.stdout.write(end)
             sys.stdout.flush()
-            time.sleep(0.01)
-        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
-        sys.stdout.write(end)
+
+        finally:
+            sys.stdout.write("\033[?25h")
+            sys.stdout.flush()
 
     elif typewriter:
         tw.write(text, newline=False)
@@ -89,7 +123,7 @@ class Player_Battle:
                         index=0
                         typewriter,fade = False,False
                         while True:
-                            gamalgo.Clear()
+                            print(f"\n{Turn_Time}s remaining\n")
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
                                 if i == index:
@@ -100,7 +134,7 @@ class Player_Battle:
                             print("\n\n\n")
 
                             key = msvcrt.getch()
-
+                            gamalgo.Clear()
                             if key == b'\xe0':          
                                 key2 = msvcrt.getch()
                                 if key2 == b'H':        
@@ -154,7 +188,6 @@ class Player_Battle:
                                 index = 0
 
                                 while True:
-                                    gamalgo.Clear()
                                     typewriter,fade = False,False
                                     print("\n\n\n------------------------------------------------------------------------------------------")
                                     print()
@@ -170,7 +203,7 @@ class Player_Battle:
                                         print("------------------------------------------------------------------------------------------")
 
                                     key = msvcrt.getch()
-
+                                    gamalgo.Clear()
                                     if key == b'\xe0':          
                                         key2 = msvcrt.getch()
                                         if key2 == b'H':        
@@ -2383,11 +2416,11 @@ class Player_Battle:
                     Enemy1["Health"] = 0
                 if Player_Skip == False:
                     while True:
-                        gamalgo.Clear()
                         typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
+                            print(f"\n{Turn_Time}s remaining\n")
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
                                 if i == index:
@@ -2398,7 +2431,7 @@ class Player_Battle:
                             print("\n\n\n")
 
                             key = msvcrt.getch()
-
+                            gamalgo.Clear()
                             if key == b'\xe0':          
                                 key2 = msvcrt.getch()
                                 if key2 == b'H':        
@@ -2449,7 +2482,6 @@ class Player_Battle:
                                 index = 0
 
                                 while True:
-                                    gamalgo.Clear()
                                     print("\n\n\n------------------------------------------------------------------------------------------")
                                     print()
                                     print("Choose Enemy".center(90))
@@ -2464,7 +2496,7 @@ class Player_Battle:
                                         print("------------------------------------------------------------------------------------------")
 
                                     key = msvcrt.getch()
-
+                                    gamalgo.Clear()
                                     if key == b'\xe0':          
                                         key2 = msvcrt.getch()
                                         if key2 == b'H':        
@@ -3318,10 +3350,10 @@ class Player_Battle:
                                 Player_copy,target,Breaker,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip = PM.Spell_Moves.Elemental.Poison.Toxin_Spray(Player_copy,Enemy,Spell_list,Skill_Tree,typewriter,Text_Speed,fade,Enemy1_Weakpoint=Enemy1_Weakpoint,Enemy2_Weakpoint=Enemy2_Weakpoint,target=target,Enemy1 = Enemy1,Enemy2 = Enemy2,name = name,Turn_Time=Turn_Time,Enemy1_Skip=Enemy1_Skip,Enemy2_Skip=Enemy2_Skip) 
                             elif skill_choice in ["bloodoffering"] and "Blood Offering" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy)
+                                Player_copy,Breaker = PM.Methods.Blood_Offering(Player_copy,typewriter,Text_Speed,fade)
                             elif skill_choice in ["bloodfrenzy"] and "Blood Frenzy" in Method_list:
                                 POI = None
-                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriter,Text_Speed,fades)
+                                Player_copy,Breaker = PM.Methods.Blood_Frenzy(Player_copy,typewriter,Text_Speed,fade)
                                 
                             elif skill_choice in ["empower"] and "Empower" in Spell_list:
                                 POI = None
@@ -4516,11 +4548,11 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        gamalgo.Clear()
                         typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
+                            print(f"\n{Turn_Time}s remaining\n")
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
                                 if i == index:
@@ -4531,7 +4563,7 @@ class Player_Battle:
                             print("\n\n\n")
 
                             key = msvcrt.getch()
-
+                            gamalgo.Clear()
                             if key == b'\xe0':          
                                 key2 = msvcrt.getch()
                                 if key2 == b'H':        
@@ -4574,7 +4606,6 @@ class Player_Battle:
                             typewriter,fade = False,False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
-                                    gamalgo.Clear()
                                     index = 0
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
@@ -4594,7 +4625,7 @@ class Player_Battle:
                                             print("-" * 45)
 
                                         key = msvcrt.getch()
-
+                                        gamalgo.Clear()
                                         if key == b'\xe0':          
                                             key2 = msvcrt.getch()
                                             if key2 == b'H':        
@@ -6427,11 +6458,11 @@ class Player_Battle:
 
                 if Player_Skip == False:
                     while True:
-                        gamalgo.Clear()
                         typewriter,fade = False,False
                         menu = ["Fight", "Avatar", "Potions", "Interact","Wait","Retreat"]
                         index=0
                         while True:
+                            print(f"\n{Turn_Time}s remaining\n")
                             print("---------------------------------------------")
                             for i, item in enumerate(menu):
                                 if i == index:
@@ -6442,7 +6473,7 @@ class Player_Battle:
                             print("\n\n\n")
 
                             key = msvcrt.getch()
-
+                            gamalgo.Clear()
                             if key == b'\xe0':          
                                 key2 = msvcrt.getch()
                                 if key2 == b'H':        
@@ -6485,7 +6516,6 @@ class Player_Battle:
                             typewriter,fade = False,False
                             if skill_choice in ["straight punch","straightpunch"] and "Straight Punch" in Combat_Skill_list:
                                 while True:
-                                    gamalgo.Clear()
                                     index = 0
                                     menu = ["Head", "Left Arm", "Right Arm","Chest","Back","Left Leg","Right Leg"]
                                     while True:
@@ -6505,7 +6535,7 @@ class Player_Battle:
                                             print("-" * 45)
 
                                         key = msvcrt.getch()
-
+                                        gamalgo.Clear()
                                         if key == b'\xe0':          
                                             key2 = msvcrt.getch()
                                             if key2 == b'H':        

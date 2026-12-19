@@ -25,12 +25,46 @@ def print(*args, sep=" ", end="\n"):
     text = sep.join(str(arg) for arg in args)
 
     if fade:
-        for i in range(0, 256, 5):
-            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+        characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*?"
+        trail = 8
+
+        sys.stdout.write("\033[?25l")
+        sys.stdout.flush()
+
+        try:
+            lines = text.split("\n")
+
+            for line_index, line in enumerate(lines):
+                final_text = ""
+
+                for char in line:
+                    final_text += char
+
+                    split = max(0, len(final_text) - trail)
+                    output = final_text[:split]
+
+                    for original in final_text[split:]:
+                        if original == " ":
+                            output += " "
+                        else:
+                            output += random.choice(characters)
+
+                    sys.stdout.write("\r\033[2K" + output)
+                    sys.stdout.flush()
+
+                    time.sleep(0.015)
+
+                sys.stdout.write("\r\033[2K" + final_text)
+
+                if line_index < len(lines) - 1:
+                    sys.stdout.write("\n")
+
+            sys.stdout.write(end)
             sys.stdout.flush()
-            time.sleep(0.01)
-        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
-        sys.stdout.write(end)
+
+        finally:
+            sys.stdout.write("\033[?25h")
+            sys.stdout.flush()
 
     elif typewriter:
         tw.write(text, newline=False)
@@ -39,11 +73,17 @@ def print(*args, sep=" ", end="\n"):
     else:
         builtins.print(*args, sep=sep, end=end)
 class Tower:
-    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade):
-        global typewriter,tw
+    def Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriters,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade_setting,Fade_In_Style):
+        global typewriter,tw,fade
         typewriter = typewriters
+        fade = fade_setting
         tw = TW(delay=Text_Speed, jitter=True)
         b = random.randint(1,3)
+        print("Hi!")
+        print("Fade setting:", fade)
+        print("Typewriter setting:", typewriter)
+        print("Fade test")
+        back = input("")
         Battle_End = False
         battle_choice = ""
         check1 = True
@@ -632,7 +672,11 @@ class Tower:
 
         def Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type,check1,check2,check3):
 
-
+            print("Hi!")
+            print("Fade setting:", fade)
+            print("Typewriter setting:", typewriter)
+            print("Fade test")
+            back = input("")
             if Tower_Level_Choice == 1:
                 if b >= 3:
                     Enemy1,Enemy2,Enemy3,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint   = L1.Level_1(Enemy,Player_copy,b,place)
@@ -1210,7 +1254,6 @@ class Tower:
                             Turn_Time = Player_copy["Speed"] / Fastest_Enemy["Speed"]
                             while Turn_Time > 0:
                                 Turn_Time = round(Turn_Time,2)
-                                print(f"\n{Turn_Time}s remaining\n")
                                 if b >= 3:
                                     Player,Player_copy, Enemy1, Enemy2, Enemy3,n, place, player_shadows,x,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player3_Battle(Player,Player_copy,Enemy,Enemy1,Enemy2,Enemy3,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Enemy2_Skip,Enemy3_Skip,Skill_Tree,Statistics,typewriter,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                                 elif b >= 2:
@@ -1295,6 +1338,12 @@ class Tower:
             return Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used   
         
         def Boss_Battle(Player, Player_copy, Enemy, Enemy1, Enemy2, Enemy3, place, Outcome, Statistics, Game, Body_Condition, inventory, treasure_list, Proficiency, Amount_Used, n, player_shadows, x, Enemy1_Skip, Enemy2_Skip, Enemy3_Skip, Player_Skip, Battle_End, b, Evasion1_Stopper, Evasion2_Stopper, Evasion3_Stopper, Defense1_Stopper, Defense2_Stopper, Defense3_Stopper,Map_Type,Bosses,Enemy1_Weakpoint,Enemy2_Weakpoint,Enemy3_Weakpoint):
+            print("Hi!")
+            print("Fade:",)
+            print("Fade setting:", fade)
+            print("Typewriter setting:", typewriter)
+            print("Fade test")
+            back = input("")
             Boss,Boss_Starting_Mana = B.Tier_1(Player_copy,Bosses,place,Tower_Level_Choice)
             Battle_End = False
             if Map_Type == "No Mana":
@@ -1558,7 +1607,6 @@ class Tower:
                             Turn_Time = Player_copy["Speed"] / Fastest_Enemy["Speed"]
                             while Turn_Time > 0:
                                 Turn_Time = round(Turn_Time,2)
-                                print(f"\n{Turn_Time}s remaining\n")
                                 Player,Player_copy, Boss,n, place, player_shadows,x,Enemy1_Skip,Player_Skip,Turn_Time,Statistics,Battle_End  = Player_Battle.Player_Boss_Battle(Player,Player_copy,Enemy,Boss,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,place,Player_Skip,Move_Set,b,name,Game,Enemy1_Weakpoint,Body_Condition,Turn_Time,Enemy1_Skip,Skill_Tree,Statistics,typewriters,Gold_Multiplier,Method_list,Map_Type,Typewriting_Style,Text_Speed,fade)
                             if Skill_Tree["General"]["Fast Recovery"]["Status"] != "(Unlocked)":
                                 Player_copy["Stamina"] += (Player["Stamina"] * 0.1)

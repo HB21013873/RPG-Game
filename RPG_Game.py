@@ -22,12 +22,46 @@ def print(*args, sep=" ", end="\n"):
     text = sep.join(str(arg) for arg in args)
 
     if fade:
-        for i in range(0, 256, 5):
-            sys.stdout.write(f"\033[38;2;{i};{i};{i}m{text}\033[0m\r")
+        characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*?"
+        trail = 8
+
+        sys.stdout.write("\033[?25l")
+        sys.stdout.flush()
+
+        try:
+            lines = text.split("\n")
+
+            for line_index, line in enumerate(lines):
+                final_text = ""
+
+                for char in line:
+                    final_text += char
+
+                    split = max(0, len(final_text) - trail)
+                    output = final_text[:split]
+
+                    for original in final_text[split:]:
+                        if original == " ":
+                            output += " "
+                        else:
+                            output += random.choice(characters)
+
+                    sys.stdout.write("\r\033[2K" + output)
+                    sys.stdout.flush()
+
+                    time.sleep(0.015)
+
+                sys.stdout.write("\r\033[2K" + final_text)
+
+                if line_index < len(lines) - 1:
+                    sys.stdout.write("\n")
+
+            sys.stdout.write(end)
             sys.stdout.flush()
-            time.sleep(0.001)
-        sys.stdout.write("\033[38;2;255;255;255m" + text + "\033[0m")
-        sys.stdout.write(end)
+
+        finally:
+            sys.stdout.write("\033[?25h")
+            sys.stdout.flush()
 
     elif typewriter:
         tw.write(text, newline=False)
@@ -854,7 +888,7 @@ while leave == False:
                     print("Not a Number between 1 and 100")
             if Tower_Level_Choice != "":
                 Player_copy = copy.deepcopy(Player)
-                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade)
+                result = T.Tower(Player,Player_copy,Enemy,Tower_Level_Choice,Combat_Skill_list,Spell_list,Gear,inventory,treasure_list,Move_Set,name,Statistics,Game,Body_Condition,Skill_Tree,Chest_items,Skill_Books,Proficiency,Amount_Used,typewriter,Method_list,Floor_Type,Bosses,Typewriting_Style,Text_Speed,fade,Fade_In_Style)
                 Outcome = result[0]
                 Player["XP"] = result[1]
                 Statistics = result[2]
@@ -2968,7 +3002,7 @@ while leave == False:
         elif Choice in ["text speed","6","ts","text","speed","t"]:
             index = 0
             typewriter,fade = False,False
-            menu = ["Instantaneous", "Typewriting","Fade In"]
+            menu = ["Instantaneous", "Typewriting","Scramble"]
             while True:
                 gamalgo.Clear()
                 print("\n\n\n")
@@ -3042,7 +3076,7 @@ while leave == False:
                     tw = TW(delay=Text_Speed, jitter=True)
                 Typewriting_Style = True
                 typewriter = True
-            if Choice in ["fade in","f","fi","3"]:
+            if Choice in ["scramble","s","3"]:
                 fade = True
                 Fade_In_Style = True
                 tw = TW(delay=Text_Speed, jitter=True)
